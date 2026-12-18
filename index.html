@@ -116,8 +116,8 @@
         },
         {
           "@type": "Offer",
-          "name": "貼堂 Plus（真人發聲、拍照 OCR 匯入詞表、段落默書、無限儲存詞表）",
-          "price": "88",
+          "name": "貼堂 Plus 中英全科（英式／廣東話／普通話真人發聲、拍照 OCR 匯入詞表、段落默書、無限儲存詞表）",
+          "price": "168",
           "priceCurrency": "HKD"
         }
       ],
@@ -795,6 +795,40 @@
     .tick path{animation:none;stroke-dashoffset:0}
     button{transition:none}
   }
+
+  /* ============ Phase 1 Upgrade: Language Tabs, Quick-Try, Native Guide Dialog ============ */
+  .lang-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#EEF2EE;padding:5px;border-radius:12px;margin-bottom:14px}
+  .lang-tab{border:0;background:transparent;color:var(--ink-soft);font-weight:700;font-size:.94rem;padding:10px 8px;border-radius:9px;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+  .lang-tab[aria-pressed="true"]{background:#fff;color:var(--board-green);box-shadow:0 2px 8px rgba(24,56,42,.12)}
+  .lang-tab small{display:block;font-weight:500;font-size:.72rem;opacity:.85;margin-top:2px}
+  .gradebar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
+  .gradebar-lbl{font-size:.78rem;color:var(--ink-soft);font-weight:600;margin-right:2px}
+  .grade-chip{border:1px solid #C9D8CF;background:#F4F8F5;color:var(--board-green);border-radius:999px;padding:6px 11px;font-size:.82rem;font-weight:700;cursor:pointer}
+  .grade-chip:hover,.grade-chip:active{background:#E3EFE8}
+  .iab-wa{display:inline-block;margin-top:8px;padding:8px 14px;background:#25D366;color:#fff;border-radius:9px;font-weight:700;font-size:.86rem;text-decoration:none}
+  .save-tip-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;padding:9px 12px;border-radius:10px;border:1px dashed #8BB19D;background:#F5FAF7;color:var(--board-green);font-size:.84rem;font-weight:700;cursor:pointer}
+  .save-tip-btn:hover{background:#EAF4EE}
+
+  dialog.guide-dlg{width:min(92vw,440px);max-height:86vh;margin:auto;padding:0;border:0;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.22);overflow:auto}
+  dialog.guide-dlg:modal{overscroll-behavior:contain}
+  dialog.guide-dlg::backdrop{background:rgba(20,34,27,.55);overflow:hidden;overscroll-behavior:contain}
+  .gd-in{padding:20px 18px 22px}
+  .gd-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .gd-head h2{margin:0;font-size:1.1rem;color:var(--board-green)}
+  .gd-x{border:0;background:#EEF2EE;color:var(--ink);width:32px;height:32px;border-radius:50%;font-size:1.15rem;cursor:pointer;line-height:1}
+  .gd-note{background:#FFF7E8;border-left:4px solid #E8792B;padding:10px 12px;border-radius:8px;font-size:.84rem;line-height:1.55;margin-bottom:14px;color:#5A3E1B}
+  .gd-steps{display:grid;gap:10px;margin-bottom:16px}
+  .gd-step{display:flex;gap:10px;align-items:flex-start;background:#F7FAF8;border:1px solid #DFE9E3;border-radius:12px;padding:11px 12px}
+  .gd-num{flex:0 0 24px;height:24px;border-radius:50%;background:var(--board-green);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .gd-txt{font-size:.86rem;line-height:1.5}
+  .gd-txt b{color:var(--board-green)}
+  .gd-sec{border-top:1px solid #E6ECE8;padding-top:14px;margin-top:14px}
+  .gd-sec h3{margin:0 0 6px;font-size:.95rem;color:var(--ink)}
+  .gd-sec p{margin:0 0 10px;font-size:.82rem;color:var(--ink-soft);line-height:1.5}
+  .gd-code{width:100%;box-sizing:border-box;min-height:66px;padding:9px;border-radius:9px;border:1px solid #CFD9D3;font-family:monospace;font-size:.76rem;background:#FAFBF9;resize:vertical}
+  .gd-row{display:flex;gap:8px;margin-top:8px}
+  .gd-row button{flex:1;padding:10px;font-size:.86rem}
+  .gd-msg{font-size:.82rem;margin-top:8px;min-height:1.2em;color:var(--board-green);font-weight:600}
 </style>
 </head>
 <body>
@@ -813,21 +847,23 @@
   </header>
   <!-- 只喺設定頁出（見 show()）：默緊書時佢只會推低個喇叭同輸入框。 -->
   <div id="lede">
-    <p class="lede">貼上學校英文詞表，<b>自動讀、自動改</b>，錯字自動再默。</p>
-    <p class="lede-s">免費用 · 唔使註冊 · 小一至小六 · 可以印默書紙</p>
+    <p class="lede">貼上學校中英文詞表，<b>自動讀、自動改</b>，錯字自動再默。</p>
+    <p class="lede-s">免費用 · 唔使註冊 · 小一至小六 · 中英文通用</p>
   </div>
 
   <!-- 兩個橫額擺喺價值說明之後：第一眼要先知呢個係咩，先至講點用得好啲。 -->
   <div class="iabwarn hidden" id="iabWarn">
-    🔇 FB／IG 入面可能冇聲：撳右上角 <b>⋯</b> →<b>「喺瀏覽器開啟」</b>
+    🔇 FB／IG 入面可能冇聲，亦容易唔見詞表：撳右上角 <b>⋯</b> →<b>「喺瀏覽器開啟」</b><br>
+    <a class="iab-wa" id="iabWaSave" href="https://wa.me/?text=%E8%B2%BC%E5%A0%82%E4%B8%AD%E8%8B%B1%E6%96%87%E9%BB%98%E6%9B%B8%E5%B7%A5%E5%85%B7%EF%BC%9Ahttps%3A%2F%2Fwww.tiptonghk.com%0A%EF%BC%88%E7%94%A8%20Safari%20%E6%88%96%20Chrome%20%E9%96%8B%E5%B0%B1%E6%9C%89%E8%81%B2%EF%BC%8C%E4%BA%A6%E5%8F%AF%E4%BB%A5%E5%8A%A0%E5%85%A5%E4%B8%BB%E7%95%AB%E9%9D%A2%E5%84%B2%E4%BD%8E%E8%A9%9E%E8%A1%A8%EF%BC%89" target="_blank" rel="noopener">💬 傳去 WhatsApp 儲低，今晚用 Safari 開</a>
   </div>
 
   <div class="a2hs hidden" id="a2hs">
-    <div class="a2hs-h">📲 加到主畫面，下次一撳就用到</div>
+    <div class="a2hs-h">📲 加到手機主畫面，詞表唔會唔見！</div>
     <div class="a2hs-p" id="a2hsHow"></div>
     <div class="a2hs-row">
-      <button class="primary hidden" id="btnA2hsGo">加到主畫面</button>
-      <button class="ghost" id="btnA2hsSkip">唔使喇</button>
+      <button class="primary hidden" id="btnA2hsGo">立即加到主畫面</button>
+      <button class="secondary" id="btnA2hsGuide" type="button">睇圖解教學</button>
+      <button class="ghost" id="btnA2hsSkip">下次先</button>
     </div>
   </div>
 
@@ -841,9 +877,24 @@
       <button class="primary" id="shareInGo" type="button">▶ 開始默書</button>
       <div class="sharein-s">範圍喺下面個框度，有錯可以直接改。</div>
     </div>
-    <div class="plusok" id="plusOkBadge">✅ 貼堂 Plus 已解鎖 · 段落默書同影相入字已開通</div>
+    <div class="plusok" id="plusOkBadge">✅ 貼堂 Plus 已解鎖 · 中英文真人發聲、段落默書同影相入字已開通</div>
     <div class="card">
-      <h2><span class="step-dot">1</span>貼上今個星期嘅默書詞表</h2>
+      <div class="lang-tabs" role="group" aria-label="默書科目">
+        <button class="lang-tab" id="tabLangEn" type="button" aria-pressed="true">
+          🇬🇧 英文默書<small>英式真人發聲 · 自動批改</small>
+        </button>
+        <button class="lang-tab" id="tabLangZh" type="button" aria-pressed="false">
+          🇭🇰 中文默書 <span class="newtag">NEW</span><small>廣東話／普通話 · 紙筆默寫</small>
+        </button>
+      </div>
+
+      <h2><span class="step-dot">1</span><span id="step1Title">貼上今個星期嘅英文詞表</span></h2>
+      <div class="gradebar" aria-label="免打字即試">
+        <span class="gradebar-lbl">⚡ 免打字即試：</span>
+        <button class="grade-chip" type="button" data-grade="p12">小一二</button>
+        <button class="grade-chip" type="button" data-grade="p34">小三四</button>
+        <button class="grade-chip" type="button" data-grade="p56">小五六</button>
+      </div>
       <textarea id="wordInput" placeholder="每行一個字或詞組，例如：
 apple
 banana
@@ -856,8 +907,8 @@ I like fruit."></textarea>
       <!-- OCR 自己一行：塞埋三個 chip 一行會迫到轉行，睇落好散。
            而且呢個係付費功能，同兩個「試下」demo 唔同層次，唔應該平排。 -->
       <button class="ocrbtn" id="btnOcr">
-        <span class="ocrbtn-t">📷 影詞表入字</span>
-        <span class="ocrbtn-s">影低學校印嘅詞語表，自動入字，唔使逐個打</span>
+        <span class="ocrbtn-t">📷 影詞表入字（中英文通用）</span>
+        <span class="ocrbtn-s" id="ocrBtnSub">影低學校印嘅詞語表，自動入字，唔使逐個打</span>
         <span class="ocrbtn-tag" id="ocrTag">Plus</span>
       </button>
       <!-- 檔案輸入收埋：iOS 要 label／JS 觸發先彈到「影相 / 相簿」選單。
@@ -875,6 +926,7 @@ I like fruit."></textarea>
       </div>
       <div class="listcount" id="listCount"></div>
       <div class="listmsg" id="listMsg"></div>
+      <button class="save-tip-btn" id="btnOpenGuide" type="button">📌 怕唔見詞表？教你點「加入主畫面」＋ 一鍵備份</button>
       <!-- 分享俾同班家長：自己入咗詞表（唔係示範、唔係收返嚟嗰份）先出。
            刻意做成細字連結：呢一格嘅主角係「開始默書」，唔好搶。
            結果頁嗰張分享卡先係主力（默完先知份詞表冇錯）。 -->
@@ -968,11 +1020,11 @@ I like fruit."></textarea>
          · 買咗嘅人唔應該再見到，見 refreshPricing。 -->
     <div class="card pricing" id="pricingCard">
       <div class="phead">
-        <span class="pbrand">貼堂 PLUS</span>
-        <span class="pprice">HK$<b>88</b></span>
+        <span class="pbrand">貼堂 PLUS · 中英全科</span>
+        <span class="pprice">HK$<b>168</b></span>
       </div>
-      <div class="ptitle">讀得清楚，唔使逐個字打</div>
-      <div class="psub">一次付費，永久使用 · 更方便咁準備每星期默書</div>
+      <div class="ptitle">中英文默書一次搞掂，平過請一堂補習</div>
+      <div class="psub">一次付費，永久使用 · 小一用到小六，唔使月費</div>
 
       <div class="pfeat">
         <span class="pfeat-i" aria-hidden="true">
@@ -983,8 +1035,8 @@ I like fruit."></textarea>
           </svg>
         </span>
         <div>
-          <div class="pfeat-t">真人發聲</div>
-          <div class="pfeat-s">更準確、更清晰、更貼近老師把聲</div>
+          <div class="pfeat-t">中英文真人發聲（英式＋廣東話＋普通話）</div>
+          <div class="pfeat-s">更準確、更清晰、更貼近老師讀默書把聲</div>
         </div>
       </div>
 
@@ -997,8 +1049,8 @@ I like fruit."></textarea>
           </svg>
         </span>
         <div>
-          <div class="pfeat-t">影相匯入詞表</div>
-          <div class="pfeat-s">影低學校張印刷詞表，自動轉成可以默嘅內容</div>
+          <div class="pfeat-t">中英文影相匯入詞表</div>
+          <div class="pfeat-s">影低學校張印刷詞表，1 秒自動轉成默書內容</div>
         </div>
       </div>
 
@@ -1027,11 +1079,11 @@ I like fruit."></textarea>
         </span>
         <div>
           <div class="pfeat-t">詞表儲低，下次直接載入</div>
-          <div class="pfeat-s">無限儲存每個 Unit 嘅詞表（免費版 3 張）</div>
+          <div class="pfeat-s">無限儲存中英文每個 Unit 詞表（免費版 3 張）</div>
         </div>
       </div>
 
-      <div class="pfoot">一次過付清，永久用 · PayMe 或 AlipayHK</div>
+      <div class="pfoot">一次過付清 HK$168，永久用 · PayMe 或 AlipayHK</div>
       <div class="btnrow">
         <button class="primary" id="btnPricingBuy" style="flex:1">解鎖 貼堂 Plus</button>
       </div>
@@ -1405,10 +1457,10 @@ I like fruit."></textarea>
 
       <div id="plusStep1">
         <div class="phead">
-          <span class="pbrand">貼堂 PLUS</span>
-          <span class="pprice">HK$<b>88</b></span>
+          <span class="pbrand">貼堂 PLUS · 中英全科</span>
+          <span class="pprice">HK$<b>168</b></span>
         </div>
-        <div class="ptitle">讀得清楚，唔使逐個字打</div>
+        <div class="ptitle">中英文默書一次搞掂，平過請一堂補習</div>
         <div class="pfeat">
           <span class="pfeat-i" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -1418,7 +1470,7 @@ I like fruit."></textarea>
             </svg>
           </span>
           <div>
-            <div class="pfeat-t">真人發聲</div>
+            <div class="pfeat-t">中英文真人發聲（英式＋廣東話＋普通話）</div>
             <div class="pfeat-s">更準確、更清晰、更貼近老師把聲</div>
           </div>
         </div>
@@ -1443,7 +1495,7 @@ I like fruit."></textarea>
             </svg>
           </span>
           <div>
-            <div class="pfeat-t">影相匯入詞表</div>
+            <div class="pfeat-t">中英文影相匯入詞表</div>
             <div class="pfeat-s">影低學校張印刷詞表，自動轉成可以默嘅內容</div>
           </div>
         </div>
@@ -1457,13 +1509,13 @@ I like fruit."></textarea>
             </svg>
           </span>
           <div>
-            <div class="pfeat-t">段落默書</div>
-            <div class="pfeat-s">短文逐句慢讀，讀埋逗號句號</div>
+            <div class="pfeat-t">段落默書 ＋ 無限儲存詞表</div>
+            <div class="pfeat-s">短文逐句慢讀讀埋標點，小一用到小六</div>
           </div>
         </div>
-        <div class="pfoot" id="plusIntro">一次過付清，永久用 · PayMe 或 AlipayHK</div>
+        <div class="pfoot" id="plusIntro">一次過付清 HK$168，永久用 · PayMe 或 AlipayHK</div>
         <div class="btnrow">
-          <button class="primary" id="btnPlusToPay" style="flex:1">解鎖 Plus · HK$88</button>
+          <button class="primary" id="btnPlusToPay" style="flex:1">解鎖 Plus · HK$168</button>
         </div>
         <button class="ghost" id="btnPlusHasCode">已經有解鎖碼</button>
         <button class="ghost" id="btnPlusClose">下次先</button>
@@ -1472,7 +1524,7 @@ I like fruit."></textarea>
       <div id="plusStep2" class="hidden">
         <h3>付款</h3>
         <div class="paybox" id="payBox">
-          <div class="payprice">HK$<b>88</b> 一次過 · 永久解鎖</div>
+          <div class="payprice">HK$<b>168</b> 一次過 · 永久解鎖（中英全科）</div>
           <div class="payrow">
             <a class="paybtn payme" id="payPayme"
                href="https://payme.hsbc/8107adf892b44487956ab90a42e663a7"
@@ -1481,12 +1533,12 @@ I like fruit."></textarea>
           </div>
 
           <div class="payqr hidden" id="alipayBox">
-            <img src="alipay.png.JPG" alt="AlipayHK 收款碼（HK$88）" class="payimg"
+            <img src="alipay.png.JPG" alt="AlipayHK 收款碼（HK$168）" class="payimg"
                  onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='alipay.png.jpg'}">
             <ol class="paysteps">
               <li>長按上面個 QR，揀「儲存圖片」</li>
               <li>開 AlipayHK → 掃一掃 → 撳右上角相簿，揀返張圖</li>
-              <li>金額已經設定好 HK$88，確認付款</li>
+              <li>輸入金額 <b>HK$168</b>，確認付款</li>
             </ol>
           </div>
 
@@ -1494,13 +1546,13 @@ I like fruit."></textarea>
           <div class="payqr hidden" id="paymeQrBox">
             <img src="payme.png.jpg" alt="PayMe 收款碼" class="payimg"
                  onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='payme.png.JPG'}">
-            <p class="payqrnote">用手機 PayMe 掃呢個 QR，金額入 <b>88</b>。</p>
+            <p class="payqrnote">用手機 PayMe 掃呢個 QR，金額入 <b>168</b>。</p>
           </div>
 
           <div class="payafter">
             <div class="payafter-h">付咗款之後</div>
             <a class="wabtn" id="payWa"
-               href="https://wa.me/85298215212?text=%E6%88%91%E5%B7%B2%E7%B6%93%E4%BB%98%E5%92%97%20HK%2488%EF%BC%8C%E9%99%84%E4%B8%8A%E6%88%AA%E5%9C%96%EF%BC%8C%E9%BA%BB%E7%85%A9%E7%99%BC%E4%B8%80%E6%A2%9D%E8%A7%A3%E9%8E%96%E7%A2%BC%E4%BF%BE%E6%88%91%E3%80%82"
+               href="https://wa.me/85298215212?text=%E6%88%91%E5%B7%B2%E7%B6%93%E4%BB%98%E5%92%97%20HK%24168%EF%BC%8C%E9%99%84%E4%B8%8A%E6%88%AA%E5%9C%96%EF%BC%8C%E9%BA%BB%E7%85%A9%E7%99%BC%E4%B8%80%E6%A2%9D%E8%A7%A3%E9%8E%96%E7%A2%BC%E4%BF%BE%E6%88%91%E3%80%82"
                target="_blank" rel="noopener">一撳即開 WhatsApp 傳截圖</a>
             <p class="payafter-n">訊息我已經幫你打好，記得夾埋張付款截圖。<br>
                <b>每日下午 3:00–晚上 10:00，10 分鐘內發解鎖碼俾你。</b><br>
@@ -1520,6 +1572,45 @@ I like fruit."></textarea>
       </div>
     </div>
   </div>
+
+  <!-- 原生 <dialog>：加入主畫面圖解教學 ＋ 詞表備份／還原（徹底解決家長詞表遺失投訴） -->
+  <dialog class="guide-dlg" id="guideDlg" closedby="any" aria-labelledby="guideDlgTitle">
+    <div class="gd-in">
+      <div class="gd-head">
+        <h2 id="guideDlgTitle">📌 點樣確保詞表永遠唔會唔見？</h2>
+        <form method="dialog"><button class="gd-x" aria-label="關閉" autofocus>×</button></form>
+      </div>
+      <div class="gd-note">
+        <b>點解有時啲詞表會冇晒？</b><br>
+        如果喺 <b>Facebook／WhatsApp 入面直接開網頁</b>，或者用 Safari 超過 7 日冇開，手機系統會自動清除網頁暫存。只要跟下面 3 步<b>「加入主畫面」</b>，詞表就會穩穩陣陣保存！
+      </div>
+      <div class="gd-steps">
+        <div class="gd-step">
+          <span class="gd-num">1</span>
+          <div class="gd-txt"><b>iPhone 用戶：</b>先用 <b>Safari</b> 打開 <code>tiptonghk.com</code>（唔好喺 FB 入面開），再撳底部正中嘅 <b>分享圖示（⎋）</b>。</div>
+        </div>
+        <div class="gd-step">
+          <span class="gd-num">2</span>
+          <div class="gd-txt">向上碌，揀 <b>「加入主畫面」</b>（＋ 號圖示），再撳右上角 <b>「新增」</b>。</div>
+        </div>
+        <div class="gd-step">
+          <span class="gd-num">3</span>
+          <div class="gd-txt"><b>Android 用戶：</b>用 Chrome 開網頁，撳右上角 <b>⋮</b> → <b>「加到主畫面 / 安裝應用程式」</b>。之後每次直接撳桌面「貼堂」圖示就得！</div>
+        </div>
+      </div>
+
+      <div class="gd-sec">
+        <h3>💾 一鍵備份／換機還原所有詞表</h3>
+        <p>怕換手機或者清錯快取？撳「複製備份碼」貼去自己 WhatsApp 留底，隨時貼返入嚟一秒還原！</p>
+        <textarea class="gd-code" id="backupCodeBox" placeholder="撳「產生備份碼」會顯示你所有詞表；或者貼上舊備份碼再撳「還原詞表」"></textarea>
+        <div class="gd-row">
+          <button class="primary" id="btnMakeBackup" type="button">📋 產生並複製備份碼</button>
+          <button class="secondary" id="btnRestoreBackup" type="button">🔄 還原詞表</button>
+        </div>
+        <div class="gd-msg" id="backupMsg"></div>
+      </div>
+    </div>
+  </dialog>
 
   <!-- ============ RESULT ============ -->
   <section id="viewResult" class="hidden">
@@ -1755,7 +1846,15 @@ function tryNextImg(img){
   /* 2026-10-01：加 Ava（en-GB-Wavenet-F，女聲）。排 Cathy 後面：兩把女聲放埋一齊，
      男聲 Deacons 排尾。⚠️ api/tts.js 一定要同步加 f，否則 server 查唔到
      代號會靜靜哋跌返 Cathy —— 家長揀 Ava 聽到 Cathy，但冇任何 error。 */
-  var GV = { 'gtts:c':{label:'Cathy', alias:'c'}, 'gtts:f':{label:'Ava', alias:'f'}, 'gtts:d':{label:'Deacons', alias:'d'} };
+  var currentLang = (function(){ try{ return localStorage.getItem('dc_lang')==='zh' ? 'zh' : 'en' }catch(e){ return 'en' } })();
+  var GV = {
+    'gtts:c':   { label:'Cathy',  alias:'c',   lang:'en', tag:'en-GB' },
+    'gtts:f':   { label:'Ava',    alias:'f',   lang:'en', tag:'en-GB' },
+    'gtts:d':   { label:'Deacons',alias:'d',   lang:'en', tag:'en-GB' },
+    'gtts:hka': { label:'陳老師', alias:'hka', lang:'zh', tag:'廣東話女聲' },
+    'gtts:hkb': { label:'李老師', alias:'hkb', lang:'zh', tag:'廣東話男聲' },
+    'gtts:tw':  { label:'林老師', alias:'tw',  lang:'zh', tag:'普通話女聲' }
+  };
   var GV_TRIAL_DAYS = 3;
   var LS_GVDAYS = 'dc_gvdays';
 
@@ -1795,7 +1894,11 @@ function tryNextImg(img){
 
   var VOICE_OK=['ava','daniel','serena','lee','karen','samantha'];
   function allowedVoice(v){
-    if(!v||!v.lang||v.lang.indexOf('en')!==0)return false;
+    if(!v||!v.lang)return false;
+    if(currentLang==='zh'){
+      return /^(zh|yue)/i.test(v.lang);
+    }
+    if(v.lang.indexOf('en')!==0)return false;
     var n=(v.name||'').toLowerCase();
     for(var i=0;i<VOICE_OK.length;i++){
       // 要成個字咁 match，唔係 substring：'lee' 唔可以撞中 'Kathleen'
@@ -1821,11 +1924,17 @@ function tryNextImg(img){
     var cur=savedVoice();
     var pool=voices.filter(allowedVoice);
     voiceFellBack=false;
-    if(!pool.length){          // 一把都冇就唔可以留個空掣，回落所有英文聲
-      pool=voices.filter(function(v){return v.lang&&v.lang.indexOf('en')===0});
+    if(!pool.length){          // 一把都冇就唔可以留個空掣，回落對應語言聲
+      pool=voices.filter(function(v){
+        return v.lang && (currentLang==='zh' ? /^(zh|yue)/i.test(v.lang) : v.lang.indexOf('en')===0);
+      });
       voiceFellBack=true;
     }
     pool.sort(function(a,b){
+      if(currentLang==='zh'){
+        var ahk=/(hk|yue)/i.test(a.lang)?1:0, bhk=/(hk|yue)/i.test(b.lang)?1:0;
+        if(bhk!==ahk)return bhk-ahk;
+      }
       var d=voiceTier(b)-voiceTier(a);
       return d?d:(a.name||'').localeCompare(b.name||'');
     });
@@ -1834,11 +1943,12 @@ function tryNextImg(img){
     /* Plus 兩把排最上 —— 佢哋係最好嘅，亦係要賣嘅。
        排喺一堆瀏覽器聲下面就冇人見到。 */
     var og=document.createElement('optgroup');
-    og.label='真人發聲';
+    og.label=currentLang==='zh'?'真人發聲（廣東話／普通話）':'真人發聲';
     Object.keys(GV).forEach(function(k){
+      if(GV[k].lang!==currentLang)return;
       var o=document.createElement('option');
       o.value=k;
-      o.textContent=GV[k].label+'（en-GB）　Plus';
+      o.textContent=GV[k].label+'（'+GV[k].tag+'）　Plus';
       og.appendChild(o);
     });
     sel.appendChild(og);
@@ -1864,8 +1974,10 @@ function tryNextImg(img){
     });
     sel.appendChild(og2);
 
+    var defV = currentLang==='zh' ? 'gtts:hka' : 'gtts:c';
     sel.value=cur;
-    if(sel.value!==cur) sel.value='';   // 呢部機冇咗嗰把聲，回落自動揀
+    if(sel.value!==cur) sel.value=defV;
+    if(sel.value!==defV && sel.value!==cur) sel.value='';
     refreshVoiceHint();
     showVoiceTip();
   }
@@ -1945,6 +2057,7 @@ function tryNextImg(img){
      而係把聲讀弱讀字本身就糊。所以保護句剷走，唔好嘥小朋友耐性。 */
   function buildParts(raw){
     var t=(raw||'').trim();
+    if(currentLang==='zh' || /[\u3400-\u9FFF]/.test(t)) return [t];
     if(t.indexOf(' ')>=0) return [t];
     return ['The word is: '+t+'.'];
   }
@@ -1957,7 +2070,7 @@ function tryNextImg(img){
     if(speechUnlocked||!window.speechSynthesis)return;
     try{
       var u=new SpeechSynthesisUtterance(' ');
-      u.volume=0;u.rate=1;u.lang='en-US';
+      u.volume=0;u.rate=1;u.lang=currentLang==='zh'?'zh-HK':'en-US';
       speechSynthesis.speak(u);
       speechUnlocked=true;
     }catch(e){}
@@ -1973,8 +2086,9 @@ function tryNextImg(img){
 
   function makeUtterance(txt,rate,voice){
     var u=new SpeechSynthesisUtterance(txt);
-    if(voice){u.voice=voice; u.lang=voice.lang||'en-US';}   // lang 跟返把聲，唔好夾硬鎖 en-US
-    else{u.lang='en-US';}
+    var isZh=(currentLang==='zh' || /[\u3400-\u9FFF]/.test(txt||''));
+    if(voice && (!isZh || /^(zh|yue)/i.test(voice.lang||''))){u.voice=voice; u.lang=voice.lang||(isZh?'zh-HK':'en-US');}
+    else{u.lang=isZh?'zh-HK':'en-US';}
     u.rate=rate; u.pitch=1;
     return u;
   }
@@ -2217,8 +2331,8 @@ function tryNextImg(img){
     speakFallback(t,slow);
   }
   function speakFallback(t,slow){
-    // 單字先試預錄音檔；句子同生僻字行返 speechSynthesis
-    if(t.indexOf(' ')<0){
+    // 中文直接用 speechSynthesis（廣東話／普通話）；英文單字先試預錄音檔
+    if(currentLang!=='zh' && !/[\u3400-\u9FFF]/.test(t) && t.indexOf(' ')<0){
       playAudioFile(t,slow,function(){speakTTS(t,slow)});
       return;
     }
@@ -4928,10 +5042,27 @@ function tryNextImg(img){
           }).join('\n')||'（冇逐字資料）');
         }catch(e){}
       }
-      var items=null;
-      try{items=ocrItems(d)}catch(e){items=null}
-      var res=items?{mode:'items',lines:items}
-                   :cleanOcr(filtered!==null?filtered:(d.text||''));
+      var res;
+      if(currentLang==='zh'){
+        var rawZh=(d.text||'').split(/[\n\r]+/).map(function(l){
+          return l.replace(/^\s*[\(\[（【]?\d{1,2}[\.\)\]）】、．]?\s*/,'')
+                  .replace(/[A-Za-z0-9\[\]\(\)\|]+/g,' ')
+                  .replace(/\s+/g,' ').trim();
+        }).filter(function(l){ return /[\u3400-\u9FFF]/.test(l) });
+        var zhOut=[], zhSeen={};
+        rawZh.forEach(function(l){
+          l.split(/[、，,\s]+/).forEach(function(tok){
+            tok=tok.trim();
+            if(tok && /[\u3400-\u9FFF]/.test(tok) && !zhSeen[tok]){ zhSeen[tok]=1; zhOut.push(tok); }
+          });
+        });
+        res={mode:'zh',lines:zhOut};
+      }else{
+        var items=null;
+        try{items=ocrItems(d)}catch(e){items=null}
+        res=items?{mode:'items',lines:items}
+                 :cleanOcr(filtered!==null?filtered:(d.text||''));
+      }
       var lines=res.lines;
       if(!lines.length){
         track('ocr_empty');
@@ -4949,7 +5080,10 @@ function tryNextImg(img){
       trackSrc('ocr');
       closeOcrModal();
       $('wordInput').scrollIntoView({behavior:'smooth',block:'center'});
-      alert(res.mode==='items'
+      alert(res.mode==='zh'
+        ? '認到 '+lines.length+' 個中文詞語／句子，一行一個。\n\n'+
+          '請核對一次先開始 —— OCR 可能會認錯字，喺個框度直接改就得。'
+        : res.mode==='items'
         ? '認到 '+lines.length+' 個詞組，已經按編號排好，一行一個。\n\n'+
           '請核對一次先開始 —— OCR 可能會認錯字，喺個框度直接改就得。'
         : res.mode==='words'
@@ -5227,6 +5361,133 @@ function tryNextImg(img){
   startBarRefresh();
 
 
+
+  /* ============ Phase 1 Upgrade: 中英文切換、年級即試、防遺失圖解教學＋備份 ============ */
+  var GRADE_SAMPLES={
+    en:{
+      p12:['apple','school','friend','teacher','happy'],
+      p34:['library','beautiful','breakfast','Wednesday','important'],
+      p56:['environment','comfortable','responsibility','experiment','competition']
+    },
+    zh:{
+      p12:['公園','開心','朋友','圖書館','星期日'],
+      p34:['勇敢','美麗','認真','照顧','興高采烈'],
+      p56:['環保','堅持不懈','團結合作','珍惜光陰','獨一無二']
+    }
+  };
+  function applyLangUI(lang, userClicked){
+    currentLang=(lang==='zh')?'zh':'en';
+    try{localStorage.setItem('dc_lang',currentLang)}catch(e){}
+    var bEn=$('tabLangEn'), bZh=$('tabLangZh');
+    if(bEn)bEn.setAttribute('aria-pressed',String(currentLang==='en'));
+    if(bZh)bZh.setAttribute('aria-pressed',String(currentLang==='zh'));
+    var st=$('step1Title');
+    if(st)st.textContent=currentLang==='zh'?'貼上今個星期嘅中文詞表':'貼上今個星期嘅英文詞表';
+    var wi=$('wordInput');
+    if(wi){
+      wi.placeholder=currentLang==='zh'
+        ?'每行一個中文詞語或句子，例如：\n圖書館\n公園\n開心\n我們一起去旅行。'
+        :'每行一個字或詞組，例如：\napple\nbanana\norange\nI like fruit.';
+    }
+    var ln=$('listName');
+    if(ln)ln.placeholder=currentLang==='zh'?'詞表名（例如：小三 中文第三課）':'詞表名（例如：P2 Unit 5）';
+    var vl=document.querySelector('label[for="optVoice"]')||($('optVoice')&&$('optVoice').previousElementSibling);
+    if(vl&&vl.tagName==='LABEL')vl.textContent=currentLang==='zh'?'中文讀音（廣東話／普通話）':'英文讀音';
+    // 中文默書預設用「寫喺紙上」，英文預設「喺手機打字」
+    if(userClicked && $('optAnswerMode')){
+      $('optAnswerMode').value=(currentLang==='zh')?'paper':'type';
+    }
+    fillVoiceList();
+    if(userClicked)track('lang_switch',currentLang);
+  }
+  if($('tabLangEn'))$('tabLangEn').onclick=function(){applyLangUI('en',true)};
+  if($('tabLangZh'))$('tabLangZh').onclick=function(){applyLangUI('zh',true)};
+  document.querySelectorAll('.grade-chip').forEach(function(btn){
+    btn.onclick=function(){
+      var g=btn.getAttribute('data-grade')||'p12';
+      var list=(GRADE_SAMPLES[currentLang]&&GRADE_SAMPLES[currentLang][g])||GRADE_SAMPLES.en.p12;
+      $('wordInput').value=list.join('\n');
+      $('listName').value='';
+      refreshShareBar();
+      startBarRefresh();
+      track('grade_try',currentLang+'_'+g);
+      // 直接開始默書（同一個用戶手勢，iOS 解鎖語音有效）
+      $('btnStart').click();
+    };
+  });
+  applyLangUI(currentLang,false);
+
+  // 原生 <dialog>：圖解加入主畫面＋一鍵備份還原詞表
+  var guideDlg=$('guideDlg');
+  function openGuideDlg(){
+    if(!guideDlg)return;
+    if($('backupMsg'))$('backupMsg').textContent='';
+    if(typeof guideDlg.showModal==='function'){
+      if(!guideDlg.open)guideDlg.showModal();
+    }else{
+      guideDlg.setAttribute('open','');
+    }
+    track('guide_open');
+  }
+  if($('btnOpenGuide'))$('btnOpenGuide').onclick=openGuideDlg;
+  if($('btnA2hsGuide'))$('btnA2hsGuide').onclick=openGuideDlg;
+  // Safari fallback for closedby="any" (Modern Web Guidance)
+  if(guideDlg && !('closedBy' in HTMLDialogElement.prototype)){
+    var pressedOutside=false;
+    var isOutside=function(e){
+      var r=guideDlg.getBoundingClientRect();
+      return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;
+    };
+    guideDlg.addEventListener('pointerdown',function(e){pressedOutside=isOutside(e)});
+    guideDlg.addEventListener('pointerup',function(e){if(pressedOutside&&isOutside(e))guideDlg.close()});
+  }
+  if($('btnMakeBackup'))$('btnMakeBackup').onclick=function(){
+    var raw='';
+    try{raw=localStorage.getItem('dc_lists')||'{}'}catch(e){raw='{}'}
+    var obj={};
+    try{obj=JSON.parse(raw)}catch(e){obj={}}
+    var keys=Object.keys(obj);
+    if(!keys.length){
+      $('backupMsg').textContent='你暫時未儲存任何詞表，先喺上面輸入詞表再撳「💾 儲存」就得。';
+      return;
+    }
+    var code='TTBK1:'+btoa(unescape(encodeURIComponent(raw)));
+    $('backupCodeBox').value=code;
+    $('backupCodeBox').select();
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(code);
+      }else{
+        document.execCommand('copy');
+      }
+      $('backupMsg').textContent='✅ 已複製 '+keys.length+' 份詞表嘅備份碼！快啲貼去自己 WhatsApp 留底。';
+    }catch(e){
+      $('backupMsg').textContent='✅ 已產生 '+keys.length+' 份詞表備份碼，請長按上面個框全選複製。';
+    }
+    track('backup_export',keys.length);
+  };
+  if($('btnRestoreBackup'))$('btnRestoreBackup').onclick=function(){
+    var val=($('backupCodeBox').value||'').trim();
+    if(val.indexOf('TTBK1:')!==0){
+      $('backupMsg').textContent='⚠️ 備份碼格式唔啱（應該係 TTBK1: 開頭），請檢查有冇漏字。';
+      return;
+    }
+    try{
+      var json=decodeURIComponent(escape(atob(val.slice(6))));
+      var parsed=JSON.parse(json);
+      if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw new Error('bad');
+      var cur={};
+      try{cur=JSON.parse(localStorage.getItem('dc_lists')||'{}')}catch(e){cur={}}
+      var n=0;
+      Object.keys(parsed).forEach(function(k){cur[k]=parsed[k];n++});
+      localStorage.setItem('dc_lists',JSON.stringify(cur));
+      if(typeof refreshSaved==='function')refreshSaved();
+      $('backupMsg').textContent='✅ 成功還原 '+n+' 份詞表！你可以喺主頁下拉選單揀返嚟用。';
+      track('backup_restore',n);
+    }catch(e){
+      $('backupMsg').textContent='⚠️ 還原失敗：備份碼可能唔完整，請重新複製完整備份碼。';
+    }
+  };
 
   /* ⚠️ 一定要喺 initGen 之後行：#gen 係擁有者工具，唔可以被 #unlock 攔走。
      兩者 hash 唔同，互不衝突，但次序寫死咗就唔會將來改亂。 */

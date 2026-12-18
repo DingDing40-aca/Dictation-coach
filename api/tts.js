@@ -12,9 +12,12 @@ export const config = { runtime: 'edge' };
    而等級係喺 request body 揀嘅 —— 條 key 攔唔到。
    用固定對照表就算有人偽造請求，最貴都只係燒到 $4/1M 嗰檔。 */
 const VOICES = {
-  c: 'en-GB-Wavenet-C',   // Cathy
-  f: 'en-GB-Wavenet-F',   // Ava（2026-10-01 加；同 Cathy 同一個 WaveNet 價錢）
-  d: 'en-GB-Wavenet-D'    // Deacons
+  c:   { lang: 'en-GB',  name: 'en-GB-Wavenet-C' },   // Cathy
+  f:   { lang: 'en-GB',  name: 'en-GB-Wavenet-F' },   // Ava（2026-10-01 加；同 Cathy 同一個 WaveNet 價錢）
+  d:   { lang: 'en-GB',  name: 'en-GB-Wavenet-D' },   // Deacons
+  hka: { lang: 'yue-HK', name: 'yue-HK-Standard-A' }, // 廣東話女聲（陳老師）
+  hkb: { lang: 'yue-HK', name: 'yue-HK-Standard-B' }, // 廣東話男聲（李老師）
+  tw:  { lang: 'cmn-TW', name: 'cmn-TW-Wavenet-A' }   // 普通話女聲（林老師）
 };
 const DEFAULT_VOICE = VOICES.c;
 
@@ -50,7 +53,7 @@ export default async function handler(req) {
 
   /* 對照表查唔到就跌返預設，唔會 error —— 前端升級咗傳新代號、
      後端未 deploy 嘅時候，家長聽到嘅係 Cathy，唔係一個壞掉嘅播放器。 */
-  const voiceName = VOICES[(url.searchParams.get('v') || '').toLowerCase()] || DEFAULT_VOICE;
+  const voiceSpec = VOICES[(url.searchParams.get('v') || '').toLowerCase()] || DEFAULT_VOICE;
 
   /* curl 偽造得到，只係擋住最低成本嘅網頁盜用。
      真正嘅成本上限喺 GCP 嗰邊嘅配額設定。
@@ -78,7 +81,7 @@ export default async function handler(req) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           input: { text },
-          voice: { languageCode: 'en-GB', name: voiceName },
+          voice: { languageCode: voiceSpec.lang, name: voiceSpec.name },
           audioConfig: {
             audioEncoding: 'MP3',
             /* 一定要用 Google 嘅 speakingRate，唔可以用 client 嘅

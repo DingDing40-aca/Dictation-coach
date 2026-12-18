@@ -926,26 +926,36 @@
   .checkline{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.9rem;color:var(--ink);cursor:pointer;min-height:44px}
   .checkline input[type="checkbox"]{width:18px;height:18px;accent-color:var(--accent);border-radius:4px;cursor:pointer;flex:none}
 
-  /* Plus 卡：取消 2px 粗綠框、全卡統一靠左、標題 font-weight: 600 */
-  .pricing{border:1px solid var(--line);background:var(--surface);text-align:left}
-  .phead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
-  .pbrand{font-size:.78rem;letter-spacing:.04em;color:var(--accent);font-weight:600}
-  .pprice{font-size:.82rem;color:var(--ink-muted)}
-  .pprice b{font-size:1.85rem;font-weight:700;color:var(--accent);letter-spacing:-.02em}
-  .ptitle{font-size:1.08rem;font-weight:600;color:var(--ink);margin-bottom:4px;text-align:left}
-  .psub{font-size:.84rem;color:var(--ink-muted);margin-bottom:16px;text-align:left}
-  .pfeat{display:flex;gap:12px;margin-bottom:13px;align-items:flex-start;text-align:left}
-  .pfeat-i{flex:0 0 36px;height:36px;border-radius:50%;background:var(--surface-tint);color:var(--accent);display:flex;align-items:center;justify-content:center}
-  .pfeat-i svg{width:18px;height:18px;stroke-width:1.75}
-  .pfeat-t{font-size:.96rem;font-weight:600;color:var(--ink);line-height:1.4;margin-bottom:2px}
-  .pfeat-s{font-size:.82rem;color:var(--ink-muted);line-height:1.55}
-  .pfoot{border-top:1px solid var(--line);margin-top:16px;padding-top:12px;font-size:.8rem;color:var(--ink-muted);text-align:left;margin-bottom:12px}
+  /* Plus 卡：還原 IMG_4436.png 風格（2px 黑板綠框、綠色粗體主標、置中信任頁腳） */
+  .pricing{border:2px solid var(--accent);background:var(--surface);text-align:left}
+  .phead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+  .pbrand{font-size:.76rem;letter-spacing:1.4px;color:var(--accent);font-weight:700}
+  .pprice{font-size:.82rem;color:var(--ink-muted);line-height:1}
+  .pprice b{font-size:2rem;font-weight:700;color:var(--accent);letter-spacing:-1px}
+  .ptitle{font-size:1.2rem;font-weight:700;color:var(--accent);margin-bottom:5px;line-height:1.35;text-align:left}
+  .psub{font-size:.86rem;color:var(--ink-muted);margin-bottom:18px;text-align:left}
+  .pfeat{display:flex;gap:12px;margin-bottom:15px;align-items:flex-start;text-align:left}
+  .pfeat-i{flex:0 0 38px;height:38px;border-radius:50%;background:var(--surface-tint);color:var(--accent);display:flex;align-items:center;justify-content:center}
+  .pfeat-i svg{width:19px;height:19px;stroke-width:1.75}
+  .pfeat-t{font-size:1.02rem;font-weight:700;color:var(--ink);line-height:1.35;margin-bottom:2px}
+  .pfeat-s{font-size:.83rem;color:var(--ink-muted);line-height:1.55}
+  .pfoot{border-top:1px solid var(--line);margin-top:18px;padding-top:13px;font-size:.8rem;color:var(--ink-muted);text-align:center;margin-bottom:13px}
+
+  /* OCR 拍照教學：錯誤 vs 正確（手機剪裁）對比圖 */
+  .ocr-cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px;text-align:left}
+  .ocr-cmp-item{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}
+  .ocr-cmp-item.good{background:var(--surface-tint);border-color:#B7CEC1}
+  .ocr-cmp-lbl{display:flex;align-items:center;gap:4px;font-size:.76rem;font-weight:700;margin-bottom:6px}
+  .ocr-cmp-item.bad .ocr-cmp-lbl{color:#B42318}
+  .ocr-cmp-item.good .ocr-cmp-lbl{color:var(--accent)}
+  .ocr-cmp-svg{display:block;width:100%;height:auto;border-radius:6px;background:#fff;border:1px solid #E4E6E2}
+  .ocr-cmp-cap{font-size:.73rem;color:var(--ink-muted);line-height:1.4;margin-top:6px}
 
   /* 取消其餘虛線框與舊橫額粗框 */
-  .a2hs,.sharein{background:var(--surface-tint);border:1px solid #D3E0D8;border-radius:12px}
+  .a2hs,.sharein{background:var(--surface-tint);border:1px solid #C6D9CE;border-radius:12px}
   .plusbox,.optin{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
   .payafter{border-top:1px solid var(--line)}
-  .plusok{background:var(--surface-tint);color:var(--accent);border:1px solid #D3E0D8;border-radius:10px;padding:10px 13px;font-size:.86rem;font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  .plusok{background:var(--surface-tint);color:var(--accent);border:1px solid #C6D9CE;border-radius:10px;padding:10px 13px;font-size:.86rem;font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:12px}
   .iabwarn{background:var(--badge-bg);border:1px solid #F3D999;color:var(--badge-ink);border-radius:10px;padding:10px 12px;font-size:.83rem}
   .gd-note{background:var(--badge-bg);border:1px solid #F3D999;color:var(--badge-ink)}
   .startbar{padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
@@ -1561,12 +1571,70 @@ I like fruit."></textarea>
   <div class="modal hidden" id="ocrModal">
     <div class="modal-box">
       <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> 影相入字</h3>
+
+      <!-- 圖示說明：錯誤（影到多餘雜物）vs 正確（手機剪裁只留詞語部分） -->
+      <div class="ocr-cmp" aria-label="拍照示範對比">
+        <div class="ocr-cmp-item bad">
+          <div class="ocr-cmp-lbl">
+            <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            錯誤示範
+          </div>
+          <svg class="ocr-cmp-svg" viewBox="0 0 150 112" role="img" aria-label="錯誤示範：影到成張紙同好多多餘內容">
+            <!-- Desk background -->
+            <rect x="0" y="0" width="150" height="112" fill="#ECEAE3"/>
+            <!-- Full tilted/cluttered sheet -->
+            <rect x="14" y="8" width="122" height="96" rx="4" fill="#FFFFFF" stroke="#D5D7D2"/>
+            <!-- Clutter: School header & Name/Date -->
+            <rect x="22" y="14" width="66" height="6" rx="2" fill="#CBD0CC"/>
+            <rect x="94" y="14" width="34" height="6" rx="2" fill="#E0E3DF"/>
+            <rect x="22" y="24" width="106" height="4" rx="2" fill="#E6E8E4"/>
+            <!-- Clutter: Unrelated doodle/box -->
+            <rect x="96" y="34" width="32" height="24" rx="4" fill="#F2E4E4" stroke="#E2B4B4" stroke-dasharray="2 2"/>
+            <circle cx="112" cy="46" r="6" fill="#E2B4B4"/>
+            <!-- Tiny buried word list -->
+            <text x="22" y="42" font-size="7" fill="#525E58" font-family="sans-serif">1. apple</text>
+            <text x="22" y="51" font-size="7" fill="#525E58" font-family="sans-serif">2. banana</text>
+            <text x="22" y="60" font-size="7" fill="#525E58" font-family="sans-serif">3. orange</text>
+            <!-- Clutter: Extra exercise below -->
+            <line x1="22" y1="68" x2="128" y2="68" stroke="#E0E3DF"/>
+            <rect x="22" y="74" width="90" height="4" rx="2" fill="#D5D8D4"/>
+            <rect x="22" y="82" width="104" height="4" rx="2" fill="#E0E3DF"/>
+            <rect x="22" y="90" width="76" height="4" rx="2" fill="#E0E3DF"/>
+            <!-- Red warning slash badge -->
+            <circle cx="132" cy="18" r="10" fill="#B42318"/>
+            <path d="M128 14 L136 22 M136 14 L128 22" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div class="ocr-cmp-cap">影到標題、姓名、其他題目同桌面雜物</div>
+        </div>
+
+        <div class="ocr-cmp-item good">
+          <div class="ocr-cmp-lbl">
+            <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            正確示範
+          </div>
+          <svg class="ocr-cmp-svg" viewBox="0 0 150 112" role="img" aria-label="正確示範：用手機剪裁功能只保留默書詞語部分">
+            <!-- Cropped dim outer area -->
+            <rect x="0" y="0" width="150" height="112" fill="#E4EBE7"/>
+            <!-- Clean cropped focus box -->
+            <rect x="16" y="14" width="118" height="84" rx="4" fill="#FFFFFF"/>
+            <!-- Smartphone crop corner handles -->
+            <path d="M16 26 V14 H28 M122 14 H134 V26 M16 86 V98 H28 M122 98 H134 V86" fill="none" stroke="#265341" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Crisp ordered dictation words -->
+            <text x="28" y="39" font-size="11" font-weight="600" fill="#1C2420" font-family="sans-serif">1. apple</text>
+            <text x="28" y="59" font-size="11" font-weight="600" fill="#1C2420" font-family="sans-serif">2. banana</text>
+            <text x="28" y="79" font-size="11" font-weight="600" fill="#1C2420" font-family="sans-serif">3. orange</text>
+            <!-- Green check badge -->
+            <circle cx="132" cy="18" r="10" fill="#265341"/>
+            <path d="M127.5 18 L130.5 21 L136.5 15" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="ocr-cmp-cap">用手機<b>剪裁</b>，只保留默書詞語部分</div>
+        </div>
+      </div>
+
       <ul class="ocrtips">
-        <li>支援學校<b>印刷體</b>詞表，暫時認唔到手寫字</li>
-        <li>平放拍攝，光線充足、四邊入曬相</li>
+        <li>支援學校<b>印刷體</b>詞表，會按相片原本次序貼上</li>
         <li id="ocrLangTip">中英夾雜都得，中文同 (v.)(adj.) 會自動剷走</li>
-        <li>入完可以隨時手動改錯字</li>
-        <li>相片只用嚟認字，貼堂唔會儲存</li>
+        <li>入完可隨時手動微調；相片只作認字，唔會儲存</li>
       </ul>
       <div class="btnrow">
         <button class="primary" id="btnOcrPick" style="flex:1">揀相 / 影相</button>
@@ -5250,14 +5318,49 @@ function tryNextImg(img){
       }
       var res;
       if(currentLang==='zh'){
-        var rawZh=(d.text||'').split(/[\n\r]+/).map(function(l){
-          return l.replace(/^\s*[\(\[（【]?\d{1,2}[\.\)\]）】、．]?\s*/,'')
-                  .replace(/[A-Za-z0-9\[\]\(\)\|]+/g,' ')
-                  .replace(/\s+/g,' ').trim();
-        }).filter(function(l){ return /[\u3400-\u9FFF]/.test(l) });
+        // 跟足相片原本排版順序（先按編號／否則按由上至下、由左至右座標）抽出中文詞語
+        var zhEntries=[];
+        var oLines=[];
+        try{oLines=ocrLines(d)||[]}catch(e){oLines=[]}
+        if(oLines.length){
+          oLines.forEach(function(ln,idx){
+            var ws=ln.words||[];
+            var txt=ws.length?ws.map(function(w){return w.text||''}).join(' '):(ln.text||'');
+            if(!/[\u3400-\u9FFF]/.test(txt))return;
+            var y0=Infinity,x0=Infinity,y1=0;
+            ws.forEach(function(w){
+              var b=wordBox(w);
+              if(b){if(b.y0<y0)y0=b.y0;if(b.x0<x0)x0=b.x0;if(b.y1>y1)y1=b.y1}
+            });
+            if(!isFinite(y0)){y0=idx*20;x0=0;y1=y0+16}
+            var mNum=txt.match(/^\s*[\(\[（【]?(\d{1,2})[\.\)\]）】、．]/);
+            zhEntries.push({
+              num:mNum?parseInt(mNum[1],10):null,
+              y0:y0,x0:x0,h:Math.max(12,y1-y0),idx:idx,txt:txt
+            });
+          });
+          var numCnt=zhEntries.filter(function(e){return e.num!==null}).length;
+          if(numCnt>=2){
+            zhEntries.sort(function(a,b){
+              if(a.num!==null&&b.num!==null&&a.num!==b.num)return a.num-b.num;
+              if(Math.abs(a.y0-b.y0)>Math.min(a.h,b.h)*0.6)return a.y0-b.y0;
+              return a.x0-b.x0;
+            });
+          }else{
+            zhEntries.sort(function(a,b){
+              if(Math.abs(a.y0-b.y0)>Math.min(a.h,b.h)*0.6)return a.y0-b.y0;
+              return a.x0-b.x0;
+            });
+          }
+        }
+        var rawLines=zhEntries.length?zhEntries.map(function(e){return e.txt}):(d.text||'').split(/[\n\r]+/);
         var zhOut=[], zhSeen={};
-        rawZh.forEach(function(l){
-          l.split(/[、，,\s]+/).forEach(function(tok){
+        rawLines.forEach(function(l){
+          var cleaned=l.replace(/^\s*[\(\[（【]?\d{1,2}[\.\)\]）】、．]?\s*/,'')
+                       .replace(/[A-Za-z0-9\[\]\(\)\|]+/g,' ')
+                       .replace(/\s+/g,' ').trim();
+          if(!/[\u3400-\u9FFF]/.test(cleaned))return;
+          cleaned.split(/[、，,\s]+/).forEach(function(tok){
             tok=tok.trim();
             if(tok && /[\u3400-\u9FFF]/.test(tok) && !zhSeen[tok]){ zhSeen[tok]=1; zhOut.push(tok); }
           });

@@ -127,7 +127,7 @@
         "AI 標準英式（en-GB）及美式（en-US）語音與真人發聲朗讀，支援慢速重讀",
         "學生可使用 iPad 或手機自主聽讀默書，無須家長全程伴讀",
         "即時自動串字批改，錯字自動排返隊尾循環重默直至全對",
-        "拍照 OCR 自動識別學校印刷詞語表並匯入生字",
+        "拍照 OCR 自動識別學校印刷詞表並匯入生字",
         "英文段落默書模式，支援逐句分組慢讀及朗讀標點符號（comma、full stop）",
         "一鍵生成並列印 A4 四線三格英文默書紙及家長答案頁"
       ]
@@ -181,36 +181,44 @@
   ]
 }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#FCFCF8;
-    --ink:#20304F;
+    /* Operate Mode 統一色盤 Token（收斂，不額外加色） */
+    --bg:#F4F3EE;
+    --surface:#FFFFFF;
+    --surface-tint:#EFF4F1;
+    --ink:#1C2420;
+    --ink-muted:#525E58;
+    --line:#E0E3DF;
+    --accent:#265341;
+    --accent-hover:#1D4133;
+    --badge-bg:#FEF3C7;
+    --badge-ink:#92400E;
+
+    /* 既有變數別名對齊，確保全站色彩統一 */
+    --paper:var(--surface);
+    --board-green:var(--accent);
+    --soft:var(--surface-tint);
+    --ink-soft:var(--ink-muted);
     --rule:#AFC6DC;
     --margin-red:#D8453C;
     --pen-red:#D8453C;
-    --board-green:#2E6E52;
-    --soft:#EEF1EA;
-    /* 次要字（說明、提示）同第三級字（skip 掣、細註）。
-       兩個喺 --paper 同 body 底色上面都過 WCAG AA 4.5:1：
-       --ink-soft 約 5.6:1，--ink-muted 約 4.9:1。
-       舊嘅 var(--ink-muted) 只有約 3.7:1，#9AA3B0 只有約 2.5:1 ——
-       定價卡底「一次過付清 · PayMe」呢句信任資料之前係全卡最難睇嘅字。 */
-    --ink-soft:#5C6675;
-    --ink-muted:#666F80;
-    --line:#D8D5C8;
-    --shadow:0 10px 30px rgba(32,48,79,.10);
+    --shadow:0 1px 3px rgba(28,36,32,.05), 0 8px 24px rgba(28,36,32,.04);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
   body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang HK","Microsoft JhengHei",sans-serif;
-    background:
-      radial-gradient(1200px 500px at 80% -10%, #E7EEE4 0%, transparent 60%),
-      #F2F3EF;
+    font-family:"IBM Plex Sans","Noto Sans TC",-apple-system,BlinkMacSystemFont,"PingFang HK","Microsoft JhengHei",sans-serif;
+    background:var(--bg);
     color:var(--ink);
+    line-height:1.65;
     min-height:100vh;
+    -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+  .wrap{max-width:680px;margin:0 auto;padding:20px 16px calc(96px + env(safe-area-inset-bottom))}
   /* 縮做一行：以前係第一屏最大嘅嘢，陌生家長未知呢個係咩，
      第一句讀到就係「好可能冇聲」。真係冇聲嗰陣 #noSound 會再詳細講。 */
   .iabwarn{background:#FFF4D6;border:1px solid #E8CC7A;border-radius:9px;
@@ -833,6 +841,115 @@
   .gd-row{display:flex;gap:8px;margin-top:9px}
   .gd-row button{flex:1;padding:10px;font-size:.85rem}
   .gd-msg{font-size:.81rem;margin-top:8px;min-height:1.2em;color:var(--board-green);font-weight:600}
+
+  /* ============ Operate Mode UI Refactor (DESIGN_VARIANCE:3, MOTION:2, DENSITY:5) ============ */
+  .ic{display:inline-block;width:16px;height:16px;vertical-align:-3px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+  .ic-sm{width:14px;height:14px;vertical-align:-2px}
+  .ic-lg{width:19px;height:19px;vertical-align:-4px}
+  .ic-pill{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--surface-tint);color:var(--accent);flex:none}
+  .ic-pill .ic{width:16px;height:16px;vertical-align:0}
+
+  /* 統一 1px 細線卡片、消除重陰影與粗綠框 */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px 18px;margin-bottom:14px}
+  .card h2{font-size:1rem;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px;color:var(--ink)}
+  .card-head-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .card-head-row h2{margin-bottom:0}
+
+  /* 輸入框最少 16px 防 iOS 自動放大，所有按鈕 >= 44px */
+  textarea,input[type=text],select{font-size:16px !important;line-height:1.55;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  textarea{min-height:132px;padding:12px 13px;font-family:"IBM Plex Sans","Noto Sans TC",sans-serif}
+  textarea:focus,input[type=text]:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  button,.paybtn,.wabtn,.demo-wa,.sharebar-wa{min-height:44px}
+  .primary{background:var(--accent);color:#fff;box-shadow:none;font-weight:600;border-radius:10px}
+  .primary:hover{background:var(--accent-hover)}
+  .secondary{background:var(--surface);color:var(--ink);border:1px solid var(--line);font-weight:500;border-radius:10px}
+  .secondary:hover{background:var(--surface-tint)}
+  .ghost{color:var(--ink-muted);font-weight:500}
+
+  /* Tabular numerals for prices & counts */
+  .pprice,.pprice b,.payprice,.payprice b,.startbar-n,.listcount,#countLabel{font-variant-numeric:tabular-nums}
+
+  /* 統一柔和 Badge（取代高飽和橙底白字） */
+  .newtag,.ocrbtn-tag.free{background:var(--badge-bg) !important;color:var(--badge-ink) !important;font-weight:600;border-radius:999px;padding:2px 8px;font-size:.72rem;letter-spacing:0}
+  .ocrbtn-tag,.plusbadge{background:var(--surface-tint);color:var(--accent);border:1px solid #D3E0D8;font-weight:600;border-radius:999px;padding:2px 8px;font-size:.72rem;letter-spacing:0;margin-left:6px}
+
+  /* 1. 語言分段與輕量試用連結（消除框線套框線） */
+  .lang-tabs,.mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border:1px solid var(--line);padding:4px;border-radius:11px;margin-bottom:14px}
+  .lang-tab,.mode-tab{border:0;background:transparent;color:var(--ink-muted);font-weight:600;font-size:.9rem;padding:8px 10px;border-radius:8px;cursor:pointer;font-family:inherit;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:background .12s,color .12s}
+  .lang-tab[aria-pressed="true"],.mode-tab[aria-pressed="true"]{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px rgba(28,36,32,.08)}
+  .lang-tab small,.mode-tab small{font-weight:400;font-size:.72rem;color:var(--ink-muted)}
+  .mode-tab-row{display:inline-flex;align-items:center;gap:5px}
+
+  .gradebar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+  .gradebar-lbl{font-size:.8rem;color:var(--ink-muted);font-weight:500}
+  .grade-chip{min-height:36px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:.82rem;font-weight:500;cursor:pointer;font-family:inherit}
+  .grade-chip:hover{background:var(--surface-tint);border-color:#C6D6CD;color:var(--accent)}
+
+  /* 輕量文字試用連結（降級原本兩個帶框 chip） */
+  .samplerow{display:flex;align-items:center;gap:16px;margin-top:8px;flex-wrap:wrap}
+  .samplerow .chip{flex:none;background:none;border:0;padding:6px 0;min-height:44px;font-size:.85rem;font-weight:500;color:var(--accent);display:inline-flex;align-items:center;gap:5px;border-radius:0;text-align:left}
+  .samplerow .chip:hover{text-decoration:underline}
+
+  /* 影相入字：淡黑板綠底色塊，無粗綠框，單行標題唔會孤字換行 */
+  .ocrbtn{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:12px 14px;background:var(--surface-tint);border:1px solid transparent;border-radius:11px;text-align:left;font-family:inherit;cursor:pointer;min-height:56px}
+  .ocrbtn:hover,.ocrbtn:active{background:#E4EEE8}
+  .ocrbtn-body{flex:1;min-width:0}
+  .ocrbtn-t{display:block;font-size:.94rem;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ocrbtn-s{display:block;font-size:.8rem;color:var(--ink-muted);line-height:1.45;margin-top:1px}
+  .ocrbtn-tag{position:static;flex:none;margin-left:auto}
+
+  /* 儲存／載入／刪除詞表收進可摺疊列 */
+  .saved-drawer{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+  .saved-drawer > summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;cursor:pointer;font-size:.88rem;font-weight:600;color:var(--ink-muted);user-select:none}
+  .saved-drawer > summary::-webkit-details-marker{display:none}
+  .saved-drawer > summary .sd-left{display:inline-flex;align-items:center;gap:7px}
+  .saved-drawer > summary .sd-chev{transition:transform .15s ease}
+  .saved-drawer[open] > summary .sd-chev{transform:rotate(180deg)}
+  .saved-drawer-body{padding-top:6px}
+  .save-tip-btn{display:inline-flex;align-items:center;gap:6px;width:auto;margin-top:8px;padding:6px 0;border:0;background:none;color:var(--accent);font-size:.84rem;font-weight:500;cursor:pointer;min-height:44px}
+  .save-tip-btn:hover{text-decoration:underline;background:none}
+
+  /* 進階設定：取消虛線框，改為簡潔文字折疊觸發列 */
+  .advtoggle{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;padding:8px 2px;background:none;border:0;border-top:1px solid var(--line);border-radius:0;font-family:inherit;font-size:.86rem;font-weight:500;color:var(--ink-muted);cursor:pointer;min-height:44px}
+  .advtoggle:hover,.advtoggle:active{background:none;color:var(--ink)}
+  .opt{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+  .opt label{font-size:.78rem;color:var(--ink-muted);font-weight:500;margin-bottom:4px}
+
+  /* PDF 列印區：降級為輕量可折疊次要卡片 + 清晰原生 Checkbox */
+  .pdf-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:14px}
+  .pdf-card summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;cursor:pointer;font-size:.92rem;font-weight:600;color:var(--ink);user-select:none}
+  .pdf-card summary::-webkit-details-marker{display:none}
+  .pdf-card summary .pdf-l{display:inline-flex;align-items:center;gap:9px}
+  .pdf-card summary .pdf-chev{color:var(--ink-muted);transition:transform .15s ease}
+  .pdf-card[open] summary .pdf-chev{transform:rotate(180deg)}
+  .pdf-card-body{padding:4px 0 16px;border-top:1px solid var(--line)}
+  .checkline{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.9rem;color:var(--ink);cursor:pointer;min-height:44px}
+  .checkline input[type="checkbox"]{width:18px;height:18px;accent-color:var(--accent);border-radius:4px;cursor:pointer;flex:none}
+
+  /* Plus 卡：取消 2px 粗綠框、全卡統一靠左、標題 font-weight: 600 */
+  .pricing{border:1px solid var(--line);background:var(--surface);text-align:left}
+  .phead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+  .pbrand{font-size:.78rem;letter-spacing:.04em;color:var(--accent);font-weight:600}
+  .pprice{font-size:.82rem;color:var(--ink-muted)}
+  .pprice b{font-size:1.85rem;font-weight:700;color:var(--accent);letter-spacing:-.02em}
+  .ptitle{font-size:1.08rem;font-weight:600;color:var(--ink);margin-bottom:4px;text-align:left}
+  .psub{font-size:.84rem;color:var(--ink-muted);margin-bottom:16px;text-align:left}
+  .pfeat{display:flex;gap:12px;margin-bottom:13px;align-items:flex-start;text-align:left}
+  .pfeat-i{flex:0 0 36px;height:36px;border-radius:50%;background:var(--surface-tint);color:var(--accent);display:flex;align-items:center;justify-content:center}
+  .pfeat-i svg{width:18px;height:18px;stroke-width:1.75}
+  .pfeat-t{font-size:.96rem;font-weight:600;color:var(--ink);line-height:1.4;margin-bottom:2px}
+  .pfeat-s{font-size:.82rem;color:var(--ink-muted);line-height:1.55}
+  .pfoot{border-top:1px solid var(--line);margin-top:16px;padding-top:12px;font-size:.8rem;color:var(--ink-muted);text-align:left;margin-bottom:12px}
+
+  /* 取消其餘虛線框與舊橫額粗框 */
+  .a2hs,.sharein{background:var(--surface-tint);border:1px solid #D3E0D8;border-radius:12px}
+  .plusbox,.optin{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  .payafter{border-top:1px solid var(--line)}
+  .plusok{background:var(--surface-tint);color:var(--accent);border:1px solid #D3E0D8;border-radius:10px;padding:10px 13px;font-size:.86rem;font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  .iabwarn{background:var(--badge-bg);border:1px solid #F3D999;color:var(--badge-ink);border-radius:10px;padding:10px 12px;font-size:.83rem}
+  .gd-note{background:var(--badge-bg);border:1px solid #F3D999;color:var(--badge-ink)}
+  .startbar{padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
+  body.has-startbar .wrap{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -857,12 +974,13 @@
 
   <!-- 兩個橫額擺喺價值說明之後：第一眼要先知呢個係咩，先至講點用得好啲。 -->
   <div class="iabwarn hidden" id="iabWarn">
-    🔇 FB／IG 入面可能冇聲，亦容易唔見詞表：撳右上角 <b>⋯</b> →<b>「喺瀏覽器開啟」</b><br>
-    <a class="iab-wa" id="iabWaSave" href="https://wa.me/?text=%E8%B2%BC%E5%A0%82%E4%B8%AD%E8%8B%B1%E6%96%87%E9%BB%98%E6%9B%B8%E5%B7%A5%E5%85%B7%EF%BC%9Ahttps%3A%2F%2Fwww.tiptonghk.com%0A%EF%BC%88%E7%94%A8%20Safari%20%E6%88%96%20Chrome%20%E9%96%8B%E5%B0%B1%E6%9C%89%E8%81%B2%EF%BC%8C%E4%BA%A6%E5%8F%AF%E4%BB%A5%E5%8A%A0%E5%85%A5%E4%B8%BB%E7%95%AB%E9%9D%A2%E5%84%B2%E4%BD%8E%E8%A9%9E%E8%A1%A8%EF%BC%89" target="_blank" rel="noopener">💬 傳去 WhatsApp 儲低，今晚用 Safari 開</a>
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+    FB／IG 入面可能冇聲，亦容易唔見詞表：撳右上角 <b>⋯</b> →<b>「喺瀏覽器開啟」</b><br>
+    <a class="iab-wa" id="iabWaSave" href="https://wa.me/?text=%E8%B2%BC%E5%A0%82%E4%B8%AD%E8%8B%B1%E6%96%87%E9%BB%98%E6%9B%B8%E5%B7%A5%E5%85%B7%EF%BC%9Ahttps%3A%2F%2Fwww.tiptonghk.com%0A%EF%BC%88%E7%94%A8%20Safari%20%E6%88%96%20Chrome%20%E9%96%8B%E5%B0%B1%E6%9C%89%E8%81%B2%EF%BC%8C%E4%BA%A6%E5%8F%AF%E4%BB%A5%E5%8A%A0%E5%85%A5%E4%B8%BB%E7%95%AB%E9%9D%A2%E5%84%B2%E4%BD%8E%E8%A9%9E%E8%A1%A8%EF%BC%89" target="_blank" rel="noopener"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> 傳去 WhatsApp 儲低，今晚用 Safari 開</a>
   </div>
 
   <div class="a2hs hidden" id="a2hs">
-    <div class="a2hs-h">📲 加到手機主畫面，詞表唔會唔見！</div>
+    <div class="a2hs-h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> 加到手機主畫面，詞表唔會唔見</div>
     <div class="a2hs-p" id="a2hsHow"></div>
     <div class="a2hs-row">
       <button class="primary hidden" id="btnA2hsGo">立即加到主畫面</button>
@@ -876,25 +994,28 @@
     <!-- 收到同班家長分享嘅詞表（網址有 #l=…）先出，見 initShareIn。
          收到嘅家長唔使打字：詞表已經喺下面個框，撳一下就開始。 -->
     <div class="sharein hidden" id="shareInBox">
-      <div class="sharein-h">📩 同班家長分享咗今次嘅默書範圍</div>
+      <div class="sharein-h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> 同班家長分享咗今次嘅默書範圍</div>
       <p class="sharein-p" id="shareInP"></p>
-      <button class="primary" id="shareInGo" type="button">▶ 開始默書</button>
+      <button class="primary" id="shareInGo" type="button">開始默書</button>
       <div class="sharein-s">範圍喺下面個框度，有錯可以直接改。</div>
     </div>
-    <div class="plusok" id="plusOkBadge">✅ 貼堂 Plus 已解鎖 · 中英文真人發聲、段落默書同影相入字已開通</div>
+    <div class="plusok" id="plusOkBadge">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      <span>貼堂 Plus 已解鎖 · 中英文真人發聲、段落默書同影相入字已開通</span>
+    </div>
     <div class="card">
       <div class="lang-tabs" role="group" aria-label="默書科目">
         <button class="lang-tab" id="tabLangEn" type="button" aria-pressed="true">
-          🇬🇧 英文默書<small>英式真人發聲 · 自動批改</small>
+          英文默書<small>英式發聲 · 自動批改</small>
         </button>
         <button class="lang-tab" id="tabLangZh" type="button" aria-pressed="false">
-          🇭🇰 中文默書 <span class="newtag">NEW</span><small>廣東話／普通話 · 紙筆默寫</small>
+          <span class="mode-tab-row">中文默書<span class="newtag">NEW</span></span><small>廣東話／普通話 · 紙筆默寫</small>
         </button>
       </div>
 
       <h2><span class="step-dot">1</span><span id="step1Title">貼上今個星期嘅英文詞表</span></h2>
       <div class="gradebar" aria-label="免打字即試">
-        <span class="gradebar-lbl">⚡ 免打字即試：</span>
+        <span class="gradebar-lbl">免打字即試：</span>
         <button class="grade-chip" type="button" data-grade="p12">小一二</button>
         <button class="grade-chip" type="button" data-grade="p34">小三四</button>
         <button class="grade-chip" type="button" data-grade="p56">小五六</button>
@@ -905,37 +1026,59 @@ banana
 orange
 I like fruit."></textarea>
       <div class="samplerow">
-        <button class="chip" id="btnDemo">▷ 試下單詞默書</button>
-        <button class="chip" id="btnDemoPara">▷ 試下段落默書</button>
+        <button class="chip" id="btnDemo" type="button"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>試下單詞默書</button>
+        <button class="chip" id="btnDemoPara" type="button"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>試下段落默書</button>
       </div>
-      <!-- OCR 自己一行：塞埋三個 chip 一行會迫到轉行，睇落好散。
-           而且呢個係付費功能，同兩個「試下」demo 唔同層次，唔應該平排。 -->
-      <button class="ocrbtn" id="btnOcr">
-        <span class="ocrbtn-t">📷 影詞表入字（中英文通用）</span>
-        <span class="ocrbtn-s" id="ocrBtnSub">影低學校印嘅詞語表，自動入字，唔使逐個打</span>
+      <!-- OCR 改為淡黑板綠底色塊，無粗綠框，單行標題 -->
+      <button class="ocrbtn" id="btnOcr" type="button">
+        <span class="ic-pill" aria-hidden="true">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+        </span>
+        <span class="ocrbtn-body">
+          <span class="ocrbtn-t">影相入字</span>
+          <span class="ocrbtn-s" id="ocrBtnSub">影低印刷詞表，自動轉文字免逐個打</span>
+        </span>
         <span class="ocrbtn-tag" id="ocrTag">Plus</span>
       </button>
       <!-- 檔案輸入收埋：iOS 要 label／JS 觸發先彈到「影相 / 相簿」選單。
            accept=image/* 加 capture 會強制即影，唔俾揀相簿，所以唔加 capture。 -->
       <input type="file" id="ocrFile" accept="image/*" style="display:none">
 
-      <div class="saverow">
-        <input type="text" id="listName" placeholder="詞表名（例如：P2 Unit 5）" autocomplete="off">
-        <button class="secondary" id="btnSave">💾 儲存</button>
-      </div>
-      <div class="saverow">
-        <select id="savedList"><option value="">— 揀返之前儲低嘅詞表 —</option></select>
-        <button class="secondary" id="btnLoad">載入</button>
-        <button class="secondary" id="btnDel" aria-label="刪除揀咗嘅詞表">🗑</button>
-      </div>
-      <div class="listcount" id="listCount"></div>
-      <div class="listmsg" id="listMsg"></div>
-      <button class="save-tip-btn" id="btnOpenGuide" type="button">📌 怕唔見詞表？教你點「加入主畫面」＋ 一鍵備份</button>
+      <!-- 儲存／載入／刪除詞表收進可摺疊列，未有已儲存詞表時隱藏垃圾桶掣 -->
+      <details class="saved-drawer" id="savedDrawer">
+        <summary>
+          <span class="sd-left">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <span>儲存或載入詞表</span>
+          </span>
+          <svg class="ic sd-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="saved-drawer-body">
+          <div class="saverow">
+            <input type="text" id="listName" placeholder="詞表名（例如：P2 Unit 5）" autocomplete="off">
+            <button class="secondary" id="btnSave" type="button">儲存</button>
+          </div>
+          <div class="saverow">
+            <select id="savedList"><option value="">— 揀返之前儲低嘅詞表 —</option></select>
+            <button class="secondary" id="btnLoad" type="button">載入</button>
+            <button class="secondary hidden" id="btnDel" type="button" aria-label="刪除揀咗嘅詞表">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            </button>
+          </div>
+          <div class="listcount" id="listCount"></div>
+          <div class="listmsg" id="listMsg"></div>
+          <button class="save-tip-btn" id="btnOpenGuide" type="button">
+            <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            怕唔見詞表？睇加入主畫面教學與一鍵備份
+          </button>
+        </div>
+      </details>
+
       <!-- 分享俾同班家長：自己入咗詞表（唔係示範、唔係收返嚟嗰份）先出。
            刻意做成細字連結：呢一格嘅主角係「開始默書」，唔好搶。
            結果頁嗰張分享卡先係主力（默完先知份詞表冇錯）。 -->
       <div class="sharebar hidden" id="shareBarS">
-        <a class="sharebar-wa" id="shareWaS" href="#" target="_blank" rel="noopener">📤 分享俾同班家長</a>
+        <a class="sharebar-wa" id="shareWaS" href="#" target="_blank" rel="noopener"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg> 分享俾同班家長</a>
         <button class="ghost" id="shareCopyS" type="button">複製訊息</button>
         <div class="optin-msg" id="shareMsgS"></div>
       </div>
@@ -943,11 +1086,19 @@ I like fruit."></textarea>
     </div>
 
     <div class="card">
-      <h2><span class="step-dot">2</span>設定</h2>
+      <h2><span class="step-dot">2</span>設定與開始</h2>
+      <!-- 單詞 / 段落 Plus 分段切換鍵：消除雙主掣衝突，只留一粒高權重主掣 -->
+      <div class="mode-tabs" role="group" aria-label="默書模式">
+        <button class="mode-tab" id="tabModeWord" type="button" aria-pressed="true">
+          單詞默書<small>逐個字或詞組朗讀</small>
+        </button>
+        <button class="mode-tab" id="tabModePara" type="button" aria-pressed="false">
+          <span class="mode-tab-row">段落默書<span class="plusbadge">Plus</span></span><small>逐句慢讀、讀埋標點</small>
+        </button>
+      </div>
+
       <!-- 漸進式呈現：六個下拉一次過攤開，家長第一眼就資訊過載。
-           預設只留最常改嘅兩個（速度、次序），其餘四個收埋。
-           ⚠️ 收埋唔等於冇 —— 啲 select 一直喺 DOM 度，
-              預設值照樣生效，收埋只係視覺上唔顯示。 -->
+           預設只留最常改嘅兩個（速度、讀音），其餘四個收埋。 -->
       <div class="opts">
         <div class="opt">
           <label>讀字速度</label>
@@ -956,15 +1107,16 @@ I like fruit."></textarea>
             <option value="1">正常</option>
           </select>
         </div>
-        <!-- 英文讀音由進階搬上嚟：把聲係家長最在意、最聽得出分別嘅設定，
-             唔應該收埋喺一個要撳開嘅摺疊區入面。次序反而好少人改，換咗落去。 -->
         <div class="opt">
           <label>英文讀音</label>
           <select id="optVoice"><option value="">自動揀</option></select>
           <div class="vhint" id="voiceHint"></div>
         </div>
       </div>
-      <button class="advtoggle" id="btnAdv">⚙️ 進階設定 <span id="advArrow">▾</span></button>
+      <button class="advtoggle" id="btnAdv" type="button">
+        <span class="mode-tab-row"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>進階設定</span>
+        <span id="advArrow">▾</span>
+      </button>
       <div class="opts hidden" id="advOpts">
         <div class="opt">
           <label>作答方式 <span class="newtag">NEW</span></label>
@@ -997,34 +1149,36 @@ I like fruit."></textarea>
         </div>
       </div>
       <div class="btnrow">
-        <button class="primary" id="btnStart">▶ 開始默書</button>
+        <button class="primary" id="btnStart" type="button">開始默書</button>
       </div>
-      <div class="btnrow">
-        <button class="secondary" id="btnPara" style="flex:1">📄 段落默書<span class="plusbadge">PLUS</span></button>
-      </div>
-      <div class="hint">逐句慢讀，讀埋標點符號。</div>
+      <!-- 保留原有 #btnPara ID 供既有 JS 邏輯（分享連結／段落流程）觸發 -->
+      <button class="hidden" id="btnPara" type="button" aria-hidden="true">段落默書</button>
+      <div class="hint hidden" id="paraModeHint">段落模式會逐句慢讀，並讀出逗號、句號等標點符號。</div>
     </div>
 
-    <div class="card">
-      <h2><span class="step-dot">🖨</span>列印／下載 PDF 默書紙</h2>
-      <label class="checkline"><input type="checkbox" id="optKey" checked> 附答案頁（方便家長核對）</label>
-      <div class="btnrow">
-        <button class="secondary" id="btnPrint" style="flex:1">列印 / 儲存 PDF</button>
+    <!-- PDF 列印區降級為輕量可折疊次要卡片，原生 Checkbox 明確區分開關狀態 -->
+    <details class="pdf-card">
+      <summary>
+        <span class="pdf-l">
+          <span class="ic-pill" aria-hidden="true">
+            <svg class="ic" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          </span>
+          <span>列印／下載 PDF 默書紙</span>
+        </span>
+        <svg class="ic pdf-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="pdf-card-body">
+        <label class="checkline"><input type="checkbox" id="optKey" checked> 附答案頁（方便家長核對）</label>
+        <div class="btnrow">
+          <button class="secondary" id="btnPrint" type="button" style="flex:1">列印 / 儲存 PDF</button>
+        </div>
       </div>
-    </div>
-    <!-- 定價卡。
-         · 位置：擺喺列印卡下面。行到呢度嘅人已經用完成個免費流程；
-           擺喺最頂，未用過就見到價錢，會嚇走人。
-         · 由來：之前成個站淨係得一句「睇下貼堂 Plus」，家長要撳入去先知
-           賣幾多錢、包咩 —— 22 個 pay_view、0 單。
-         · 用單卡清單，唔用免費 vs Plus 對比表：逐行對比反而引人諗
-           「免費夠唔夠用」。
-         · 文案講家長慳到咩，唔係列功能名。
-         · 圖標用內嵌 SVG，唔用 emoji —— 每部機 emoji 樣都唔同。
-         · 買咗嘅人唔應該再見到，見 refreshPricing。 -->
+    </details>
+
+    <!-- 定價卡：全卡統一靠左、標題字重 600、統一用「貼堂 Plus」「詞表」「影相入字」 -->
     <div class="card pricing" id="pricingCard">
       <div class="phead">
-        <span class="pbrand">貼堂 PLUS · 中英全科</span>
+        <span class="pbrand">貼堂 Plus · 中英全科</span>
         <span class="pprice">HK$<b>168</b></span>
       </div>
       <div class="ptitle">中英文默書一次搞掂，平過請一堂補習</div>
@@ -1032,7 +1186,7 @@ I like fruit."></textarea>
 
       <div class="pfeat">
         <span class="pfeat-i" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
                stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 4.5a3 3 0 0 1 3 3v4a3 3 0 0 1-6 0v-4a3 3 0 0 1 3-3z"/>
             <path d="M6 11a6 6 0 0 0 12 0M12 17v2.5"/>
@@ -1046,21 +1200,21 @@ I like fruit."></textarea>
 
       <div class="pfeat">
         <span class="pfeat-i" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
                stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.2l1.1-2h8.4l1.1 2h2.2A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/>
             <circle cx="12" cy="13" r="3.5"/>
           </svg>
         </span>
         <div>
-          <div class="pfeat-t">中英文影相匯入詞表</div>
-          <div class="pfeat-s">影低學校張印刷詞表，1 秒自動轉成默書內容</div>
+          <div class="pfeat-t">影相入字（中英文通用）</div>
+          <div class="pfeat-s">影低學校印刷詞表，自動轉成可以默嘅內容</div>
         </div>
       </div>
 
       <div class="pfeat">
         <span class="pfeat-i" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
                stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 9.5h3.2L12 5.5v13L7.2 14.5H4z"/>
             <path d="M16 9.5a4 4 0 0 1 0 5"/>
@@ -1075,7 +1229,7 @@ I like fruit."></textarea>
 
       <div class="pfeat">
         <span class="pfeat-i" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
                stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 6.5A1.5 1.5 0 0 1 5.5 5h4L11 7h7.5A1.5 1.5 0 0 1 20 8.5v9A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5z"/>
             <path d="M12 10.5v5M9.5 13h5"/>
@@ -1089,7 +1243,7 @@ I like fruit."></textarea>
 
       <div class="pfoot">一次過付清 HK$168，永久用 · PayMe 或 AlipayHK</div>
       <div class="btnrow">
-        <button class="primary" id="btnPricingBuy" style="flex:1">解鎖 貼堂 Plus</button>
+        <button class="primary" id="btnPricingBuy" type="button" style="flex:1">解鎖貼堂 Plus</button>
       </div>
     </div>
 
@@ -1125,7 +1279,7 @@ I like fruit."></textarea>
     <article class="geo-article" aria-labelledby="geo-title">
       <details class="geo-details">
         <summary>
-          <span>📖 關於貼堂 TipTong｜香港小學 AI 英文默書指南與工具對比</span>
+          <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> 關於貼堂 TipTong｜香港小學 AI 英文默書指南與工具對比</span>
           <span class="geo-chev" aria-hidden="true">▾</span>
         </summary>
         <div class="geo-body">
@@ -1191,9 +1345,9 @@ I like fruit."></textarea>
       <div class="progress" id="progressBar"></div>
 
       <div class="speak-zone">
-        <button class="speak-btn" id="btnSpeak" aria-label="再聽一次">🔊</button>
+        <button class="speak-btn" id="btnSpeak" aria-label="再聽一次"><svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true" style="width:28px;height:28px"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
         <div class="speak-label">撳一下再聽一次</div>
-        <button class="slow-btn" id="btnSlow">🐢 慢啲讀</button>
+        <button class="slow-btn" id="btnSlow"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 慢啲讀</button>
       </div>
 
       <div class="ruled-box">
@@ -1203,7 +1357,7 @@ I like fruit."></textarea>
       </div>
 
       <div class="nosound hidden" id="noSound">
-        🔇 <b>冇聲？</b>你可能喺 Facebook／IG 內置瀏覽器入面開緊。<br>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg> <b>冇聲？</b>你可能喺 Facebook／IG 內置瀏覽器入面開緊。<br>
         撳右上角 <b>⋯</b> → <b>「喺瀏覽器開啟」</b>，用 Safari 或 Chrome 開就會有聲。<br>
         （唔想開聲都用得：直接串字對答案，或者撳下面列印默書紙。）
       </div>
@@ -1275,7 +1429,7 @@ I like fruit."></textarea>
       <div class="hint" id="voiceTip"></div>
 
       <div class="nosound hidden" id="paraNoSound">
-        🔇 <b>冇聲？</b>你可能喺 Facebook／IG 內置瀏覽器入面開緊。<br>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg> <b>冇聲？</b>你可能喺 Facebook／IG 內置瀏覽器入面開緊。<br>
         撳右上角 <b>⋯</b> → <b>「喺瀏覽器開啟」</b>，用 Safari 或 Chrome 開就會有聲。
       </div>
 
@@ -1315,22 +1469,22 @@ I like fruit."></textarea>
            完全隱形，如果連邀請都收唔到，就係全 app 最投入嗰批人接觸唔到。 -->
       <!-- 分享卡（同單詞結果頁 shareBoxR 一樣，見 maybeShowShare）。 -->
       <div class="optin hidden" id="shareBoxP">
-        <div class="optin-h">📤 同班家長都要默呢段</div>
+        <div class="optin-h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg> 同班家長都要默呢段</div>
         <p class="optin-p" id="sharePP"></p>
         <div class="optin-row single">
-          <a class="wa-btn" id="shareWaP" href="#" target="_blank" rel="noopener">💬 分享去 WhatsApp 班群</a>
+          <a class="wa-btn" id="shareWaP" href="#" target="_blank" rel="noopener"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> 分享去 WhatsApp 班群</a>
         </div>
         <button class="ghost" id="shareCopyP" type="button">複製訊息（用其他 app 分享）</button>
         <div class="optin-msg" id="shareMsgP"></div>
         <button class="ghost" id="shareSkipP" type="button">唔使喇</button>
       </div>
-      <div class="sharetip hidden" id="shareTipP">💡 下次學校派新範圍，你都可以喺貼堂入好之後撳「📤 分享俾同班家長」，幫埋其他家長。</div>
+      <div class="sharetip hidden" id="shareTipP">提示：下次學校派新範圍，你都可以喺貼堂入好之後撳「分享俾同班家長」，幫埋其他家長。</div>
       <div class="optin hidden" id="optinBox2">
-        <div class="optin-h">📦 免費英文詞表包</div>
+        <div class="optin-h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 9.4l-9-5.19"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> 免費英文詞表包</div>
         <p class="optin-p">小一至小六常見英文詞，跟返香港課程排好，貼上去即刻用，唔使自己打字。
            加入 WhatsApp 群組，每兩星期派一批新詞表，新功能亦都會喺度先公佈。</p>
         <div class="optin-row single">
-          <a class="wa-btn" id="btnOptin2" href="#" target="_blank" rel="noopener">💬 加入 WhatsApp 群組</a>
+          <a class="wa-btn" id="btnOptin2" href="#" target="_blank" rel="noopener"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> 加入 WhatsApp 群組</a>
         </div>
         <div class="optin-msg" id="optinMsg2"></div>
         <button class="ghost" id="btnOptinSkip2">下次先</button>
@@ -1406,7 +1560,7 @@ I like fruit."></textarea>
   <!-- ============ OCR ============ -->
   <div class="modal hidden" id="ocrModal">
     <div class="modal-box">
-      <h3>📷 影詞表入字</h3>
+      <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> 影相入字</h3>
       <ul class="ocrtips">
         <li>支援學校<b>印刷體</b>詞表，暫時認唔到手寫字</li>
         <li>平放拍攝，光線充足、四邊入曬相</li>
@@ -1435,7 +1589,7 @@ I like fruit."></textarea>
       <button class="modal-x" id="gvWallX" aria-label="關閉">×</button>
       <div class="gvw-h"><span id="gvwName1">Cathy</span> 嘅試用期完咗</div>
       <p class="gvw-p">
-        多謝你呢排用貼堂 🙏 你頭三日默書用緊嘅係 <b id="gvwName2">Cathy</b> 真人發聲，
+        多謝你呢排用貼堂，你頭三日默書用緊嘅係 <b id="gvwName2">Cathy</b> 真人發聲，
         試用期已經用完，之後會轉返基本發聲。
       </p>
       <div class="ab">
@@ -1461,7 +1615,7 @@ I like fruit."></textarea>
 
       <div id="plusStep1">
         <div class="phead">
-          <span class="pbrand">貼堂 PLUS · 中英全科</span>
+          <span class="pbrand">貼堂 Plus · 中英全科</span>
           <span class="pprice">HK$<b>168</b></span>
         </div>
         <div class="ptitle">中英文默書一次搞掂，平過請一堂補習</div>
@@ -1499,7 +1653,7 @@ I like fruit."></textarea>
             </svg>
           </span>
           <div>
-            <div class="pfeat-t">中英文影相匯入詞表</div>
+            <div class="pfeat-t">影相入字（中英文通用）</div>
             <div class="pfeat-s">影低學校張印刷詞表，自動轉成可以默嘅內容</div>
           </div>
         </div>
@@ -1581,7 +1735,7 @@ I like fruit."></textarea>
   <dialog class="guide-dlg" id="guideDlg" closedby="any" aria-labelledby="guideDlgTitle">
     <div class="gd-in">
       <div class="gd-head">
-        <h2 id="guideDlgTitle">📌 3 步加入主畫面，詞表唔會唔見</h2>
+        <h2 id="guideDlgTitle"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> 3 步加入主畫面，詞表唔會唔見</h2>
         <form method="dialog"><button class="gd-x" aria-label="關閉">×</button></form>
       </div>
       <div class="gd-note">
@@ -1650,12 +1804,12 @@ I like fruit."></textarea>
       </div>
 
       <div class="gd-sec">
-        <h3>💾 一鍵備份／換機還原所有詞表</h3>
+        <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> 一鍵備份／換機還原所有詞表</h3>
         <p>怕換手機或者清錯快取？撳「複製備份碼」貼去自己 WhatsApp 留底，隨時貼返入嚟一秒還原。</p>
         <textarea class="gd-code" id="backupCodeBox" placeholder="撳「產生備份碼」會顯示你所有詞表；或者貼上舊備份碼再撳「還原詞表」"></textarea>
         <div class="gd-row">
-          <button class="primary" id="btnMakeBackup" type="button">📋 產生並複製備份碼</button>
-          <button class="secondary" id="btnRestoreBackup" type="button">🔄 還原詞表</button>
+          <button class="primary" id="btnMakeBackup" type="button"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> 產生並複製備份碼</button>
+          <button class="secondary" id="btnRestoreBackup" type="button"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg> 還原詞表</button>
         </div>
         <div class="gd-msg" id="backupMsg"></div>
       </div>
@@ -1683,29 +1837,29 @@ I like fruit."></textarea>
            分享帶嚟新家長，入群只係留住舊家長。每份詞表最多問一次
            （分享咗或者撳「唔使喇」就唔再問嗰份），跳過三份唔同詞表就唔再問。 -->
       <div class="optin hidden" id="shareBoxR">
-        <div class="optin-h">📤 同班家長都要默呢份</div>
+        <div class="optin-h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg> 同班家長都要默呢份</div>
         <p class="optin-p" id="sharePR"></p>
         <div class="optin-row single">
-          <a class="wa-btn" id="shareWaR" href="#" target="_blank" rel="noopener">💬 分享去 WhatsApp 班群</a>
+          <a class="wa-btn" id="shareWaR" href="#" target="_blank" rel="noopener"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> 分享去 WhatsApp 班群</a>
         </div>
         <button class="ghost" id="shareCopyR" type="button">複製訊息（用其他 app 分享）</button>
         <div class="optin-msg" id="shareMsgR"></div>
         <button class="ghost" id="shareSkipR" type="button">唔使喇</button>
       </div>
-      <div class="sharetip hidden" id="shareTipR">💡 下次學校派新範圍，你都可以喺貼堂入好之後撳「📤 分享俾同班家長」，幫埋其他家長。</div>
+      <div class="sharetip hidden" id="shareTipR">提示：下次學校派新範圍，你都可以喺貼堂入好之後撳「分享俾同班家長」，幫埋其他家長。</div>
 
       <div class="optin hidden" id="optinBox">
-        <div class="optin-h">📦 免費英文詞表包</div>
+        <div class="optin-h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 9.4l-9-5.19"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> 免費英文詞表包</div>
         <p class="optin-p">小一至小六常見英文詞，跟返香港課程排好，貼上去即刻用，唔使自己打字。
            加入 WhatsApp 群組，每兩星期派一批新詞表，新功能亦都會喺度先公佈。</p>
         <div class="optin-row single">
-          <a class="wa-btn" id="btnOptin" href="#" target="_blank" rel="noopener">💬 加入 WhatsApp 群組</a>
+          <a class="wa-btn" id="btnOptin" href="#" target="_blank" rel="noopener"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> 加入 WhatsApp 群組</a>
         </div>
         <div class="optin-msg" id="optinMsg"></div>
         <button class="ghost" id="btnOptinSkip">下次先</button>
       </div>
       <div class="plusbox hidden" id="plusBox">
-        <div class="plusbox-h">📖 下次可以更快開始</div>
+        <div class="plusbox-h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> 下次可以更快開始</div>
         <p class="plusbox-p" id="plusBoxP"></p>
         <button class="plusbox-cta" id="plusBoxGo">了解 Plus</button>
         <button class="ghost" id="btnPlusBoxSkip">唔使喇</button>
@@ -2765,7 +2919,7 @@ function tryNextImg(img){
     var msg=$('plusMsg');
     if(msg){
       msg.className='modal-msg ok';
-      msg.textContent='✅ 解鎖成功！貼堂 Plus 已經永久開通'+
+      msg.textContent='解鎖成功！貼堂 Plus 已經永久開通'+
         (seeded?'，即刻幫你試一段示範短文。':'。');
     }
     /* 停一停先跳，唔係一閃而過 —— 呢句嘢係佢付咗錢之後唯一嘅收據。 */
@@ -3756,6 +3910,8 @@ function tryNextImg(img){
     });
     sel.value=cur;
     if(sel.value!==cur)sel.value='';
+    var delBtn=$('btnDel');
+    if(delBtn)delBtn.classList.toggle('hidden',names.length===0);
 
     var lc=$('listCount');
     if(lc){
@@ -4098,7 +4254,7 @@ function tryNextImg(img){
   }
   function disarmDel(){
     delArmed=''; if(delTimer){clearTimeout(delTimer);delTimer=null}
-    var b=$('btnDel'); b.classList.remove('armed'); b.textContent='🗑';
+    var b=$('btnDel'); b.classList.remove('armed'); b.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';
   }
   $('savedList').addEventListener('change',function(){disarmDel();listSay('')});
   $('btnDel').onclick=function(){
@@ -4431,7 +4587,7 @@ function tryNextImg(img){
      inline onerror 由解析嗰刻已經生效，先接得住。 */
 
   /* ==================================================================
-     OCR：影學校列印出嚟嘅詞語表，自動入字（Plus 功能）
+     OCR：影學校列印出嚟嘅詞表，自動入字（Plus 功能）
      ------------------------------------------------------------------
      ⚠️ 只支援印刷體。手寫辨識率太低，會變成家長投訴認錯字，
         所以介面三個位都寫明「只影得列印出嚟嘅」，唔好淡化。
@@ -4495,10 +4651,10 @@ function tryNextImg(img){
   }
 
   /* ==================================================================
-     OCR 後處理：詞語表同短文要用完全唔同嘅清理方式
+     OCR 後處理：詞表同短文要用完全唔同嘅清理方式
      ------------------------------------------------------------------
      實測兩種輸入：
-     (A) 中英夾雜詞語表 —— "Abuse (v.) 虐待"、"焦慮 Associate(with) (v.)"
+     (A) 中英夾雜詞表 —— "Abuse (v.) 虐待"、"焦慮 Associate(with) (v.)"
          Tesseract 用 eng 模式讀中文會吐垃圾字母，排版又會走位，
          成句留低就係亂碼。要抽返個英文字出嚟。
      (B) 純英文短文 —— 一行就係一句，要原封不動保留，
@@ -4551,7 +4707,7 @@ function tryNextImg(img){
       else toks.forEach(function(t){if(looksLikeWord(t))raw.push(t)});
     });
     /* Tesseract 讀中文吐出嚟嘅殘留（EJ、SEE、FEB、SAREE）多數係全大階，
-       而香港詞語表嘅英文字用 Title case 或者細階。所以只要成份表入面
+       而香港詞表嘅英文字用 Title case 或者細階。所以只要成份表入面
        有正常大細階嘅字，就當全大階嗰啲係垃圾。
        ⚠️ 如果成張表本身就係全大階（有啲學校咁印），呢個判斷會關咗，
           唔會誤殺 —— 見下面 hasMixed。 */
@@ -4584,11 +4740,11 @@ function tryNextImg(img){
       out.push(l); return out;
     },[]);
   }
-  /* 判斷係詞語表定短文。
-     訊號一：有中文 —— 香港嘅詞語表先會中英對照，短文唔會。
+  /* 判斷係詞表定短文。
+     訊號一：有中文 —— 香港嘅詞表先會中英對照，短文唔會。
      訊號二：有詞性標記 (v.) (n.) (adj.)。
      訊號三：平均每行少過 4 個英文字 —— 短文一行係一句，一定長過呢個。
-     任何一個中就當詞語表：判錯做詞語表最多係拆散咗，家長改得返；
+     任何一個中就當詞表：判錯做詞表最多係拆散咗，家長改得返；
      判錯做短文就會留住成堆亂碼，睇落似個 app 壞咗。 */
   function looksLikeWordlist(lines){
     var joined=lines.join('\n');
@@ -4711,7 +4867,7 @@ function tryNextImg(img){
      呢類編號做分隔，將每格拆返做一行詞組。輸出次序：左欄晒先到右欄
      （1–5 再 6–10），同工作紙讀法一致。
      只喺認到結構先用（≥3 個編號，或 ≥2 行有明顯分欄而且每格平均 ≥2 個字），
-     否則回傳 null，行返舊嘅詞語表／短文邏輯 —— 中英對照詞語表（每格一個字）
+     否則回傳 null，行返舊嘅詞表／短文邏輯 —— 中英對照詞表（每格一個字）
      唔會誤入呢條路。 */
   var NUM_TOKEN=/^[\(\[]?\d{1,2}[.,:)\]]$/;
   /* 工作紙上面嘅標題／表頭／標籤，唔係默書內容。2026-10-01 用 64 張、
@@ -5160,7 +5316,7 @@ function tryNextImg(img){
     var tip=$('ocrTrial');
     if(tip){
       tip.classList.toggle('hidden',plusUnlocked());
-      if(!plusUnlocked())tip.textContent='🎁 你有 '+ocrLeft()+' 次免費試用，成功認到字先計。';
+      if(!plusUnlocked())tip.textContent='你有 '+ocrLeft()+' 次免費試用，成功認到字先計。';
     }
     $('ocrModal').classList.remove('hidden');
     track('ocr_open',plusUnlocked()?'plus':'trial');
@@ -5442,7 +5598,7 @@ function tryNextImg(img){
     var ln=$('listName');
     if(ln)ln.placeholder=currentLang==='zh'?'詞表名（例如：小三 中文第三課）':'詞表名（例如：P2 Unit 5）';
     var ot=$('ocrLangTip');
-    if(ot)ot.textContent=currentLang==='zh'?'支援繁體中文詞語表，編號同英文字會自動剷走':'中英夾雜都得，中文同 (v.)(adj.) 會自動剷走';
+    if(ot)ot.textContent=currentLang==='zh'?'支援繁體中文詞表，編號同英文字會自動剷走':'中英夾雜都得，中文同 (v.)(adj.) 會自動剷走';
     var vl=document.querySelector('label[for="optVoice"]')||($('optVoice')&&$('optVoice').previousElementSibling);
     if(vl&&vl.tagName==='LABEL')vl.textContent=currentLang==='zh'?'中文讀音（廣東話／普通話）':'英文讀音';
     // 中文默書預設用「寫喺紙上」，英文預設「喺手機打字」
@@ -5512,16 +5668,16 @@ function tryNextImg(img){
       }else{
         document.execCommand('copy');
       }
-      $('backupMsg').textContent='✅ 已複製 '+keys.length+' 份詞表嘅備份碼！快啲貼去自己 WhatsApp 留底。';
+      $('backupMsg').textContent='已複製 '+keys.length+' 份詞表嘅備份碼！快啲貼去自己 WhatsApp 留底。';
     }catch(e){
-      $('backupMsg').textContent='✅ 已產生 '+keys.length+' 份詞表備份碼，請長按上面個框全選複製。';
+      $('backupMsg').textContent='已產生 '+keys.length+' 份詞表備份碼，請長按上面個框全選複製。';
     }
     track('backup_export',keys.length);
   };
   if($('btnRestoreBackup'))$('btnRestoreBackup').onclick=function(){
     var val=($('backupCodeBox').value||'').trim();
     if(val.indexOf('TTBK1:')!==0){
-      $('backupMsg').textContent='⚠️ 備份碼格式唔啱（應該係 TTBK1: 開頭），請檢查有冇漏字。';
+      $('backupMsg').textContent='備份碼格式唔啱（應該係 TTBK1: 開頭），請檢查有冇漏字。';
       return;
     }
     try{
@@ -5534,12 +5690,45 @@ function tryNextImg(img){
       Object.keys(parsed).forEach(function(k){cur[k]=parsed[k];n++});
       localStorage.setItem('dc_lists',JSON.stringify(cur));
       if(typeof refreshSaved==='function')refreshSaved();
-      $('backupMsg').textContent='✅ 成功還原 '+n+' 份詞表！你可以喺主頁下拉選單揀返嚟用。';
+      $('backupMsg').textContent='成功還原 '+n+' 份詞表！你可以喺主頁下拉選單揀返嚟用。';
       track('backup_restore',n);
     }catch(e){
-      $('backupMsg').textContent='⚠️ 還原失敗：備份碼可能唔完整，請重新複製完整備份碼。';
+      $('backupMsg').textContent='還原失敗：備份碼可能唔完整，請重新複製完整備份碼。';
     }
   };
+
+  /* ============ Operate Mode: 單詞 / 段落 Plus 分段切換 → 單一主掣 ============ */
+  var currentMode='word';
+  function applyModeUI(mode){
+    currentMode=(mode==='para')?'para':'word';
+    var bw=$('tabModeWord'), bp=$('tabModePara'), hint=$('paraModeHint'), st=$('btnStart');
+    if(bw)bw.setAttribute('aria-pressed',String(currentMode==='word'));
+    if(bp)bp.setAttribute('aria-pressed',String(currentMode==='para'));
+    if(hint)hint.classList.toggle('hidden',currentMode!=='para');
+    if(st)st.textContent=(currentMode==='para')?'開始段落默書':'開始默書';
+  }
+  if($('tabModeWord'))$('tabModeWord').onclick=function(){applyModeUI('word')};
+  if($('tabModePara'))$('tabModePara').onclick=function(){applyModeUI('para')};
+  if($('btnStart')){
+    $('btnStart').addEventListener('click',function(e){
+      if(currentMode==='para'){
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        if($('btnPara'))$('btnPara').click();
+      }
+    },true);
+  }
+  if($('btnDemoPara')){
+    $('btnDemoPara').addEventListener('click',function(){
+      applyModeUI('para');
+      var st=$('btnStart');
+      if(st)setTimeout(function(){st.scrollIntoView({block:'center',behavior:'smooth'})},140);
+    });
+  }
+  if($('btnDemo')){
+    $('btnDemo').addEventListener('click',function(){applyModeUI('word')});
+  }
+  applyModeUI('word');
 
   /* ⚠️ 一定要喺 initGen 之後行：#gen 係擁有者工具，唔可以被 #unlock 攔走。
      兩者 hash 唔同，互不衝突，但次序寫死咗就唔會將來改亂。 */

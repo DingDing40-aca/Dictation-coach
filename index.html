@@ -807,29 +807,32 @@
   .grade-chip{border:1.5px solid #C9C6B8;background:#fff;color:var(--ink);border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:600;cursor:pointer;font-family:inherit}
   .grade-chip:hover,.grade-chip:active{background:var(--soft);border-color:var(--board-green);color:var(--board-green)}
   .iab-wa{display:inline-block;margin-top:7px;padding:7px 13px;background:var(--board-green);color:#fff;border-radius:8px;font-weight:700;font-size:.82rem;text-decoration:none}
-  .save-tip-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;padding:9px 12px;border-radius:10px;border:1px dashed #B9C7BE;background:#F6F8F5;color:var(--board-green);font-size:.83rem;font-weight:700;cursor:pointer;font-family:inherit}
-  .save-tip-btn:hover{background:#EAF2ED}
+  .save-tip-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#F6F8F5;color:var(--board-green);font-size:.84rem;font-weight:700;cursor:pointer;font-family:inherit}
+  .save-tip-btn:hover{background:#EAF2ED;border-color:#B5CBBF}
 
-  dialog.guide-dlg{width:min(92vw,440px);max-height:86vh;margin:auto;padding:0;border:1px solid #E4E2D8;border-radius:18px;background:var(--paper);color:var(--ink);box-shadow:0 18px 44px rgba(32,48,79,.22);overflow:auto}
+  dialog.guide-dlg{width:min(94vw,430px);max-height:86vh;margin:auto;padding:0;border:1px solid #E4E2D8;border-radius:18px;background:var(--paper);color:var(--ink);box-shadow:0 18px 44px rgba(32,48,79,.22);overflow:auto}
   dialog.guide-dlg:modal{overscroll-behavior:contain}
   dialog.guide-dlg::backdrop{background:rgba(28,36,32,.52);overflow:hidden;overscroll-behavior:contain}
-  .gd-in{padding:20px 18px 22px}
-  .gd-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-  .gd-head h2{margin:0;font-size:1.06rem;color:var(--ink)}
-  .gd-x{border:0;background:var(--soft);color:var(--ink);width:34px;height:34px;border-radius:50%;font-size:1.15rem;cursor:pointer;line-height:1}
-  .gd-note{background:#FFF4D6;border:1px solid #E8CC7A;padding:10px 12px;border-radius:10px;font-size:.83rem;line-height:1.55;margin-bottom:14px;color:#5A4409}
-  .gd-steps{display:grid;gap:9px;margin-bottom:16px}
-  .gd-step{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
-  .gd-num{flex:0 0 22px;height:22px;border-radius:50%;background:var(--board-green);color:#fff;font-size:.76rem;font-weight:700;display:flex;align-items:center;justify-content:center}
-  .gd-txt{font-size:.85rem;line-height:1.55;color:var(--ink)}
-  .gd-txt b{color:var(--board-green)}
+  .gd-in{padding:18px 16px 20px}
+  .gd-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .gd-head h2{margin:0;font-size:1.04rem;color:var(--ink);line-height:1.35}
+  .gd-x{flex:none;border:0;background:var(--soft);color:var(--ink);width:34px;height:34px;border-radius:50%;font-size:1.15rem;cursor:pointer;display:grid;place-items:center;padding:0;outline:none}
+  .gd-x:focus-visible{outline:2px solid var(--board-green);outline-offset:2px}
+  .gd-note{background:#FFF4D6;border:1px solid #E8CC7A;padding:9px 11px;border-radius:10px;font-size:.81rem;line-height:1.5;margin-bottom:12px;color:#5A4409}
+  .gd-steps{display:grid;gap:10px;margin-bottom:14px}
+  .gd-step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+  .gd-step-h{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:.86rem;font-weight:700;color:var(--ink)}
+  .gd-num{flex:0 0 21px;height:21px;border-radius:50%;background:var(--board-green);color:#fff;font-size:.74rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+  .gd-illu{display:block;width:100%;height:auto;border-radius:9px;border:1px solid #E4E2D8;background:#F7F8F5}
+  .gd-android{font-size:.8rem;color:var(--ink-soft);background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px;line-height:1.5}
+  .gd-android b{color:var(--ink)}
   .gd-sec{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
-  .gd-sec h3{margin:0 0 6px;font-size:.94rem;color:var(--ink)}
-  .gd-sec p{margin:0 0 10px;font-size:.82rem;color:var(--ink-soft);line-height:1.5}
-  .gd-code{width:100%;box-sizing:border-box;min-height:66px;padding:9px;border-radius:10px;border:1.5px solid var(--line);font-family:"Menlo","Courier New",monospace;font-size:.76rem;background:#fff;resize:vertical}
+  .gd-sec h3{margin:0 0 5px;font-size:.93rem;color:var(--ink)}
+  .gd-sec p{margin:0 0 9px;font-size:.8rem;color:var(--ink-soft);line-height:1.5}
+  .gd-code{width:100%;box-sizing:border-box;min-height:60px;padding:9px;border-radius:10px;border:1.5px solid var(--line);font-family:"Menlo","Courier New",monospace;font-size:.75rem;background:#fff;resize:vertical}
   .gd-row{display:flex;gap:8px;margin-top:9px}
-  .gd-row button{flex:1;padding:10px;font-size:.86rem}
-  .gd-msg{font-size:.82rem;margin-top:8px;min-height:1.2em;color:var(--board-green);font-weight:600}
+  .gd-row button{flex:1;padding:10px;font-size:.85rem}
+  .gd-msg{font-size:.81rem;margin-top:8px;min-height:1.2em;color:var(--board-green);font-weight:600}
 </style>
 </head>
 <body>
@@ -1407,7 +1410,7 @@ I like fruit."></textarea>
       <ul class="ocrtips">
         <li>支援學校<b>印刷體</b>詞表，暫時認唔到手寫字</li>
         <li>平放拍攝，光線充足、四邊入曬相</li>
-        <li>中英夾雜都得，中文同 (v.)(adj.) 會自動剷走</li>
+        <li id="ocrLangTip">中英夾雜都得，中文同 (v.)(adj.) 會自動剷走</li>
         <li>入完可以隨時手動改錯字</li>
         <li>相片只用嚟認字，貼堂唔會儲存</li>
       </ul>
@@ -1574,35 +1577,81 @@ I like fruit."></textarea>
     </div>
   </div>
 
-  <!-- 原生 <dialog>：加入主畫面圖解教學 ＋ 詞表備份／還原（徹底解決家長詞表遺失投訴） -->
+  <!-- 原生 <dialog>：加入主畫面圖文並茂教學 ＋ 詞表備份／還原（徹底解決家長詞表遺失投訴） -->
   <dialog class="guide-dlg" id="guideDlg" closedby="any" aria-labelledby="guideDlgTitle">
     <div class="gd-in">
       <div class="gd-head">
-        <h2 id="guideDlgTitle">📌 點樣確保詞表永遠唔會唔見？</h2>
-        <form method="dialog"><button class="gd-x" aria-label="關閉" autofocus>×</button></form>
+        <h2 id="guideDlgTitle">📌 3 步加入主畫面，詞表唔會唔見</h2>
+        <form method="dialog"><button class="gd-x" aria-label="關閉">×</button></form>
       </div>
       <div class="gd-note">
-        <b>點解有時啲詞表會冇晒？</b><br>
-        如果喺 <b>Facebook／WhatsApp 入面直接開網頁</b>，或者用 Safari 超過 7 日冇開，手機系統會自動清除網頁暫存。只要跟下面 3 步<b>「加入主畫面」</b>，詞表就會穩穩陣陣保存！
+        <b>點解啲詞表有時會冇晒？</b> 喺 Facebook／WhatsApp 入面直接開，或者 Safari 7 日冇開，手機會自動清暫存。加入主畫面就變成獨立 App，詞表穩陣保存。
       </div>
+
       <div class="gd-steps">
         <div class="gd-step">
-          <span class="gd-num">1</span>
-          <div class="gd-txt"><b>iPhone 用戶：</b>先用 <b>Safari</b> 打開 <code>tiptonghk.com</code>（唔好喺 FB 入面開），再撳底部正中嘅 <b>分享圖示（⎋）</b>。</div>
+          <div class="gd-step-h"><span class="gd-num">1</span>用 Safari 開網頁，撳底部正中「分享」圖示</div>
+          <svg class="gd-illu" viewBox="0 0 340 88" role="img" aria-label="iPhone Safari 底部工具列：撳正中間嘅分享掣">
+            <rect x="0" y="0" width="340" height="88" fill="#F4F5F2"/>
+            <rect x="16" y="10" width="308" height="24" rx="12" fill="#E6E8E3"/>
+            <text x="170" y="26" text-anchor="middle" font-size="11" fill="#4A5550" font-family="-apple-system,sans-serif">tiptonghk.com</text>
+            <rect x="0" y="44" width="340" height="44" fill="#FFFFFF"/>
+            <line x1="0" y1="44" x2="340" y2="44" stroke="#E0E2DC" stroke-width="1"/>
+            <!-- Back / Forward -->
+            <path d="M40 60 L33 66 L40 72" fill="none" stroke="#9AA39E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M92 60 L99 66 L92 72" fill="none" stroke="#C5CBC7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Highlighted Share Icon -->
+            <circle cx="170" cy="66" r="19" fill="#FCECEC" stroke="#C2362E" stroke-width="2.2"/>
+            <rect x="162" y="62" width="16" height="14" rx="2.5" fill="none" stroke="#2E6E52" stroke-width="2"/>
+            <path d="M170 67 V54 M165 59 L170 54 L175 59" fill="none" stroke="#2E6E52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Bookmark / Tabs -->
+            <rect x="234" y="58" width="14" height="16" rx="2" fill="none" stroke="#9AA39E" stroke-width="1.8"/>
+            <rect x="292" y="61" width="12" height="12" rx="2" fill="none" stroke="#9AA39E" stroke-width="1.8"/>
+            <rect x="296" y="57" width="12" height="12" rx="2" fill="#fff" stroke="#9AA39E" stroke-width="1.8"/>
+            <!-- Callout tag -->
+            <rect x="196" y="54" width="66" height="22" rx="11" fill="#C2362E"/>
+            <text x="229" y="69" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="-apple-system,sans-serif">← 撳呢個</text>
+          </svg>
         </div>
+
         <div class="gd-step">
-          <span class="gd-num">2</span>
-          <div class="gd-txt">向上碌，揀 <b>「加入主畫面」</b>（＋ 號圖示），再撳右上角 <b>「新增」</b>。</div>
+          <div class="gd-step-h"><span class="gd-num">2</span>向上碌，揀「加入主畫面」再撳「新增」</div>
+          <svg class="gd-illu" viewBox="0 0 340 84" role="img" aria-label="分享選單入面揀加入主畫面">
+            <rect x="0" y="0" width="340" height="84" fill="#F2F3EF"/>
+            <rect x="18" y="10" width="304" height="30" rx="8" fill="#FFFFFF" stroke="#E4E2D8"/>
+            <text x="32" y="29" font-size="12" fill="#8B948F" font-family="-apple-system,sans-serif">拷貝連結</text>
+            <rect x="18" y="44" width="304" height="34" rx="9" fill="#EAF2ED" stroke="#2E6E52" stroke-width="2"/>
+            <text x="32" y="65" font-size="13" font-weight="700" fill="#1D2A24" font-family="-apple-system,sans-serif">加入主畫面</text>
+            <rect x="288" y="51" width="20" height="20" rx="5" fill="#2E6E52"/>
+            <path d="M298 56 V66 M293 61 H303" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
         </div>
+
         <div class="gd-step">
-          <span class="gd-num">3</span>
-          <div class="gd-txt"><b>Android 用戶：</b>用 Chrome 開網頁，撳右上角 <b>⋮</b> → <b>「加到主畫面 / 安裝應用程式」</b>。之後每次直接撳桌面「貼堂」圖示就得！</div>
+          <div class="gd-step-h"><span class="gd-num">3</span>以後直接喺手機桌面開「貼堂」，詞表永遠喺度</div>
+          <svg class="gd-illu" viewBox="0 0 340 86" role="img" aria-label="手機桌面出現貼堂圖示">
+            <rect x="0" y="0" width="340" height="86" fill="#EEF2EC"/>
+            <!-- Other muted app icons -->
+            <rect x="34" y="16" width="44" height="44" rx="11" fill="#DDE2DB"/>
+            <rect x="104" y="16" width="44" height="44" rx="11" fill="#DDE2DB"/>
+            <rect x="262" y="16" width="44" height="44" rx="11" fill="#DDE2DB"/>
+            <!-- TipTong App Icon highlighted -->
+            <rect x="176" y="11" width="54" height="54" rx="14" fill="none" stroke="#2E6E52" stroke-width="2" stroke-dasharray="4 3"/>
+            <rect x="181" y="16" width="44" height="44" rx="10" fill="#2E6E52"/>
+            <text x="203" y="45" text-anchor="middle" font-size="25" fill="#FCFCF8" font-family="serif" font-weight="700">貼</text>
+            <path d="M189 51 Q203 55 217 51" stroke="#D8453C" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            <text x="203" y="77" text-anchor="middle" font-size="11" font-weight="700" fill="#1D2A24" font-family="-apple-system,sans-serif">貼堂</text>
+          </svg>
+        </div>
+
+        <div class="gd-android">
+          <b>Android 用戶：</b>用 Chrome 開網頁 → 撳右上角 <b>⋮</b> → 揀 <b>「加到主畫面 / 安裝應用程式」</b>。
         </div>
       </div>
 
       <div class="gd-sec">
         <h3>💾 一鍵備份／換機還原所有詞表</h3>
-        <p>怕換手機或者清錯快取？撳「複製備份碼」貼去自己 WhatsApp 留底，隨時貼返入嚟一秒還原！</p>
+        <p>怕換手機或者清錯快取？撳「複製備份碼」貼去自己 WhatsApp 留底，隨時貼返入嚟一秒還原。</p>
         <textarea class="gd-code" id="backupCodeBox" placeholder="撳「產生備份碼」會顯示你所有詞表；或者貼上舊備份碼再撳「還原詞表」"></textarea>
         <div class="gd-row">
           <button class="primary" id="btnMakeBackup" type="button">📋 產生並複製備份碼</button>
@@ -5392,6 +5441,8 @@ function tryNextImg(img){
     }
     var ln=$('listName');
     if(ln)ln.placeholder=currentLang==='zh'?'詞表名（例如：小三 中文第三課）':'詞表名（例如：P2 Unit 5）';
+    var ot=$('ocrLangTip');
+    if(ot)ot.textContent=currentLang==='zh'?'支援繁體中文詞語表，編號同英文字會自動剷走':'中英夾雜都得，中文同 (v.)(adj.) 會自動剷走';
     var vl=document.querySelector('label[for="optVoice"]')||($('optVoice')&&$('optVoice').previousElementSibling);
     if(vl&&vl.tagName==='LABEL')vl.textContent=currentLang==='zh'?'中文讀音（廣東話／普通話）':'英文讀音';
     // 中文默書預設用「寫喺紙上」，英文預設「喺手機打字」

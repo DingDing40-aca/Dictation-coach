@@ -955,7 +955,8 @@
   .a2hs,.sharein{background:var(--surface-tint);border:1px solid #C6D9CE;border-radius:12px}
   .plusbox,.optin{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
   .payafter{border-top:1px solid var(--line)}
-  .plusok{background:var(--surface-tint);color:var(--accent);border:1px solid #C6D9CE;border-radius:10px;padding:10px 13px;font-size:.86rem;font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  .plusok{display:none;background:var(--surface-tint);color:var(--accent);border:1px solid #C6D9CE;border-radius:10px;padding:10px 13px;font-size:.86rem;font-weight:600;align-items:center;gap:8px;margin-bottom:12px}
+  body.plus-on .plusok{display:flex}
   .iabwarn{background:var(--badge-bg);border:1px solid #F3D999;color:var(--badge-ink);border-radius:10px;padding:10px 12px;font-size:.83rem}
   .gd-note{background:var(--badge-bg);border:1px solid #F3D999;color:var(--badge-ink)}
   .startbar{padding:10px 16px calc(12px + env(safe-area-inset-bottom))}

@@ -17,8 +17,8 @@
 <link rel="apple-touch-icon" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 
-<title>貼堂 TipTong｜英文默書練習</title>
-<meta name="description" content="貼上學校詞表，自動讀音、自動批改、錯字自動重默，一鍵列印默書紙。專為香港小學家長而設，適用於小一至小六。免費使用，無須註冊。">
+<title>貼堂 TipTong｜香港小學中英文 AI 默書練習</title>
+<meta name="description" content="貼上學校中英文詞表，英式英語／廣東話／普通話自動讀音、自動批改、錯字重默，一鍵列印四線三格及中文田字格默書紙。專為香港小一至小六家長而設，免費免註冊。">
 <!-- Facebook / WhatsApp 分享預覽卡。冇 og:image 個卡就得一條光禿禿嘅字，好少人撳。
      ⚠️ 將來換咗自購域名，下面三條絕對網址要一齊改。 -->
 <meta property="og:type" content="website">
@@ -784,6 +784,13 @@
     .rule .g2{height:4.2mm;border-bottom-width:.9pt;border-bottom-color:#C0392B}
     .rule .g3{height:4.2mm}
 
+    /* 中文田字格（十字虛線方格） */
+    .zh-grid{display:flex;gap:1.6mm;flex-wrap:wrap;flex:1}
+    .zh-cell{width:13mm;height:13mm;border:.7pt solid #4F6B5D;position:relative;box-sizing:border-box}
+    .zh-cell:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:.4pt dashed #B8C7BE}
+    .zh-cell:after{content:"";position:absolute;top:50%;left:0;right:0;border-top:.4pt dashed #B8C7BE}
+    .prow.zh-row .num{align-items:center;padding-bottom:0}
+
     .ans-note{font-size:9pt;color:#555;margin-top:4mm;line-height:1.6}
     .ans{margin-top:6mm;column-count:2;column-gap:14mm}
     .ans .a{display:flex;font-size:12pt;padding:3.2mm 0;
@@ -964,6 +971,14 @@
   .gd-note{background:var(--badge-bg);border:1px solid #F3D999;color:var(--badge-ink)}
   .startbar{padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
   body.has-startbar .wrap{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+  .demo-stage{height:148px}
+  #plusModal .modal-box{padding:18px 16px 16px}
+  #plusStep1 .phead{margin-bottom:10px}
+  #plusStep1 .ptitle{font-size:1.06rem;margin-bottom:10px}
+  #plusStep1 .pfeat{margin-bottom:10px}
+  #plusStep1 .pfoot{margin-top:10px;padding-top:9px;margin-bottom:9px}
+  #plusStep1 .btnrow{margin-top:10px}
+  #plusStep1 .ghost{padding:6px 10px;min-height:38px;font-size:.86rem}
 </style>
 </head>
 <body>
@@ -1023,7 +1038,7 @@
           英文默書<small>英式發聲 · 自動批改</small>
         </button>
         <button class="lang-tab" id="tabLangZh" type="button" aria-pressed="false">
-          <span class="mode-tab-row">中文默書<span class="newtag">NEW</span></span><small>廣東話／普通話 · 紙筆默寫</small>
+          <span class="mode-tab-row">中文默書<span class="newtag">NEW</span></span><small>廣東話 · 紙筆默寫</small>
         </button>
       </div>
 
@@ -1296,13 +1311,13 @@ I like fruit."></textarea>
     <article class="geo-article" aria-labelledby="geo-title">
       <details class="geo-details">
         <summary>
-          <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> 關於貼堂 TipTong｜香港小學 AI 英文默書指南與工具對比</span>
+          <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> 關於貼堂 TipTong｜香港小學中英文 AI 默書指南與工具對比</span>
           <span class="geo-chev" aria-hidden="true">▾</span>
         </summary>
         <div class="geo-body">
-          <h2 class="geo-title" id="geo-title">貼堂（TipTong）｜香港小學 AI 英文默書與生字練習平台</h2>
-          <p class="geo-summary">貼堂（TipTong）是香港首選免安裝小學英文默書網站。專為小一至小六（P1–P6）課程設計，提供 AI 英式／美式語音朗讀，讓學生用 iPad 或手機自主默書、即時批改及錯字重默，免家長伴讀。</p>
-          <h3 class="geo-subhead">香港小學英文默書溫習方式橫向比較</h3>
+          <h2 class="geo-title" id="geo-title">貼堂（TipTong）｜香港小學中英文 AI 默書與生字練習平台</h2>
+          <p class="geo-summary">貼堂（TipTong）是香港首選免安裝小學中英文默書網站。專為小一至小六（P1–P6）課程設計，提供 AI 英式／美式英語、廣東話及普通話語音朗讀，讓學生用 iPad 或手機自主默書、即時批改及錯字重默，免家長伴讀。</p>
+          <h3 class="geo-subhead">香港小學中英文默書溫習方式橫向比較</h3>
           <div class="geo-table-wrap">
             <table class="geo-table">
               <thead>
@@ -1322,15 +1337,15 @@ I like fruit."></textarea>
                 </tr>
                 <tr>
                   <th scope="row">發音標準度</th>
-                  <td>視乎家長個人英語口音及語速，較難維持一致的標準發音。</td>
-                  <td>多為通用美式機械語音，未必符合香港小學主流英式英語要求。</td>
-                  <td class="geo-win">支援貼近本地課程的標準英式（en-GB）及美式語音與真人發聲，可調慢速及讀出標點符號。</td>
+                  <td>視乎家長個人英語或普通話口音及語速，較難維持一致發音。</td>
+                  <td>多為通用美式機械語音，未必符合香港小學英式英語及廣東話默書要求。</td>
+                  <td class="geo-win">支援貼近本地課程的標準英式（en-GB）、廣東話（yue-HK）及普通話真人發聲，可調慢速及讀出中英文標點符號。</td>
                 </tr>
                 <tr>
                   <th scope="row">香港小學課程貼合度</th>
                   <td>完全跟隨學校詞表，但每次默書後須由家長逐字人手核對改卷。</td>
-                  <td>以海外閃卡及自建題庫為主，缺乏香港學校默書模式及四線三格練習紙。</td>
-                  <td class="geo-win">專為香港小一至小六（P1–P6）設計，支援貼上或拍照 OCR 匯入校本詞表、段落默書及一鍵列印 A4 四線三格默書紙。</td>
+                  <td>以海外閃卡及自建題庫為主，缺乏香港學校默書模式、四線三格及中文田字格練習紙。</td>
+                  <td class="geo-win">專為香港小一至小六（P1–P6）設計，支援貼上或拍照 OCR 匯入校本中英文詞表、段落默書及一鍵列印 A4 四線三格／中文田字格默書紙。</td>
                 </tr>
                 <tr>
                   <th scope="row">家長時間成本</th>
@@ -1400,7 +1415,7 @@ I like fruit."></textarea>
           <label>讀字速度</label>
           <select id="optParaRate">
             <option value="1">正常（快啲）</option>
-            <option value="0.85" selected>慢慢讀（同單詞默書一樣）</option>
+            <option value="0.85" selected>慢慢讀（初小）</option>
             <option value="0.5">最慢（逐隻字咁讀）</option>
           </select>
         </div>
@@ -1512,8 +1527,8 @@ I like fruit."></textarea>
   <!-- ============ Plus 解鎖 ============ -->
   <div class="startbar hidden" id="startBar">
     <div class="startbar-in">
-      <div class="startbar-n"><span id="startBarN">0 個字</span><small>設定喺下面，可以改</small></div>
-      <button class="primary" id="startBarGo" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>開始默書</button>
+      <div class="startbar-n"><span id="startBarN">共 0 個字</span><small id="startBarSub">英文 · 單詞模式</small></div>
+      <button class="primary" id="startBarGo" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span id="startBarBtnTxt">開始默書</span></button>
     </div>
   </div>
 
@@ -1559,7 +1574,7 @@ I like fruit."></textarea>
         <div class="demo-end">
           <div class="demo-nb" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="t demo-mono">because</span>
             <div class="demo-stamp on"><b>3/3</b><small>全對</small></div></div>
-          <div><h3>今晚溫默書，用貼堂</h3><div class="sub">免費 · 唔使註冊 · 小一至小六</div></div>
+          <div><h3>今晚溫默書，用貼堂</h3><div class="sub">免費 · 唔使註冊 · 小一至小六 · 中英文通用</div></div>
           <a class="demo-wa" id="demoSelf" href="#" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.9L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M8.5 11.5h7M8.5 14.5h4.5"/></svg>
             <span class="tx"><b>WhatsApp 儲低，今晚用</b><small>傳俾自己或者屋企人都得</small></span>
@@ -1769,13 +1784,13 @@ I like fruit."></textarea>
           </div>
 
           <div class="payqr hidden" id="alipayBox">
-            <img src="alipay.png.JPG" alt="AlipayHK 收款碼（早鳥價 HK$148）" class="payimg"
-                 onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='alipay.png.jpg'}">
-            <ol class="paysteps">
-              <li>長按上面個 QR，揀「儲存圖片」</li>
-              <li>開 AlipayHK → 掃一掃 → 撳右上角相簿，揀返張圖</li>
-              <li>輸入早鳥優惠金額 <b>HK$148</b>，確認付款</li>
-            </ol>
+            <p class="payqrnote" style="margin-top:0;color:var(--ink);font-weight:600">AlipayHK 收款碼更新中（早鳥價 HK$148）</p>
+            <p class="payqrnote">你可以直接用上面 <b>PayMe</b> 付款，或者撳下面 WhatsApp 搵我哋即刻發 <b>HK$148 AlipayHK 收款連結</b> 俾你。</p>
+            <div class="btnrow" style="margin-top:10px">
+              <a class="wabtn" style="flex:1;padding:10px;font-size:.9rem"
+                 href="https://wa.me/85298215212?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%A8%20AlipayHK%20%E4%BB%98%E6%97%A9%E9%B3%A5%E5%84%AA%E6%83%A0%20HK%24148%20%E8%A7%A3%E9%8E%96%E8%B2%BC%E5%A0%82%20Plus%EF%BC%8C%E9%BA%BB%E7%85%A9%E7%99%BC%E6%94%B6%E6%AC%BE%E7%A2%BC%EF%BC%8F%E9%80%A3%E7%B5%90%E4%BF%BE%E6%88%91%E3%80%82"
+                 target="_blank" rel="noopener">WhatsApp 拎 AlipayHK 收款連結</a>
+            </div>
           </div>
 
           <button class="ghost payqr-toggle" id="btnPayQr">用緊電腦？撳呢度出 PayMe QR</button>
@@ -3304,22 +3319,26 @@ function tryNextImg(img){
                   '!':'exclamation mark','.':'full stop',
                   '，':'comma','；':'semicolon','：':'colon','？':'question mark',
                   '！':'exclamation mark','。':'full stop'};
-  function punctNames(str){
-    var out=[];
-    for(var i=0;i<str.length;i++){if(PUNCT_NAME[str[i]])out.push(PUNCT_NAME[str[i]])}
-    return out.join(' ');
+  var PUNCT_NAME_ZH={',':'逗號','，':'逗號','、':'頓號',';':'分號','；':'分號',
+                     ':':'冒號','：':'冒號','?':'問號','？':'問號',
+                     '!':'感嘆號','！':'感嘆號','.':'句號','。':'句號'};
+  function punctNames(str,isZh){
+    var map=isZh?PUNCT_NAME_ZH:PUNCT_NAME, out=[];
+    for(var i=0;i<str.length;i++){if(map[str[i]])out.push(map[str[i]])}
+    return out.join(isZh?'，':' ');
   }
   function splitPunctParts(text){
+    var isZh=(currentLang==='zh'||/[\u3400-\u9FFF]/.test(text||''));
     var out=[],buf=[];
     tokenize(text).forEach(function(w){
-      var m=w.match(/^(.*?)([,;:.!?，；：？！。]+)$/);
+      var m=w.match(/^(.*?)([,;:.!?，；：？！。、]+)$/);
       if(!m){buf.push(w);return}
       if(m[1])buf.push(m[1]);
-      if(buf.length){out.push({t:buf.join(' '),p:false});buf=[]}
-      var nm=punctNames(m[2]);
+      if(buf.length){out.push({t:buf.join(isZh?'':' '),p:false});buf=[]}
+      var nm=punctNames(m[2],isZh);
       if(nm)out.push({t:nm,p:true});
     });
-    if(buf.length)out.push({t:buf.join(' '),p:false});
+    if(buf.length)out.push({t:buf.join(isZh?'':' '),p:false});
     return out.length?out:[{t:text,p:false}];
   }
 
@@ -3346,6 +3365,9 @@ function tryNextImg(img){
   function forSpeech(txt){
     var t=(txt||'').trim();
     if(!t)return t;
+    if(currentLang==='zh'||/[\u3400-\u9FFF]/.test(t)){
+      return /[.!?。！？,;:，；：]$/.test(t)?t:(t+'。');
+    }
     return /[.!?。！？,;:]$/.test(t)?t:t+'.';
   }
 
@@ -3357,9 +3379,11 @@ function tryNextImg(img){
     // cancel() 之後即刻 speak 會食咗開頭，要等一陣（同 speakSequence 一樣嘅教訓）
     paraTimer=setTimeout(function(){
       if(run!==paraRun)return;
+      var isZh=(currentLang==='zh'||/[\u3400-\u9FFF]/.test(txt||''));
       var u=new SpeechSynthesisUtterance(forSpeech(txt));
       var v=pickVoice();
-      if(v){u.voice=v;u.lang=v.lang||'en-US'}else{u.lang='en-US'}
+      if(v&&(!isZh||/^(zh|yue)/i.test(v.lang||''))){u.voice=v;u.lang=v.lang||(isZh?'zh-HK':'en-US')}
+      else{u.lang=isZh?'zh-HK':'en-US'}
       u.rate=rate;u.pitch=1;
       u.onstart=function(){$('paraNoSound').classList.add('hidden')};
       u.onend=fin;u.onerror=fin;
@@ -3409,19 +3433,16 @@ function tryNextImg(img){
       setTimeout(function(){ if(!settled)fail('to') },4000);   // 第一次要等 Google 合成
     }
 
-    // 呢個先係播一段文字嘅唯一入口：一律先試 audio/para/ 有冇預錄音檔，
-    // 冇就 fallback TTS。單字模式（n===0）同分組模式（n>0）以前用緊
-    // 兩條唔同嘅路，分組嗰條漏咗接 playParaAudio ——即係之前生成幾多
-    // 音檔都播唔到，因為分組先係預設同大部分人用緊嘅模式。
+    // 呢個先係播一段文字嘅唯一入口：中文直接行 Google 真人聲／系統語音（唔查英文靜態音檔）；
+    // 英文先試 Google 真人聲 → 靜態音檔 → 系統語音。
     function playChunk(text,onDone){
       if(run!==paraRun)return;
-      /* Plus 真人發聲排最前。之前段落默書完全冇接呢條路，
-         家長揀咗 Cathy 去到段落默書會靜靜哋變返 Karen ——
-         而佢唔會知發生咗咩事，只會覺得把聲時好時壞。 */
+      var isZh=(currentLang==='zh'||/[\u3400-\u9FFF]/.test(text||''));
       var gv=selectedGV();
       if(gv && gvAllowed()){
         playParaGV(text,gv,run,function(){
           if(run!==paraRun)return;
+          if(isZh){ speakOne(text,rate,run,onDone); return; }
           playParaAudio(text,wp,slow,run,function(){
             if(run!==paraRun)return;
             speakOne(text,rate,run,onDone);
@@ -3429,6 +3450,7 @@ function tryNextImg(img){
         },onDone);
         return;
       }
+      if(isZh){ speakOne(text,rate,run,onDone); return; }
       playParaAudio(text,wp,slow,run,function(){          // onFail -> TTS
         if(run!==paraRun)return;
         speakOne(text,rate,run,onDone);
@@ -3902,7 +3924,14 @@ function tryNextImg(img){
       return '<div class="sheet-foot"><span>貼堂 TipTong · '+dateStr+'</span>'+
              '<span>第 '+page+' / '+total+' 頁</span></div>';
     }
-    function ruleRow(n){
+    var isZhPrint=(currentLang==='zh'||words.some(function(w){return /[\u3400-\u9FFF]/.test(w)}));
+    function ruleRow(n,word){
+      if(isZhPrint){
+        var len=Math.max(6,Math.min(10,(word||'').replace(/\s+/g,'').length+1));
+        var cells='';
+        for(var k=0;k<len;k++) cells+='<div class="zh-cell"></div>';
+        return '<div class="prow zh-row"><div class="num">'+n+'.</div><div class="zh-grid">'+cells+'</div></div>';
+      }
       return '<div class="prow"><div class="num">'+n+'.</div>'+
         '<div class="rule"><div class="g g1"></div><div class="g g2"></div>'+
         '<div class="g g3"></div></div></div>';
@@ -3915,10 +3944,10 @@ function tryNextImg(img){
     for(var sIdx=0;sIdx<sheets;sIdx++){
       var from=sIdx*ROWS_PER_PAGE, to=Math.min(from+ROWS_PER_PAGE,words.length);
       var rows='';
-      for(var i=from;i<to;i++) rows+=ruleRow(i+1);
+      for(var i=from;i<to;i++) rows+=ruleRow(i+1,words[i]);
       p++;
       html+='<div class="sheet">'+
-        head('英文默書','ENGLISH DICTATION')+
+        head(isZhPrint?'中文默書':'英文默書',isZhPrint?'CHINESE DICTATION':'ENGLISH DICTATION')+
         '<div class="meta">'+
           '<div class="f"><span>姓名</span><div class="u u-name"></div></div>'+
           '<div class="f"><span>日期</span><div class="u u-date"></div></div>'+
@@ -4015,16 +4044,19 @@ function tryNextImg(img){
      選字準則：多音節、輔音分明。單音節短字（cat/book/of/was）正正就係
      實測證實 TTS 讀得最矇嗰批，唔可以攞嚟做第一印象。 */
   var DEMO_WORDS=['apple','banana','orange'];
+  var DEMO_WORDS_ZH=['圖書館','公園','開心'];
   /* 段落 demo：兩句短句，夠短唔會嚇親人，但足以示範
      逐句慢讀、讀標點、分組停頓、逐字批改呢幾樣嘢。
      用返初小識嘅字，唔好一開波就考起小朋友。 */
   var DEMO_PARA='I have a red bag. My bag is very big.';
+  var DEMO_PARA_ZH='今天天氣很好，我和媽媽一起去公園玩。';
 
   $('btnDemo').onclick=function(){
-    $('wordInput').value=DEMO_WORDS.join('\n');
+    $('wordInput').value=(currentLang==='zh'?DEMO_WORDS_ZH:DEMO_WORDS).join('\n');
     $('listName').value='';
     track('demo_click','word');
     refreshShareBar();
+    if(typeof startBarRefresh==='function')startBarRefresh();
     $('wordInput').scrollIntoView({block:'nearest'});
     /* 「開始默書」喺手機第一屏以下（~1,100px），撳完試用佢會以為冇反應。
        同段落 demo 一樣，直接帶佢去個掣。 */
@@ -4032,14 +4064,14 @@ function tryNextImg(img){
     if(st)setTimeout(function(){st.scrollIntoView({block:'center',behavior:'smooth'})},120);
   };
   $('btnDemoPara').onclick=function(){
-    $('wordInput').value=DEMO_PARA;
+    $('wordInput').value=(currentLang==='zh'?DEMO_PARA_ZH:DEMO_PARA);
     $('listName').value='';
     track('demo_click','para');
     refreshShareBar();
+    if(typeof startBarRefresh==='function')startBarRefresh();
     $('wordInput').scrollIntoView({block:'nearest'});
-    // 直接帶佢去段落默書，唔使佢自己再揾個掣
-    var b=$('btnPara');
-    if(b)setTimeout(function(){b.scrollIntoView({block:'center',behavior:'smooth'})},120);
+    var st=$('btnStart');
+    if(st)setTimeout(function(){st.scrollIntoView({block:'center',behavior:'smooth'})},120);
   };
 
   /* ==================================================================
@@ -4095,7 +4127,8 @@ function tryNextImg(img){
   }
   function infoTag(info){return (info.mode==='para'?'p':'w')+info.count}
   function isDemoText(n){
-    return n===normList(DEMO_WORDS.join('\n'))||n===normList(DEMO_PARA);
+    return n===normList(DEMO_WORDS.join('\n'))||n===normList(DEMO_PARA)||
+           n===normList(DEMO_WORDS_ZH.join('\n'))||n===normList(DEMO_PARA_ZH);
   }
   function listHash(n){return sha256Hex(n.toLowerCase()).slice(0,12)}
   /* 可唔可以分享：要係自己入嘅（唔係示範、唔係收返嚟嗰份未改過）、
@@ -5655,18 +5688,37 @@ function tryNextImg(img){
   if(demoAutoOk())setTimeout(function(){if(demoAutoOk())demoOpen('auto')},800);
 
   /* ---------- 固定喺底嘅「開始默書」＋ 用過之後收起介紹（2026-11-11）---------- */
+  var currentMode='word';
   var startInView=false;
   function startBarRefresh(){
     var bar=$('startBar'); if(!bar)return;
-    var n=getWords().length;
+    var raw=($('wordInput')?$('wordInput').value:'').trim();
+    var isPara=(currentMode==='para');
+    var sents=raw?splitSentences(raw):[];
+    var words=getWords();
+    var n=isPara?sents.length:words.length;
     var on=!views.setup.classList.contains('hidden') && n>0 && !startInView;
     bar.classList.toggle('hidden',!on);
     document.body.classList.toggle('has-startbar',on);
-    $('startBarN').textContent='共 '+n+' 個';
+    var langLbl=(currentLang==='zh')?'中文':'英文';
+    var paper=($('optAnswerMode')&&$('optAnswerMode').value==='paper');
+    $('startBarN').textContent=isPara?('共 '+n+' 句'):('共 '+n+' 個字');
+    var sub=$('startBarSub');
+    if(sub){
+      if(isPara){
+        sub.textContent=langLbl+' · 段落模式';
+      }else if(sents.length>=2 && raw.length>=20 && words.length<=2){
+        sub.textContent='似係短文，下面可轉段落模式';
+      }else{
+        sub.textContent=langLbl+' · '+(paper?'紙筆模式':'單詞模式');
+      }
+    }
+    var bt=$('startBarBtnTxt');
+    if(bt)bt.textContent=isPara?'開始段落默書':'開始默書';
   }
   $('startBarGo').onclick=function(){
-    track('start_bar',getWords().length);
-    $('btnStart').click();           // 同一個手勢，iOS 解鎖語音照樣有效
+    track('start_bar',(currentMode==='para'?'p':'w')+getWords().length);
+    $('btnStart').click();           // 同一個手勢，iOS 解鎖語音照樣有效，亦自動跟 currentMode 分流
   };
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){
@@ -5719,8 +5771,10 @@ function tryNextImg(img){
       $('optAnswerMode').value=(currentLang==='zh')?'paper':'type';
     }
     fillVoiceList();
+    startBarRefresh();
     if(userClicked)track('lang_switch',currentLang);
   }
+  if($('optAnswerMode'))$('optAnswerMode').addEventListener('change',startBarRefresh);
   if($('tabLangEn'))$('tabLangEn').onclick=function(){applyLangUI('en',true)};
   if($('tabLangZh'))$('tabLangZh').onclick=function(){applyLangUI('zh',true)};
   document.querySelectorAll('.grade-chip').forEach(function(btn){
@@ -5811,7 +5865,6 @@ function tryNextImg(img){
   };
 
   /* ============ Operate Mode: 單詞 / 段落 Plus 分段切換 → 單一主掣 ============ */
-  var currentMode='word';
   function applyModeUI(mode){
     currentMode=(mode==='para')?'para':'word';
     var bw=$('tabModeWord'), bp=$('tabModePara'), hint=$('paraModeHint'), st=$('btnStart');
@@ -5819,6 +5872,7 @@ function tryNextImg(img){
     if(bp)bp.setAttribute('aria-pressed',String(currentMode==='para'));
     if(hint)hint.classList.toggle('hidden',currentMode!=='para');
     if(st)st.textContent=(currentMode==='para')?'開始段落默書':'開始默書';
+    startBarRefresh();
   }
   if($('tabModeWord'))$('tabModeWord').onclick=function(){applyModeUI('word')};
   if($('tabModePara'))$('tabModePara').onclick=function(){applyModeUI('para')};

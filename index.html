@@ -987,7 +987,7 @@
   .mk-drawer-acts{display:inline-flex;gap:6px}
   .mk-drawer-acts button{min-height:36px;padding:4px 10px;font-size:.8rem;border-radius:8px}
   .mk-flag{min-height:36px !important;padding:4px 10px !important;font-size:.78rem !important;border-radius:8px;border:1px solid var(--line) !important;background:#fff !important;color:var(--ink-muted) !important;margin-left:6px;white-space:nowrap}
-  .mk-flag.saved{background:#FEECEC !important;border-color:#F2B8B5 !important;color:#B42318 !important;font-weight:600}
+  .mk-flag.on,.mk-flag.saved{background:#FEECEC !important;border-color:#F2B8B5 !important;color:#B42318 !important;font-weight:600}
 
   /* B1 朦字速溫入口（原地取代試用連結）＋全屏速溫卡 */
   .blur-entry{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:8px}
@@ -998,7 +998,7 @@
 
   .blur-stage{margin:16px 0 14px;padding:28px 18px 22px;border-radius:14px;background:var(--bg);border:1px solid var(--line);text-align:center;user-select:none;-webkit-user-select:none;cursor:pointer;position:relative}
   .blur-word{font-size:2rem;font-weight:700;color:var(--ink);letter-spacing:.03em;line-height:1.35;word-break:break-word;filter:blur(9px);transition:filter .18s ease;padding:6px 0}
-  .blur-word.clear{filter:blur(0)}
+  .blur-stage.revealed .blur-word,.blur-word.clear{filter:blur(0)}
   .blur-hint{font-size:.8rem;color:var(--ink-muted);margin-top:10px}
   .blur-tools{display:flex;justify-content:center;gap:10px;margin-top:14px}
   .blur-tools button{min-height:44px;padding:8px 14px;font-size:.86rem;display:inline-flex;align-items:center;gap:6px}
@@ -1013,12 +1013,13 @@
   .sharebar{margin-top:12px;padding:11px 13px;background:var(--surface-tint);border:1px solid #C6D9CE;border-radius:11px;display:flex;flex-direction:column;gap:8px}
   .sharebar-top{font-size:.82rem;font-weight:600;color:var(--accent);display:flex;align-items:center;gap:6px}
   .sharebar-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .sharebar-wa{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:1;padding:9px 12px;border-radius:9px;background:var(--accent);color:#fff !important;font-size:.86rem;font-weight:600;text-decoration:none;min-height:44px}
+  .sharebar-wa{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:1;padding:9px 12px;border-radius:9px;background:var(--accent);color:#fff !important;font-size:.86rem;font-weight:600;text-decoration:none;min-height:44px;white-space:nowrap}
   .sharebar-wa:hover{background:var(--accent-hover)}
-  .sharebar .ghost{border:1px solid #C6D9CE;background:#fff;color:var(--ink);border-radius:9px;padding:9px 12px;font-size:.84rem;min-height:44px}
+  .sharebar .ghost{border:1px solid #C6D9CE;background:#fff;color:var(--ink);border-radius:9px;padding:9px 12px;font-size:.84rem;min-height:44px;white-space:nowrap}
   .sharein-subrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
   .sharein-subrow button{min-height:44px;padding:8px 10px;font-size:.84rem;background:#fff;border:1px solid #C6D9CE;color:var(--accent);border-radius:9px;font-weight:600}
   .pcompare{background:var(--surface-tint);border:1px solid #C6D9CE;border-radius:10px;padding:9px 12px;font-size:.81rem;color:var(--accent);line-height:1.5;margin-bottom:14px;font-weight:500}
+  .hidden{display:none !important}
 </style>
 </head>
 <body>
@@ -1121,7 +1122,7 @@ I like fruit."></textarea>
         </span>
         <span class="ocrbtn-body">
           <span class="ocrbtn-t">影相入字</span>
-          <span class="ocrbtn-s" id="ocrBtnSub">影低印刷詞表，自動轉文字免逐個打</span>
+          <span class="ocrbtn-s" id="ocrBtnSub">影低印刷詞表，自動轉成文字</span>
         </span>
         <span class="ocrbtn-tag" id="ocrTag">Plus</span>
       </button>
@@ -1173,7 +1174,7 @@ I like fruit."></textarea>
           <span>一人入詞表，全班家長 1 秒免費接力用</span>
         </div>
         <div class="sharebar-row">
-          <a class="sharebar-wa" id="shareWaS" href="#" target="_blank" rel="noopener"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg> 分享去 WhatsApp 班群</a>
+          <a class="sharebar-wa" id="shareWaS" href="#" target="_blank" rel="noopener"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg> 分享去 WhatsApp</a>
           <button class="ghost" id="shareCopyS" type="button">複製班群通知</button>
         </div>
         <div class="optin-msg" id="shareMsgS"></div>
@@ -6178,7 +6179,7 @@ function tryNextImg(img){
     var vl=document.querySelector('label[for="optVoice"]')||($('optVoice')&&$('optVoice').previousElementSibling);
     if(vl&&vl.tagName==='LABEL')vl.textContent=currentLang==='zh'?'中文讀音（廣東話／普通話）':'英文讀音';
     // 中文默書預設用「寫喺紙上」，英文預設「喺手機打字」
-    if(userClicked && $('optAnswerMode')){
+    if($('optAnswerMode')){
       $('optAnswerMode').value=(currentLang==='zh')?'paper':'type';
     }
     fillVoiceList();

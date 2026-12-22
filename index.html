@@ -3661,8 +3661,8 @@ function tryNextImg(img){
     var left=paraLeft();
     el.classList.remove('hidden');
     el.innerHTML=left>0
-      ? '🎁 免費試用中，用完呢次仲有 <b>'+left+'</b> 次。'
-      : '🎁 呢次係最後一次免費試用。';
+      ? '免費試用中，用完呢次仲有 <b>'+left+'</b> 次。'
+      : '呢次係最後一次免費試用。';
   }
 
   function paraAnswers(){
@@ -3851,7 +3851,7 @@ function tryNextImg(img){
     if(plusPrompt){
       box.insertAdjacentHTML('afterbegin',
         '<div class="paratrial" style="margin-bottom:14px">'+
-        '🎁 你已經試晒 '+PARA_FREE+' 次段落默書。想繼續用，'+
+        '你已經試晒 '+PARA_FREE+' 次段落默書。想繼續用，'+
         '<button id="paraTrialGo" style="background:none;border:0;padding:0;font:inherit;'+
         'color:var(--board-green);font-weight:700;text-decoration:underline;cursor:pointer">'+
         '一次過 HK$'+PLUS_PRICE+'永久解鎖</button>。</div>');
@@ -4761,11 +4761,9 @@ function tryNextImg(img){
   }
   wireOptin('');
   wireOptin('2');
-  /* 免費試用一次。理由同段落默書一樣：實測 16 個人撞段落默書嘅牆、
-     14 個去咗睇價、0 個買 —— 冇試過就唔肯俾錢。OCR 更加要試，
-     因為家長根本唔知認得準唔準，冇試過嘅話 $88 係盲買。
-     只俾一次（唔係 3 次）：OCR 一次就睇得出準唔準，多俾只會少咗人買。 */
-  var OCR_FREE=1;
+  /* 免費試用兩次：家長可以英文同中文各試一次（或者第一次摸熟剪裁、第二次實戰），
+     成功認到字先扣次數。 */
+  var OCR_FREE=2;
   function ocrUsed(){
     try{return parseInt(localStorage.getItem('dc_ocr_runs')||'0',10)||0}catch(e){return 0}
   }
@@ -4779,7 +4777,11 @@ function tryNextImg(img){
   function refreshOcrTag(){
     var t=$('ocrTag');
     if(!t)return;
-    if(!plusUnlocked()&&ocrLeft()>0){t.textContent='免費試一次';t.className='ocrbtn-tag free'}
+    var left=ocrLeft();
+    if(!plusUnlocked()&&left>0){
+      t.textContent=(left===OCR_FREE)?('免費試 '+left+' 次'):('剩 '+left+' 次免費');
+      t.className='ocrbtn-tag free';
+    }
     else{t.textContent='Plus';t.className='ocrbtn-tag'}
   }
   refreshOcrTag();

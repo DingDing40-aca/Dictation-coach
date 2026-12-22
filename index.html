@@ -979,6 +979,46 @@
   #plusStep1 .pfoot{margin-top:10px;padding-top:9px;margin-bottom:9px}
   #plusStep1 .btnrow{margin-top:10px}
   #plusStep1 .ghost{padding:6px 10px;min-height:38px;font-size:.86rem}
+
+  /* ============ A1 跨週錯字本 · B1 朦字速溫 · C1 班群接力 ============ */
+  .grade-chip.mistake-pill{background:var(--badge-bg);color:var(--badge-ink);border-color:#F3D999;font-weight:700;display:inline-flex;align-items:center;gap:5px}
+  .grade-chip.mistake-pill:hover{background:#FDE68A;border-color:#E5B95C;color:var(--badge-ink)}
+  .mk-drawer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--badge-bg);border:1px solid #F3D999;border-radius:10px;padding:9px 11px;margin-bottom:10px;font-size:.83rem;color:var(--badge-ink)}
+  .mk-drawer-acts{display:inline-flex;gap:6px}
+  .mk-drawer-acts button{min-height:36px;padding:4px 10px;font-size:.8rem;border-radius:8px}
+  .mk-flag{min-height:36px !important;padding:4px 10px !important;font-size:.78rem !important;border-radius:8px;border:1px solid var(--line) !important;background:#fff !important;color:var(--ink-muted) !important;margin-left:6px;white-space:nowrap}
+  .mk-flag.saved{background:#FEECEC !important;border-color:#F2B8B5 !important;color:#B42318 !important;font-weight:600}
+
+  /* B1 朦字速溫入口（原地取代試用連結）＋全屏速溫卡 */
+  .blur-entry{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:8px}
+  .blur-trigger{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 14px;border-radius:10px;border:1px solid #C6D9CE;background:var(--surface-tint);color:var(--accent);font-size:.9rem;font-weight:600;cursor:pointer;font-family:inherit}
+  .blur-trigger:hover{background:#E2ECE6}
+  .blur-demo-reset{background:none;border:0;color:var(--ink-muted);font-size:.82rem;font-weight:500;padding:6px 4px;min-height:44px;cursor:pointer;white-space:nowrap}
+  .blur-demo-reset:hover{color:var(--accent);text-decoration:underline}
+
+  .blur-stage{margin:16px 0 14px;padding:28px 18px 22px;border-radius:14px;background:var(--bg);border:1px solid var(--line);text-align:center;user-select:none;-webkit-user-select:none;cursor:pointer;position:relative}
+  .blur-word{font-size:2rem;font-weight:700;color:var(--ink);letter-spacing:.03em;line-height:1.35;word-break:break-word;filter:blur(9px);transition:filter .18s ease;padding:6px 0}
+  .blur-word.clear{filter:blur(0)}
+  .blur-hint{font-size:.8rem;color:var(--ink-muted);margin-top:10px}
+  .blur-tools{display:flex;justify-content:center;gap:10px;margin-top:14px}
+  .blur-tools button{min-height:44px;padding:8px 14px;font-size:.86rem;display:inline-flex;align-items:center;gap:6px}
+  .blur-judge{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .blur-judge .unsure{background:#FFF8E7;color:var(--badge-ink);border:1px solid #F3D999;font-weight:600;border-radius:10px}
+  .blur-judge .unsure:hover{background:#FEF3C7}
+  .blur-done{text-align:center;padding:12px 4px}
+  .blur-done h3{font-size:1.15rem;color:var(--accent);margin-bottom:6px}
+  .blur-done p{font-size:.88rem;color:var(--ink-muted);margin-bottom:16px}
+
+  /* C1 班群接力強化 */
+  .sharebar{margin-top:12px;padding:11px 13px;background:var(--surface-tint);border:1px solid #C6D9CE;border-radius:11px;display:flex;flex-direction:column;gap:8px}
+  .sharebar-top{font-size:.82rem;font-weight:600;color:var(--accent);display:flex;align-items:center;gap:6px}
+  .sharebar-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .sharebar-wa{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:1;padding:9px 12px;border-radius:9px;background:var(--accent);color:#fff !important;font-size:.86rem;font-weight:600;text-decoration:none;min-height:44px}
+  .sharebar-wa:hover{background:var(--accent-hover)}
+  .sharebar .ghost{border:1px solid #C6D9CE;background:#fff;color:var(--ink);border-radius:9px;padding:9px 12px;font-size:.84rem;min-height:44px}
+  .sharein-subrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .sharein-subrow button{min-height:44px;padding:8px 10px;font-size:.84rem;background:#fff;border:1px solid #C6D9CE;color:var(--accent);border-radius:9px;font-weight:600}
+  .pcompare{background:var(--surface-tint);border:1px solid #C6D9CE;border-radius:10px;padding:9px 12px;font-size:.81rem;color:var(--accent);line-height:1.5;margin-bottom:14px;font-weight:500}
 </style>
 </head>
 <body>
@@ -1023,14 +1063,18 @@
     <!-- 收到同班家長分享嘅詞表（網址有 #l=…）先出，見 initShareIn。
          收到嘅家長唔使打字：詞表已經喺下面個框，撳一下就開始。 -->
     <div class="sharein hidden" id="shareInBox">
-      <div class="sharein-h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> 同班家長分享咗今次嘅默書範圍</div>
+      <div class="sharein-h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> 同班家長幫你入好咗今週默書範圍</div>
       <p class="sharein-p" id="shareInP"></p>
-      <button class="primary" id="shareInGo" type="button">開始默書</button>
-      <div class="sharein-s">範圍喺下面個框度，有錯可以直接改。</div>
+      <button class="primary" id="shareInGo" type="button">3 秒開始默書</button>
+      <div class="sharein-subrow" id="shareInSubRow">
+        <button type="button" id="shareInBlur">先朦字速溫</button>
+        <button type="button" id="shareInPrint">印默書紙 PDF</button>
+      </div>
+      <div class="sharein-s">範圍已經填喺下面，有錯字可以直接修改。</div>
     </div>
     <div class="plusok" id="plusOkBadge">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-      <span>貼堂 Plus 已解鎖 · 中英文真人發聲、段落默書同影相入字已開通</span>
+      <span>貼堂 Plus 已解鎖 · 中英文真人發聲、段落默書、影相入字及無限錯字本已開通</span>
     </div>
     <div class="card">
       <div class="lang-tabs" role="group" aria-label="默書科目">
@@ -1043,7 +1087,11 @@
       </div>
 
       <h2><span class="step-dot">1</span><span id="step1Title">貼上今個星期嘅英文詞表</span></h2>
-      <div class="gradebar" aria-label="免打字即試">
+      <div class="gradebar" aria-label="快速開始">
+        <button class="grade-chip mistake-pill hidden" id="btnMistakePill" type="button">
+          <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span id="mistakePillTxt">錯字本 (0)</span>
+        </button>
         <span class="gradebar-lbl">免打字即試：</span>
         <button class="grade-chip" type="button" data-grade="p12">小一二</button>
         <button class="grade-chip" type="button" data-grade="p34">小三四</button>
@@ -1054,9 +1102,17 @@ apple
 banana
 orange
 I like fruit."></textarea>
-      <div class="samplerow">
+      <div class="samplerow" id="sampleDemoLinks">
         <button class="chip" id="btnDemo" type="button"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>試下單詞默書</button>
         <button class="chip" id="btnDemoPara" type="button"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>試下段落默書</button>
+      </div>
+      <!-- B1：輸入詞表後原地取代試用連結，提供默前朦字速溫 -->
+      <div class="blur-entry hidden" id="sampleBlurWrap">
+        <button class="blur-trigger" id="btnOpenBlur" type="button">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          <span id="blurTriggerTxt">默前朦字速溫</span>
+        </button>
+        <button class="blur-demo-reset" id="btnClearForDemo" type="button">清空重入</button>
       </div>
       <!-- OCR 改為淡黑板綠底色塊，無粗綠框，單行標題 -->
       <button class="ocrbtn" id="btnOcr" type="button">
@@ -1078,11 +1134,18 @@ I like fruit."></textarea>
         <summary>
           <span class="sd-left">
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-            <span>儲存或載入詞表</span>
+            <span>儲存、載入詞表與錯字本</span>
           </span>
           <svg class="ic sd-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </summary>
         <div class="saved-drawer-body">
+          <div class="mk-drawer hidden" id="mistakeDrawerRow">
+            <span id="mistakeDrawerTxt">跨週錯字本：0 個常錯字</span>
+            <span class="mk-drawer-acts">
+              <button class="secondary" id="btnMistakeLoad" type="button">重默錯字</button>
+              <button class="ghost" id="btnMistakeClear" type="button">清空</button>
+            </span>
+          </div>
           <div class="saverow">
             <input type="text" id="listName" placeholder="詞表名（例如：P2 Unit 5）" autocomplete="off">
             <button class="secondary" id="btnSave" type="button">儲存</button>
@@ -1103,12 +1166,16 @@ I like fruit."></textarea>
         </div>
       </details>
 
-      <!-- 分享俾同班家長：自己入咗詞表（唔係示範、唔係收返嚟嗰份）先出。
-           刻意做成細字連結：呢一格嘅主角係「開始默書」，唔好搶。
-           結果頁嗰張分享卡先係主力（默完先知份詞表冇錯）。 -->
+      <!-- C1：一人入詞表，全班免費一齊默（班群接力） -->
       <div class="sharebar hidden" id="shareBarS">
-        <a class="sharebar-wa" id="shareWaS" href="#" target="_blank" rel="noopener"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg> 分享俾同班家長</a>
-        <button class="ghost" id="shareCopyS" type="button">複製訊息</button>
+        <div class="sharebar-top">
+          <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>一人入詞表，全班家長 1 秒免費接力用</span>
+        </div>
+        <div class="sharebar-row">
+          <a class="sharebar-wa" id="shareWaS" href="#" target="_blank" rel="noopener"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg> 分享去 WhatsApp 班群</a>
+          <button class="ghost" id="shareCopyS" type="button">複製班群通知</button>
+        </div>
         <div class="optin-msg" id="shareMsgS"></div>
       </div>
 
@@ -1215,6 +1282,7 @@ I like fruit."></textarea>
       </div>
       <div class="ptitle">中英文默書一次搞掂，平過請一堂補習</div>
       <div class="psub">早鳥優惠一次付費，永久使用 · 小一用到小六，唔使月費</div>
+      <div class="pcompare">同類訂閱制默書 App 收 HK$188–$588／年；貼堂早鳥 HK$148 一次買斷用到小六，唔綁信用卡、唔會自動續費。</div>
 
       <div class="pfeat">
         <span class="pfeat-i" aria-hidden="true">
@@ -1268,8 +1336,8 @@ I like fruit."></textarea>
           </svg>
         </span>
         <div>
-          <div class="pfeat-t">詞表儲低，下次直接載入</div>
-          <div class="pfeat-s">無限儲存中英文每個 Unit 詞表（免費版 3 張）</div>
+          <div class="pfeat-t">無限儲存詞表 ＋ 全學期跨週錯字本</div>
+          <div class="pfeat-s">無限存低中英文詞表同全學期錯字，測考前一撳總重默（免費版 3 張詞表 / 10 個錯字）</div>
         </div>
       </div>
 
@@ -1362,7 +1430,7 @@ I like fruit."></textarea>
 
     <footer class="sitefoot">
       <p>「貼堂」由<b>香港中文大學教育學院學生</b>同<b>香港理工大學測量學系學生</b>共同研發。</p>
-      <p>如有任何疑問及意見，歡迎
+      <p><a href="chinese-dictation.html">中文默書指南</a> · <a href="print-worksheet.html">免費默書紙 PDF</a> · 如有疑問或意見，歡迎
          <a href="https://wa.me/85298215212" target="_blank" rel="noopener">WhatsApp</a> 搵我。</p>
     </footer>
   </section>
@@ -1398,6 +1466,50 @@ I like fruit."></textarea>
 
       <div class="btnrow">
         <button class="primary" id="btnCheck">對答案 ✓</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ B1 默前朦字速溫 ============ -->
+  <section id="viewBlur" class="hidden">
+    <div class="card">
+      <div class="topbar">
+        <button class="ghost" id="btnBlurBack" type="button">← 返回設定</button>
+        <span class="count" id="blurCount">第 1 / 1 個</span>
+      </div>
+      <div class="progress" id="blurProgress"></div>
+
+      <div id="blurPlayBox">
+        <div class="blur-stage" id="blurStage" role="button" tabindex="0" aria-label="按住或撳一下睇清字詞">
+          <div class="blur-word" id="blurWord">—</div>
+          <div class="blur-hint" id="blurHint">聽讀音先喺腦諗一次 · 按住卡片睇清核對</div>
+        </div>
+        <div class="blur-tools">
+          <button class="secondary" id="btnBlurSpeak" type="button">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            再讀一次
+          </button>
+          <button class="secondary" id="btnBlurPeek" type="button">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span id="blurPeekTxt">睇清答案</span>
+          </button>
+        </div>
+        <div class="blur-judge">
+          <button class="unsure" id="btnBlurUnsure" type="button">仲未熟（入錯字本）</button>
+          <button class="primary" id="btnBlurKnown" type="button">記熟咗 →</button>
+        </div>
+      </div>
+
+      <div class="blur-done hidden" id="blurDoneBox">
+        <h3>速溫完成</h3>
+        <p id="blurDoneSummary"></p>
+        <div class="btnrow">
+          <button class="primary" id="btnBlurToDict" type="button">即刻正式默書 →</button>
+        </div>
+        <div class="btnrow" style="margin-top:8px">
+          <button class="secondary hidden" id="btnBlurRetryUnsure" type="button" style="flex:1">再溫未熟字</button>
+          <button class="ghost" id="btnBlurDoneBack" type="button" style="flex:1">返回設定</button>
+        </div>
       </div>
     </div>
   </section>
@@ -1456,7 +1568,7 @@ I like fruit."></textarea>
         </div>
       </div>
       <label class="checkline tight">
-        <input type="checkbox" id="optPunct" checked> 讀埋標點符號（comma、full stop）
+        <input type="checkbox" id="optPunct" checked> <span id="optPunctLbl">讀埋標點符號（comma、full stop）</span>
       </label>
       <div class="hint" id="voiceTip"></div>
 
@@ -1512,8 +1624,8 @@ I like fruit."></textarea>
       </div>
       <div class="sharetip hidden" id="shareTipP">提示：下次學校派新範圍，你都可以喺貼堂入好之後撳「分享俾同班家長」，幫埋其他家長。</div>
       <div class="optin hidden" id="optinBox2">
-        <div class="optin-h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 9.4l-9-5.19"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> 免費英文詞表包</div>
-        <p class="optin-p">小一至小六常見英文詞，跟返香港課程排好，貼上去即刻用，唔使自己打字。
+        <div class="optin-h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 9.4l-9-5.19"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> 免費中英文詞表包</div>
+        <p class="optin-p">小一至小六常見中英文詞表，跟返香港課程排好，貼上去即刻用，唔使自己打字。
            加入 WhatsApp 群組，每兩星期派一批新詞表，新功能亦都會喺度先公佈。</p>
         <div class="optin-row single">
           <a class="wa-btn" id="btnOptin2" href="#" target="_blank" rel="noopener"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> 加入 WhatsApp 群組</a>
@@ -1760,10 +1872,11 @@ I like fruit."></textarea>
             </svg>
           </span>
           <div>
-            <div class="pfeat-t">段落默書 ＋ 無限儲存詞表</div>
-            <div class="pfeat-s">短文逐句慢讀讀埋標點，小一用到小六</div>
+            <div class="pfeat-t">段落默書 ＋ 無限詞表及跨週錯字本</div>
+            <div class="pfeat-s">短文逐句慢讀讀埋標點，全學期錯字測考前一撳重默</div>
           </div>
         </div>
+        <div class="pcompare">同類訂閱制默書 App 收 HK$188–$588／年；貼堂早鳥 HK$148 一次買斷用到小六，唔會自動續費。</div>
         <div class="pfoot" id="plusIntro">早鳥優惠 HK$148（原價 HK$168）一次付清，永久用 · PayMe 或 AlipayHK</div>
         <div class="btnrow">
           <button class="primary" id="btnPlusToPay" style="flex:1">早鳥優惠解鎖 · HK$148</button>
@@ -1942,8 +2055,8 @@ I like fruit."></textarea>
       <div class="sharetip hidden" id="shareTipR">提示：下次學校派新範圍，你都可以喺貼堂入好之後撳「分享俾同班家長」，幫埋其他家長。</div>
 
       <div class="optin hidden" id="optinBox">
-        <div class="optin-h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 9.4l-9-5.19"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> 免費英文詞表包</div>
-        <p class="optin-p">小一至小六常見英文詞，跟返香港課程排好，貼上去即刻用，唔使自己打字。
+        <div class="optin-h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 9.4l-9-5.19"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg> 免費中英文詞表包</div>
+        <p class="optin-p">小一至小六常見中英文詞表，跟返香港課程排好，貼上去即刻用，唔使自己打字。
            加入 WhatsApp 群組，每兩星期派一批新詞表，新功能亦都會喺度先公佈。</p>
         <div class="optin-row single">
           <a class="wa-btn" id="btnOptin" href="#" target="_blank" rel="noopener"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> 加入 WhatsApp 群組</a>
@@ -2092,15 +2205,26 @@ function tryNextImg(img){
   }
 
   var $=function(id){return document.getElementById(id)};
-  var views={setup:$('viewSetup'),practice:$('viewPractice'),result:$('viewResult'),
+  var currentMode='word';
+  var inMistakePractice=false;
+  var FREE_MISTAKE_MAX=10;
+  var MISTAKE_KEY='dc_mistakes';
+  var views={setup:$('viewSetup'),practice:$('viewPractice'),blur:$('viewBlur'),result:$('viewResult'),
              para:$('viewPara'),pararesult:$('viewParaResult')};
   function show(name){
-    for(var k in views){views[k].classList.toggle('hidden',k!==name)}
+    if(name==='setup'){
+      try{stopAudio()}catch(e){}
+      try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
+    }
+    for(var k in views){if(views[k])views[k].classList.toggle('hidden',k!==name)}
     var ld=document.getElementById('lede'); if(ld)ld.classList.toggle('hidden',name!=='setup');
     window.scrollTo(0,0);
     // 第一次默書完成之後，返到主畫面先問「加到主畫面」（見 a2hsPending）
     if(name==='setup'&&a2hsPending){a2hsPending=false;if(a2hsKind)showA2hs(a2hsKind)}
-    if(name==='setup'){try{refreshShareBar()}catch(e){}}
+    if(name==='setup'){
+      try{refreshShareBar()}catch(e){}
+      try{refreshMistakeUI()}catch(e){}
+    }
     try{startBarRefresh()}catch(e){}
   }
 
@@ -2733,10 +2857,12 @@ function tryNextImg(img){
       var fb=$('feedback');
       if(ok){
         statusMap[idx]=1;
+        if(inMistakePractice) markMistakeRight(word,currentLang);
         fb.innerHTML='<svg class="tick" viewBox="0 0 60 60"><path d="M10 32 L24 46 L52 14"/></svg><div class="fb-word fb-good">串啱喇！</div>';
       }else{
         statusMap[idx]=2;
         wrongSet[word]=true;
+        addMistake(word,currentLang);
         fb.innerHTML='<div style="font-size:2rem;color:var(--pen-red)">✗</div><div class="fb-word">正確串法：<b>'+escapeHtml(word)+'</b></div>';
         if($('optRetry').value==='recycle'){queue.push(word);statusMap.push(0)}
       }
@@ -2754,14 +2880,17 @@ function tryNextImg(img){
     if(paperMode){
       track('paper_done','word');
       $('scoreNum').parentNode.style.display='none';
-      $('resultMsg').textContent='讀完喇，同小朋友對下答案';
+      $('resultMsg').textContent='讀完喇，同小朋友對下答案（寫錯可撳「記錯字」留底重默）';
       var box=$('trickyBox');
       box.classList.remove('hidden');
+      var spkSvg='<svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
       box.innerHTML='<div style="font-weight:700;margin-bottom:8px">正確答案</div>'+
         queue.map(function(w,i){
+          var flagged=hasMistake(w,currentLang);
           return '<div class="ansrow"><span class="i">'+(i+1)+'</span>'+
                  '<span class="w">'+escapeHtml(w)+'</span>'+
-                 '<button type="button" data-say="'+i+'">🔊</button></div>';
+                 '<button type="button" class="mk-flag'+(flagged?' on':'')+'" data-mk="'+i+'" aria-pressed="'+(flagged?'true':'false')+'">'+(flagged?'已入錯字本':'記錯字')+'</button>'+
+                 '<button type="button" data-say="'+i+'" aria-label="再讀">'+spkSvg+'</button></div>';
         }).join('');
       $('btnRetryWrong').style.display='none';
       /* 紙筆模式一樣要出邀請卡。舊版喺度硬收埋咗佢，
@@ -2771,17 +2900,6 @@ function tryNextImg(img){
       else showOptinCard('');
       showShareTip('R');
       $('plusBox').classList.add('hidden');
-      /* ⚠️ 2026-09-22 修：紙筆模式以前只送 paper_done，唔送 dictation_done，
-         所以紙筆完成完全唔入主漏斗。但「作答方式」（打字／紙筆）同
-         「默書引擎」係正交嘅 —— 兩者行同一個 dc_runs 計數器，
-         完成一次就係完成一次，冇理由只認打字嗰種。
-
-         順帶修好咗數值斷層：以前 bumpRuns() 照加但唔送事件，
-         所以一個先用紙筆再用打字嘅家長，第一條 dictation_done
-         個 value 會直接由 3 開始，睇落似漏咗 1 同 2。
-
-         段落默書故意唔喺度送 —— 佢係另一個引擎、另一個計數器
-         （dc_para_runs），有自己嘅 para_done，撈埋會搞亂個 value 意思。 */
       var pruns=bumpRuns();
       track('dictation_done',pruns);
       trackSrc('act');
@@ -2794,12 +2912,13 @@ function tryNextImg(img){
     var right=list.filter(function(w){return firstTry[w]}).length;
     var score=list.length?Math.round(right/list.length*100):0;
     $('scoreNum').textContent=score+'分';
-    $('resultMsg').textContent=score===100?'滿分！勁呀！ 🎉':(score>=80?'好叻仔！差少少就滿分':'唔緊要，錯字再默多次就記得');
+    $('resultMsg').textContent=score===100?'滿分！勁呀！':(score>=80?'好叻仔！差少少就滿分':'唔緊要，錯字再默多次就記得');
     var wrongs=Object.keys(wrongSet);
     var box=$('trickyBox');
     if(wrongs.length){
       box.classList.remove('hidden');
-      box.innerHTML='要留意嘅字：'+wrongs.map(function(w){return '<b>'+escapeHtml(w)+'</b>'}).join('、 ');
+      box.innerHTML='要留意嘅字：'+wrongs.map(function(w){return '<b>'+escapeHtml(w)+'</b>'}).join('、 ')+
+        '<div style="font-size:.78rem;color:var(--ink-muted);margin-top:6px">已自動存入「跨週錯字本」，測考前可以一撳集中重默。</div>';
     }else{box.classList.add('hidden')}
     $('btnRetryWrong').style.display=wrongs.length?'':'none';
 
@@ -3865,7 +3984,7 @@ function tryNextImg(img){
     var el=$('voiceTip');if(!el)return;
     var gv=selectedGV();
     if(gv && gvAllowed()){
-      el.innerHTML='而家用緊 <b>'+escapeHtml(gv.label)+'</b>（真人發聲 · 英式'+
+      el.innerHTML='而家用緊 <b>'+escapeHtml(gv.label)+'</b>（真人發聲 · '+escapeHtml(gv.tag||'英式')+
                    (plusUnlocked()?'':'，免費試用中')+'）。想轉其他聲，可以返回設定頁更改。';
       return;
     }
@@ -4112,16 +4231,16 @@ function tryNextImg(img){
       .map(function(s){return s.replace(/\s+/g,' ').trim()})
       .filter(Boolean).join('\n');
   }
-  /* 段落定詞表：平均每行 ≥4 個字、而且有句號／問號／感嘆號先當段落。
-     詞組表（made a terrible mistake）冇句號，唔會判錯。 */
+  /* 段落定詞表：英文平均每行 ≥4 個字且有標點，或中文含句號問號感嘆號且平均行長 ≥8 字。 */
   function looksLikeParaText(n){
-    var lines=n.split('\n'),w=0;
-    lines.forEach(function(l){w+=l.split(' ').length});
+    var lines=n.split('\n'),w=0,chars=0;
+    lines.forEach(function(l){w+=l.split(' ').length;chars+=l.length});
+    if(/[。！？]/.test(n) && chars/lines.length>=8) return true;
     return w/lines.length>=4&&/[.!?]/.test(n);
   }
   function listInfo(raw){
     var n=normList(raw); if(!n)return null;
-    var para=looksLikeParaText(n);
+    var para=(currentMode==='para')||looksLikeParaText(n);
     return {text:n,mode:para?'para':'words',
             count:para?splitSentences(n).length:n.split('\n').length};
   }
@@ -4151,29 +4270,50 @@ function tryNextImg(img){
   }
   function shareDecode(s){return decodeURIComponent(String(s).replace(/\+/g,' '))}
   function shareUrl(info){
-    return shareBase()+'?src='+SHARE_SRC+'#l='+shareEncode(info.text)+'&r='+deviceId();
+    var isPara=(info.mode==='para'||currentMode==='para');
+    return shareBase()+'?src='+SHARE_SRC+'#l='+shareEncode(info.text)+
+           '&r='+deviceId()+'&lang='+(currentLang==='zh'?'zh':'en')+
+           (isPara?'&m=para':'');
   }
   /* 訊息係用分享嗰位家長把口講：講份範圍、講收到嘅人有咩用，唔講「貼堂幾好」。
      段落默書係 Plus（每部機試 3 次），所以段落版唔寫「免費」。 */
   function shareMessage(info,url){
-    if(info.mode==='para'){
-      return '📝 今個星期嘅英文默書段落已經整咗做練習，小朋友撳入去就可以逐句聽住默，'+
-             '連 comma、full stop 都會讀出嚟 👇\n'+url+'\n（唔使註冊／下載）';
+    var isZh=(currentLang==='zh'||/[\u3400-\u9FFF]/.test(info.text));
+    var isPara=(info.mode==='para'||currentMode==='para');
+    if(isZh){
+      if(isPara){
+        return '今個星期嘅中文默書段落（'+info.count+' 句）我入好晒喇，小朋友撳入去就可以用廣東話逐句聽住默，連逗號、句號都會讀出嚟：\n'+
+               url+'\n（唔使註冊／唔使下載 App，仲可以順手印田字格默書紙）';
+      }
+      return '今個星期嘅中文默書詞表（'+info.count+' 個詞）我入好晒喇，小朋友撳入去就可以先用朦字速溫，再用廣東話讀默書，唔使家長逐個字讀：\n'+
+             url+'\n（免費，唔使註冊／唔使下載 App，仲可以直接印田字格紙）';
     }
-    return '📝 今個星期嘅英文默書範圍（'+info.count+' 個字）已經整咗做練習，'+
-           '小朋友撳入去就可以自己聽住默，串錯嘅字會再默多次，唔使自己讀 👇\n'+
-           url+'\n（免費，唔使註冊／下載）';
+    if(isPara){
+      return '今個星期嘅英文默書段落（'+info.count+' 句）我入好晒喇，小朋友撳入去就可以逐句聽住默，連 comma、full stop 都會讀出嚟：\n'+
+             url+'\n（唔使註冊／唔使下載 App）';
+    }
+    return '今個星期嘅英文默書詞表（'+info.count+' 個字）我入好晒喇，小朋友撳入去可以先用朦字速溫，再自己聽住默，串錯嘅字會自動排隊尾再默：\n'+
+           url+'\n（免費，唔使註冊／唔使下載 App，仲可以印四線三格紙）';
   }
   function shareWaHref(info){
     return 'https://wa.me/?text='+encodeURIComponent(shareMessage(info,shareUrl(info)));
   }
   function shareParse(hash){
-    var m=String(hash||'').match(/^#l=([^&]*)(?:&r=([A-Za-z0-9]{1,16}))?/);
-    if(!m)return null;
+    var raw=String(hash||'');
+    if(raw.indexOf('#l=')!==0)return null;
+    var parts=raw.slice(1).split('&'), map={};
+    parts.forEach(function(p){
+      var eq=p.indexOf('=');
+      if(eq>0) map[p.slice(0,eq)]=p.slice(eq+1);
+    });
+    if(!map.l)return null;
     var t;
-    try{t=normList(shareDecode(m[1]))}catch(e){return null}
+    try{t=normList(shareDecode(map.l))}catch(e){return null}
     if(!t)return null;
-    return {text:t.slice(0,4000),r:m[2]||''};
+    var r=(map.r&&/^[A-Za-z0-9]{1,16}$/.test(map.r))?map.r:'';
+    var lang=(map.lang==='zh'||map.lang==='en')?map.lang:'';
+    var m=(map.m==='para'||map.m==='words')?map.m:'';
+    return {text:t.slice(0,4000),r:r,lang:lang,m:m};
   }
 
   /* 每份詞表最多問一次：分享咗或者撳「唔使喇」就記低嗰份嘅 hash。 */
@@ -4208,10 +4348,7 @@ function tryNextImg(img){
     fallback();
   }
 
-  /* sfx：S = 設定頁細字連結、R = 單詞結果頁、P = 段落結果頁。
-     寫成一個 function 接三次，唔好 copy 三份（同 wireOptin 一樣嘅理由）。
-     WhatsApp 掣係 <a href>（唔係 window.open），理由同入群掣一樣：
-     內置瀏覽器封得到 window.open，封唔到普通連結。 */
+  /* sfx：S = 設定頁細字連結、R = 單詞結果頁、P = 段落結果頁。 */
   function wireShare(sfx){
     var a=$('shareWa'+sfx),cp=$('shareCopy'+sfx),sk=$('shareSkip'+sfx),msg=$('shareMsg'+sfx);
     function say(t,cls){if(msg){msg.className='optin-msg'+(cls?' '+cls:'');msg.textContent=t||''}}
@@ -4243,6 +4380,7 @@ function tryNextImg(img){
 
   function refreshShareBar(){
     try{startBarRefresh()}catch(e){}
+    try{refreshSampleBlurUI()}catch(e){}
     var bar=$('shareBarS'); if(!bar)return;
     var info=shareEligible();
     bar.classList.toggle('hidden',!info);
@@ -4265,7 +4403,7 @@ function tryNextImg(img){
     var m=$('shareMsg'+sfx); if(m){m.className='optin-msg';m.textContent=''}
     $('shareP'+sfx).textContent=info.mode==='para'
       ? '撳一下 send 去班群。佢哋撳入去，段落已經入好晒，小朋友即刻可以逐句默，唔使自己再打。'
-      : '撳一下 send 去班群。佢哋撳入去，'+info.count+' 個字已經入好晒，小朋友即刻可以默，唔使再逐個字打。';
+      : '撳一下 send 去班群。佢哋撳入去，'+info.count+' 個字已經入好晒，小朋友即刻可以先朦字速溫再默，唔使逐個字打。';
     track('share_view',sfx+':'+infoTag(info));
     return true;
   }
@@ -4276,11 +4414,18 @@ function tryNextImg(img){
     t.classList.toggle('hidden',!(SHARE_IN&&info&&info.text===SHARE_IN.text));
   }
 
-  /* 收到分享嘅家長：一開頁就將詞表放入個框，頂部出一張卡，一撳開始。
-     ⚠️ 一定要喺 first_open 判斷之後先行（佢會 track，track 會寫 dc_did）。 */
+  /* 收到分享嘅家長：一開頁就將詞表放入個框，自動還原中英文與段落模式，頂部出一張接力卡。 */
   function initShareIn(){
     var s=shareParse(location.hash); if(!s)return;
+    var targetLang=s.lang||(/[\u3400-\u9FFF]/.test(s.text)?'zh':'en');
+    try{
+      applyLangUI(targetLang,false);
+      if($('optAnswerMode'))$('optAnswerMode').value=(targetLang==='zh')?'paper':'type';
+    }catch(e){}
+    var para=(s.m==='para')||looksLikeParaText(s.text);
+    try{applyModeUI(para?'para':'word')}catch(e){currentMode=para?'para':'word'}
     var info=listInfo(s.text); if(!info)return;
+    if(para) info.mode='para';
     $('wordInput').value=info.text;
     $('listName').value='';
     if(s.r&&s.r===deviceId()){
@@ -4294,19 +4439,30 @@ function tryNextImg(img){
       track('share_self',infoTag(info));
       return;
     }
-    SHARE_IN={text:info.text,r:s.r,mode:info.mode};
-    var para=info.mode==='para';
+    SHARE_IN={text:info.text,r:s.r,mode:para?'para':'words',lang:targetLang};
+    var isZh=(targetLang==='zh');
     $('shareInP').textContent=para
-      ? '已經幫你入好晒（'+info.count+' 句）。撳下面開始：逐句慢慢讀，連標點都會讀出嚟。'
-      : '已經幫你入好晒（'+info.count+' 個字）。撳下面開始：小朋友自己聽、自己默，串錯嘅字會再默多次。';
-    $('shareInGo').textContent=para?'📄 開始段落默書':'▶ 開始默書';
+      ? ('已經幫你入好晒'+(isZh?'中文':'英文')+'段落（'+info.count+' 句）。撳下面即刻逐句慢讀，連標點都會讀出嚟。')
+      : (isZh
+          ? ('已經幫你入好晒中文詞表（'+info.count+' 個詞）。可以先用朦字速溫，再用廣東話讀默書，或者直接印田字格紙。')
+          : ('已經幫你入好晒英文詞表（'+info.count+' 個字）。可以先用朦字速溫，再自己聽住默，串錯字會自動再默。'));
+    $('shareInGo').textContent=para?'3 秒開始段落默書':'3 秒開始默書';
+    if($('shareInBlur'))$('shareInBlur').classList.toggle('hidden',para);
     $('shareInBox').classList.remove('hidden');
-    track('share_open',(s.r||'-')+':'+infoTag(info));
+    track('share_open',(s.r||'-')+':'+targetLang+':'+infoTag(info));
   }
   $('shareInGo').onclick=function(){
     track('share_go',SHARE_IN?SHARE_IN.mode:'');
     if(SHARE_IN&&SHARE_IN.mode==='para')$('btnPara').click();
     else $('btnStart').click();
+  };
+  if($('shareInBlur'))$('shareInBlur').onclick=function(){
+    track('share_blur',SHARE_IN?SHARE_IN.lang:'');
+    openBlurReview();
+  };
+  if($('shareInPrint'))$('shareInPrint').onclick=function(){
+    track('share_print',SHARE_IN?SHARE_IN.lang:'');
+    $('btnPrint').click();
   };
   /* 開始默書之後：收起分享卡，網址剷走 #l=…（重新整理唔會再覆蓋佢改過嘅內容，
      加到主畫面亦唔會帶住份舊詞表）。開始之前唔剷 —— FB 內置瀏覽器
@@ -4520,6 +4676,7 @@ function tryNextImg(img){
     /* 撞牆提示喺呢度出，唔喺默書途中出 —— 默到一半彈嘢會打斷小朋友，
        而且嗰陣家長心思喺批改度，唔會睇得入耳。 */
     if(selectedGV() && !gvAllowed()){ gvWallShow(); return }
+    inMistakePractice=false;
     gvPrefetch(words,false);         // 預抓頭幾個字，唔好撳完先去 fetch
     startPractice(words);
   };
@@ -4531,12 +4688,36 @@ function tryNextImg(img){
   $('btnQuit').onclick=function(){stopAudio();window.speechSynthesis&&speechSynthesis.cancel();show('setup')};
   $('trickyBox').addEventListener('click',function(e){
     var b=e.target.closest?e.target.closest('button'):null;
-    if(!b||b.dataset.say===undefined)return;
+    if(!b)return;
+    if(b.dataset.mk!==undefined){
+      var w=queue[+b.dataset.mk];
+      if(!w)return;
+      if(hasMistake(w,currentLang)){
+        removeMistake(w,currentLang);
+        b.classList.remove('on');
+        b.textContent='記錯字';
+        b.setAttribute('aria-pressed','false');
+      }else{
+        var res=addMistake(w,currentLang);
+        if(res==='limit'){
+          if(confirm('免費版錯字本最多記 '+FREE_MISTAKE_MAX+' 個字，已經記滿。\n\n解鎖貼堂 Plus 可以無限記錄全學期錯字，測考前一撳重默。\n\n睇吓 Plus？')){
+            openPlusModal();
+          }
+          return;
+        }
+        b.classList.add('on');
+        b.textContent='已入錯字本';
+        b.setAttribute('aria-pressed','true');
+        track('mistake_paper_add',currentLang);
+      }
+      return;
+    }
+    if(b.dataset.say===undefined)return;
     unlockSpeech();unlockAudio();
     speak(queue[+b.dataset.say],false);
   });
   $('btnBackHome').onclick=function(){show('setup')};
-  $('btnRetryAll').onclick=function(){startPractice(getWords())};
+  $('btnRetryAll').onclick=function(){inMistakePractice=false;startPractice(getWords())};
   $('btnRetryWrong').onclick=function(){startPractice(Object.keys(wrongSet))};
   $('optVoice').addEventListener('change',function(){savedVoice(this.value);refreshVoiceHint();showVoiceTip()});
 
@@ -4618,6 +4799,7 @@ function tryNextImg(img){
     /* 付咗錢要喺主畫面睇得出分別，唔可以淨係「價錢卡消失」——
        消失係減嘢，家長讀唔到「我成功咗」。 */
     try{document.body.classList.toggle('plus-on',plusUnlocked())}catch(e){}
+    try{refreshMistakeUI()}catch(e){}
   }
   refreshPricing();
   $('btnAdv').onclick=function(){
@@ -5688,7 +5870,6 @@ function tryNextImg(img){
   if(demoAutoOk())setTimeout(function(){if(demoAutoOk())demoOpen('auto')},800);
 
   /* ---------- 固定喺底嘅「開始默書」＋ 用過之後收起介紹（2026-11-11）---------- */
-  var currentMode='word';
   var startInView=false;
   function startBarRefresh(){
     var bar=$('startBar'); if(!bar)return;
@@ -5731,7 +5912,235 @@ function tryNextImg(img){
   usedRefresh();
   startBarRefresh();
 
+  /* ============ A1：跨週錯字本（免費上限 10 字，Plus 無限） ============ */
+  function readMistakes(){
+    try{
+      var a=JSON.parse(localStorage.getItem(MISTAKE_KEY)||'[]');
+      return Array.isArray(a)?a.filter(function(x){return x&&x.w}):[];
+    }catch(e){return []}
+  }
+  function writeMistakes(arr){
+    try{localStorage.setItem(MISTAKE_KEY,JSON.stringify(arr))}catch(e){}
+  }
+  function mistakesForLang(lang){
+    var target=(lang==='zh')?'zh':'en';
+    return readMistakes().filter(function(x){return (x.lang||'en')===target});
+  }
+  function hasMistake(word,lang){
+    var nw=normalize(word), target=(lang==='zh')?'zh':'en';
+    if(!nw)return false;
+    return readMistakes().some(function(x){return (x.lang||'en')===target && normalize(x.w)===nw});
+  }
+  function addMistake(word,lang){
+    var w=String(word||'').trim();
+    if(!w)return 'empty';
+    var nw=normalize(w), target=(lang==='zh')?'zh':'en';
+    var arr=readMistakes();
+    for(var i=0;i<arr.length;i++){
+      if((arr[i].lang||'en')===target && normalize(arr[i].w)===nw){
+        arr[i].c=(arr[i].c||1)+1;
+        arr[i].ok=0;
+        arr[i].ts=Date.now();
+        writeMistakes(arr);
+        refreshMistakeUI();
+        return 'updated';
+      }
+    }
+    if(!plusUnlocked() && arr.length>=FREE_MISTAKE_MAX){
+      refreshMistakeUI();
+      return 'limit';
+    }
+    arr.unshift({w:w,lang:target,c:1,ok:0,ts:Date.now()});
+    writeMistakes(arr);
+    refreshMistakeUI();
+    return 'added';
+  }
+  function removeMistake(word,lang){
+    var nw=normalize(word), target=(lang==='zh')?'zh':'en';
+    var arr=readMistakes().filter(function(x){return !((x.lang||'en')===target && normalize(x.w)===nw)});
+    writeMistakes(arr);
+    refreshMistakeUI();
+  }
+  function markMistakeRight(word,lang){
+    var nw=normalize(word), target=(lang==='zh')?'zh':'en';
+    var arr=readMistakes(), changed=false;
+    for(var i=arr.length-1;i>=0;i--){
+      if((arr[i].lang||'en')===target && normalize(arr[i].w)===nw){
+        arr[i].ok=(arr[i].ok||0)+1;
+        if(arr[i].ok>=2) arr.splice(i,1); // 錯字本連續默啱 2 次自動畢業
+        changed=true;
+      }
+    }
+    if(changed){writeMistakes(arr);refreshMistakeUI()}
+  }
+  function refreshMistakeUI(){
+    var list=mistakesForLang(currentLang);
+    var n=list.length;
+    var pill=$('btnMistakePill'), pillTxt=$('mistakePillTxt');
+    if(pill)pill.classList.toggle('hidden',n===0);
+    if(pillTxt)pillTxt.textContent='錯字本 ('+n+')';
+    var row=$('mistakeDrawerRow'), txt=$('mistakeDrawerTxt');
+    if(row)row.classList.toggle('hidden',n===0);
+    if(txt){
+      var totalAll=readMistakes().length;
+      txt.textContent='跨週錯字本（'+(currentLang==='zh'?'中文':'英文')+'）：'+n+' 個常錯字'+
+        (plusUnlocked()?'（Plus 無限）':'（免費共上限 '+totalAll+'/'+FREE_MISTAKE_MAX+'）');
+    }
+  }
+  function launchMistakesPractice(){
+    var list=mistakesForLang(currentLang).map(function(x){return x.w});
+    if(!list.length)return;
+    applyModeUI('word');
+    $('wordInput').value=list.join('\n');
+    $('listName').value='';
+    refreshShareBar();
+    unlockSpeech(); unlockAudio();
+    if(selectedGV() && !gvAllowed()){ gvWallShow(); return }
+    inMistakePractice=true;
+    gvPrefetch(list,false);
+    track('mistake_start',currentLang+':'+list.length);
+    startPractice(list);
+  }
+  if($('btnMistakePill'))$('btnMistakePill').onclick=launchMistakesPractice;
+  if($('btnMistakeLoad'))$('btnMistakeLoad').onclick=launchMistakesPractice;
+  if($('btnMistakeClear'))$('btnMistakeClear').onclick=function(){
+    var target=(currentLang==='zh')?'zh':'en';
+    if(!confirm('確定清空所有'+(target==='zh'?'中文':'英文')+'跨週錯字本記錄？'))return;
+    var keep=readMistakes().filter(function(x){return (x.lang||'en')!==target});
+    writeMistakes(keep);
+    refreshMistakeUI();
+    track('mistake_clear',target);
+  };
 
+  /* ============ B1：默前朦字速溫（1 分鐘高頻溫習） ============ */
+  var blurQueue=[], blurIdx=0, blurUnsure=[], blurRevealed=false, blurDownAt=0;
+  function refreshSampleBlurUI(){
+    var words=getWords();
+    var showBlur=(words.length>0 && currentMode!=='para');
+    if($('sampleDemoLinks'))$('sampleDemoLinks').classList.toggle('hidden',showBlur);
+    if($('sampleBlurWrap'))$('sampleBlurWrap').classList.toggle('hidden',!showBlur);
+    if(showBlur && $('blurTriggerTxt')){
+      $('blurTriggerTxt').textContent='默前朦字速溫（'+words.length+' 個字）';
+    }
+  }
+  function setBlurRevealed(on){
+    blurRevealed=!!on;
+    if($('blurStage'))$('blurStage').classList.toggle('revealed',blurRevealed);
+    if($('blurPeekTxt'))$('blurPeekTxt').textContent=blurRevealed?'再變朦':'睇清答案';
+  }
+  function renderBlurCard(autoSpeak){
+    var bar=$('blurProgress');
+    if(bar){
+      bar.innerHTML='';
+      for(var i=0;i<blurQueue.length;i++){
+        var d=document.createElement('span');
+        d.className='pdot'+(i<blurIdx?' done':(i===blurIdx?' now':''));
+        bar.appendChild(d);
+      }
+    }
+    if($('blurCount'))$('blurCount').textContent='第 '+Math.min(blurIdx+1,blurQueue.length)+' / '+blurQueue.length+' 個';
+    if($('blurWord'))$('blurWord').textContent=blurQueue[blurIdx]||'';
+    if($('blurHint'))$('blurHint').textContent='聽讀音先喺腦諗一次 · 按住或撳一下卡片睇清核對';
+    setBlurRevealed(false);
+    gvPrefetch(blurQueue.slice(blurIdx,blurIdx+3),false);
+    if(autoSpeak){
+      var curW=blurQueue[blurIdx];
+      setTimeout(function(){
+        if(views.blur && !views.blur.classList.contains('hidden') && blurQueue[blurIdx]===curW){
+          speak(curW,false);
+        }
+      },220);
+    }
+  }
+  function openBlurReview(customList){
+    var words=(customList&&customList.length)?customList.slice():getWords();
+    if(!words.length){alert('請先貼上詞表（每行一個字）');return}
+    unlockSpeech(); unlockAudio();
+    clearShareHash();
+    blurQueue=words;
+    blurIdx=0;
+    blurUnsure=[];
+    if($('blurPlayBox'))$('blurPlayBox').classList.remove('hidden');
+    if($('blurDoneBox'))$('blurDoneBox').classList.add('hidden');
+    show('blur');
+    renderBlurCard(true);
+    track('blur_start',currentLang+':'+blurQueue.length);
+  }
+  function advanceBlur(){
+    blurIdx++;
+    if(blurIdx>=blurQueue.length){
+      stopAudio();
+      if($('blurPlayBox'))$('blurPlayBox').classList.add('hidden');
+      if($('blurDoneBox'))$('blurDoneBox').classList.remove('hidden');
+      if($('blurDoneSummary')){
+        $('blurDoneSummary').textContent=blurUnsure.length
+          ? ('今次速溫咗 '+blurQueue.length+' 個字，其中 '+blurUnsure.length+' 個未熟已自動加入跨週錯字本。')
+          : ('今次 '+blurQueue.length+' 個字全部記熟！可以即刻正式默書。');
+      }
+      if($('btnBlurRetryUnsure'))$('btnBlurRetryUnsure').classList.toggle('hidden',blurUnsure.length===0);
+      track('blur_done',currentLang+':'+blurQueue.length+':'+blurUnsure.length);
+      return;
+    }
+    renderBlurCard(true);
+  }
+  if($('btnOpenBlur'))$('btnOpenBlur').onclick=function(){openBlurReview()};
+  if($('btnClearForDemo'))$('btnClearForDemo').onclick=function(){
+    $('wordInput').value='';
+    $('listName').value='';
+    SHARE_IN=null;
+    if($('shareInBox'))$('shareInBox').classList.add('hidden');
+    refreshShareBar();
+    startBarRefresh();
+    $('wordInput').focus();
+  };
+  if($('blurStage')){
+    $('blurStage').addEventListener('pointerdown',function(e){
+      if(e.button&&e.button!==0)return;
+      blurDownAt=Date.now();
+      if(!blurRevealed) setBlurRevealed(true);
+      else $('blurStage').dataset.wasRevealed='1';
+    });
+    var endBlurHold=function(){
+      if(!blurDownAt)return;
+      var dur=Date.now()-blurDownAt;
+      blurDownAt=0;
+      var wasRev=$('blurStage').dataset.wasRevealed==='1';
+      delete $('blurStage').dataset.wasRevealed;
+      if(dur>=240){
+        setBlurRevealed(false); // 長按鬆手即再變朦
+      }else if(wasRev){
+        setBlurRevealed(false); // 短撳已顯示卡片則再變朦
+      }
+    };
+    $('blurStage').addEventListener('pointerup',endBlurHold);
+    $('blurStage').addEventListener('pointercancel',endBlurHold);
+    $('blurStage').addEventListener('keydown',function(e){
+      if(e.key===' '||e.key==='Enter'){e.preventDefault();setBlurRevealed(!blurRevealed)}
+    });
+  }
+  if($('btnBlurSpeak'))$('btnBlurSpeak').onclick=function(){
+    unlockSpeech(); unlockAudio();
+    if(blurQueue[blurIdx])speak(blurQueue[blurIdx],false);
+  };
+  if($('btnBlurPeek'))$('btnBlurPeek').onclick=function(){setBlurRevealed(!blurRevealed)};
+  if($('btnBlurUnsure'))$('btnBlurUnsure').onclick=function(){
+    var w=blurQueue[blurIdx];
+    if(w){
+      if(blurUnsure.indexOf(w)<0) blurUnsure.push(w);
+      addMistake(w,currentLang);
+    }
+    advanceBlur();
+  };
+  if($('btnBlurKnown'))$('btnBlurKnown').onclick=function(){advanceBlur()};
+  if($('btnBlurToDict'))$('btnBlurToDict').onclick=function(){
+    applyModeUI('word');
+    $('btnStart').click();
+  };
+  if($('btnBlurRetryUnsure'))$('btnBlurRetryUnsure').onclick=function(){
+    if(blurUnsure.length) openBlurReview(blurUnsure);
+  };
+  if($('btnBlurDoneBack'))$('btnBlurDoneBack').onclick=function(){show('setup')};
+  if($('btnBlurBack'))$('btnBlurBack').onclick=function(){show('setup')};
 
   /* ============ Phase 1 Upgrade: 中英文切換、年級即試、防遺失圖解教學＋備份 ============ */
   var GRADE_SAMPLES={
@@ -5764,6 +6173,8 @@ function tryNextImg(img){
     if(ln)ln.placeholder=currentLang==='zh'?'詞表名（例如：小三 中文第三課）':'詞表名（例如：P2 Unit 5）';
     var ot=$('ocrLangTip');
     if(ot)ot.textContent=currentLang==='zh'?'支援繁體中文詞表，編號同英文字會自動剷走':'中英夾雜都得，中文同 (v.)(adj.) 會自動剷走';
+    var pl=$('optPunctLbl');
+    if(pl)pl.textContent=currentLang==='zh'?'讀埋標點符號（逗號、句號）':'讀埋標點符號（comma、full stop）';
     var vl=document.querySelector('label[for="optVoice"]')||($('optVoice')&&$('optVoice').previousElementSibling);
     if(vl&&vl.tagName==='LABEL')vl.textContent=currentLang==='zh'?'中文讀音（廣東話／普通話）':'英文讀音';
     // 中文默書預設用「寫喺紙上」，英文預設「喺手機打字」
@@ -5771,13 +6182,15 @@ function tryNextImg(img){
       $('optAnswerMode').value=(currentLang==='zh')?'paper':'type';
     }
     fillVoiceList();
+    refreshMistakeUI();
+    refreshShareBar();
     startBarRefresh();
     if(userClicked)track('lang_switch',currentLang);
   }
   if($('optAnswerMode'))$('optAnswerMode').addEventListener('change',startBarRefresh);
   if($('tabLangEn'))$('tabLangEn').onclick=function(){applyLangUI('en',true)};
   if($('tabLangZh'))$('tabLangZh').onclick=function(){applyLangUI('zh',true)};
-  document.querySelectorAll('.grade-chip').forEach(function(btn){
+  document.querySelectorAll('.grade-chip[data-grade]').forEach(function(btn){
     btn.onclick=function(){
       var g=btn.getAttribute('data-grade')||'p12';
       var list=(GRADE_SAMPLES[currentLang]&&GRADE_SAMPLES[currentLang][g])||GRADE_SAMPLES.en.p12;
@@ -5823,7 +6236,7 @@ function tryNextImg(img){
     try{obj=JSON.parse(raw)}catch(e){obj={}}
     var keys=Object.keys(obj);
     if(!keys.length){
-      $('backupMsg').textContent='你暫時未儲存任何詞表，先喺上面輸入詞表再撳「💾 儲存」就得。';
+      $('backupMsg').textContent='你暫時未儲存任何詞表，先喺上面輸入詞表再撳「儲存」就得。';
       return;
     }
     var code='TTBK1:'+btoa(unescape(encodeURIComponent(raw)));
@@ -5872,6 +6285,8 @@ function tryNextImg(img){
     if(bp)bp.setAttribute('aria-pressed',String(currentMode==='para'));
     if(hint)hint.classList.toggle('hidden',currentMode!=='para');
     if(st)st.textContent=(currentMode==='para')?'開始段落默書':'開始默書';
+    refreshSampleBlurUI();
+    refreshShareBar();
     startBarRefresh();
   }
   if($('tabModeWord'))$('tabModeWord').onclick=function(){applyModeUI('word')};
@@ -5895,7 +6310,25 @@ function tryNextImg(img){
   if($('btnDemo')){
     $('btnDemo').addEventListener('click',function(){applyModeUI('word')});
   }
-  applyModeUI('word');
+  applyModeUI(currentMode==='para'?'para':'word');
+
+  /* SEO 落地頁深層連結（#lang=zh ／ #print） */
+  function initSeoDeepLinks(){
+    var h=String(location.hash||'').toLowerCase();
+    if(h==='#lang=zh'){
+      applyLangUI('zh',true);
+      try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+    }else if(h==='#print'){
+      var pdf=document.querySelector('.pdf-card');
+      if(pdf){
+        pdf.open=true;
+        setTimeout(function(){pdf.scrollIntoView({block:'center',behavior:'smooth'})},160);
+      }
+      try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+    }
+  }
+  initSeoDeepLinks();
+  window.addEventListener('hashchange',initSeoDeepLinks);
 
   /* ⚠️ 一定要喺 initGen 之後行：#gen 係擁有者工具，唔可以被 #unlock 攔走。
      兩者 hash 唔同，互不衝突，但次序寫死咗就唔會將來改亂。 */

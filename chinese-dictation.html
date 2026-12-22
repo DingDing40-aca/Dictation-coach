@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>香港小學中文默書網站｜廣東話 AI 讀字＋田字格默書紙｜貼堂 TipTong</title>
+<meta name="description" content="專為香港小一至小六設計的免費中文默書網頁：支援廣東話及普通話真人發聲、默前朦字速溫、跨週錯字本、影相入字及一鍵列印中文田字格默書紙。免下載、免註冊即開即用。">
+<link rel="canonical" href="https://www.tiptonghk.com/chinese-dictation.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="貼堂 TipTong">
+<meta property="og:title" content="香港小學中文默書網站｜廣東話 AI 讀字＋田字格默書紙｜貼堂 TipTong">
+<meta property="og:description" content="免安裝免註冊，廣東話及普通話逐詞／逐句讀默書，連逗號句號都讀出嚟，免費列印中文田字格默書紙。">
+<meta property="og:url" content="https://www.tiptonghk.com/chinese-dictation.html">
+<meta name="theme-color" content="#265341">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "貼堂點樣幫香港小學生溫中文默書？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "家長只需貼上或影相匯入學校中文詞表或課文段落，貼堂就會以廣東話或普通話逐詞／逐句慢讀（可選讀出逗號、句號、問號等標點），小朋友先用「默前朦字速溫」溫熟，再配合紙筆默寫，寫錯嘅詞語可一撳加入「跨週錯字本」喺測考前重默。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "使唔使下載 App 或註冊帳號？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "完全免下載、免註冊。用 iPhone Safari、iPad 或 Android Chrome 打開 tiptonghk.com 即用，亦支援一鍵分享詞表去 WhatsApp 班群，同班家長撳入去即刻用得。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "點解中文默書要用「寫喺紙上」模式？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "香港小學中文默書要考核真實筆畫與字形，手機打字輸入法容易幫小朋友聯想揀字。貼堂中文默書預設切換為「寫喺紙上（紙筆模式）」，並提供一鍵免費列印 A4 中文田字格默書紙連家長答案頁。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "貼堂係咪要每個月俾月費訂閱？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "唔需要。核心中英文單詞默書、朦字速溫、田字格／四線三格默書紙均免費使用；貼堂 Plus 採用一次過買斷制（早鳥優惠 HK$148，原價 HK$168），永久解鎖中英文真人發聲、影相入字、段落默書及無限錯字本，唔綁信用卡亦唔會自動續費。"
+      }
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#F4F3EE;
+    --surface:#FFFFFF;
+    --surface-tint:#EFF4F1;
+    --ink:#1C2420;
+    --ink-muted:#525E58;
+    --line:#E0E3DF;
+    --accent:#265341;
+    --accent-hover:#1D4133;
+    --badge-bg:#FEF3C7;
+    --badge-ink:#92400E;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans TC","IBM Plex Sans",-apple-system,BlinkMacSystemFont,sans-serif;
+    line-height:1.65;-webkit-font-smoothing:antialiased;
+    padding-bottom:calc(64px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:660px;margin:0 auto;padding:18px 16px 32px}
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-bottom:18px;
+  }
+  .brand{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    color:var(--accent);font-weight:700;font-size:1.05rem;letter-spacing:.02em;
+  }
+  .brand-mark{
+    width:28px;height:28px;border-radius:8px;background:var(--accent);color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;
+  }
+  .navlink{
+    color:var(--ink-muted);text-decoration:none;font-size:.86rem;font-weight:600;
+    padding:8px 10px;border-radius:8px;
+  }
+  .navlink:hover{background:var(--surface-tint);color:var(--accent)}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:22px 20px;margin-bottom:16px;
+  }
+  .eyebrow{
+    display:inline-block;background:var(--badge-bg);color:var(--badge-ink);
+    font-size:.76rem;font-weight:700;padding:3px 9px;border-radius:6px;margin-bottom:10px;
+  }
+  h1{font-size:1.5rem;line-height:1.35;margin:0 0 10px;letter-spacing:-.01em}
+  h2{font-size:1.12rem;line-height:1.4;margin:0 0 12px;color:var(--ink)}
+  p{margin:0 0 12px;color:var(--ink-muted);font-size:.95rem}
+  .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .btn-primary{
+    flex:1 1 220px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:48px;padding:12px 18px;border-radius:10px;background:var(--accent);
+    color:#fff;text-decoration:none;font-weight:700;font-size:.98rem;
+  }
+  .btn-primary:hover{background:var(--accent-hover)}
+  .btn-secondary{
+    flex:1 1 170px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:48px;padding:12px 16px;border-radius:10px;background:var(--surface-tint);
+    color:var(--accent);border:1px solid #CFE0D6;text-decoration:none;font-weight:700;font-size:.92rem;
+  }
+  .btn-secondary:hover{background:#E3EEE7}
+  .feat-list{display:grid;gap:12px;margin-top:8px}
+  .feat{
+    display:flex;align-items:flex-start;gap:12px;padding:12px 14px;
+    background:var(--surface-tint);border-radius:10px;
+  }
+  .feat-ic{
+    width:36px;height:36px;border-radius:999px;background:#fff;color:var(--accent);
+    border:1px solid #D7E3DC;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  }
+  .feat-ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+  .feat h3{font-size:.96rem;margin:0 0 3px;color:var(--ink)}
+  .feat p{margin:0;font-size:.86rem;color:var(--ink-muted);line-height:1.55}
+  .steps{counter-reset:st;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  .steps li{
+    counter-increment:st;position:relative;padding:12px 14px 12px 46px;
+    border:1px solid var(--line);border-radius:10px;font-size:.92rem;color:var(--ink);
+  }
+  .steps li::before{
+    content:counter(st);position:absolute;left:13px;top:12px;
+    width:24px;height:24px;border-radius:999px;background:var(--accent);color:#fff;
+    font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;
+    font-variant-numeric:tabular-nums;
+  }
+  .steps li span{display:block;font-size:.84rem;color:var(--ink-muted);margin-top:2px}
+  .cmp-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+  table{width:100%;min-width:460px;border-collapse:collapse;font-size:.86rem}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  thead th{background:var(--accent);color:#fff;font-weight:600}
+  tbody tr:last-child td,tbody tr:last-child th{border-bottom:none}
+  tbody th{background:#F8F9F7;color:var(--ink);font-weight:600;width:26%}
+  td.win{background:var(--surface-tint);color:var(--ink);font-weight:600}
+  details.faq{border-top:1px solid var(--line);padding:12px 0}
+  details.faq:first-of-type{border-top:none;padding-top:4px}
+  details.faq summary{cursor:pointer;font-weight:700;font-size:.94rem;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:10px}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq p{margin:8px 0 0;font-size:.88rem}
+  footer{text-align:center;font-size:.82rem;color:var(--ink-muted);margin-top:22px}
+  footer a{color:var(--accent);text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./index.html?src=seo_zh#lang=zh">
+        <span class="brand-mark" aria-hidden="true">貼</span>
+        <span>貼堂 TipTong</span>
+      </a>
+      <nav aria-label="相關頁面">
+        <a class="navlink" href="./print-worksheet.html">免費默書紙 PDF</a>
+        <a class="navlink" href="./index.html?src=seo_zh">英文默書</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card">
+        <span class="eyebrow">香港小一至小六 · 免下載免註冊</span>
+        <h1>香港小學中文默書網站：廣東話 AI 讀字、朦字速溫、免費印田字格紙</h1>
+        <p>每星期陪小朋友溫中文默書讀到聲沙？「貼堂」專為香港本地小學設計，支援<strong>廣東話及普通話真人發聲</strong>、逐句慢讀兼讀埋標點符號（逗號、句號、問號），仲可以一撳免費列印 <strong>A4 中文田字格默書紙</strong>。打開瀏覽器 10 秒即用。</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="./index.html?src=seo_zh#lang=zh">即刻開始免費中文默書 →</a>
+          <a class="btn-secondary" href="./print-worksheet.html">免費印中文田字格紙</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>專為香港小學中文默書設計的 4 大功能</h2>
+        <div class="feat-list">
+          <div class="feat">
+            <span class="feat-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </span>
+            <div>
+              <h3>廣東話／普通話真人發聲 ＋ 讀埋標點符號</h3>
+              <p>支援香港廣東話（男／女聲）及普通話讀詞，段落默書可自訂每次讀 2–5 個字、停頓秒數，並清楚讀出「逗號、句號、問號、感嘆號」。</p>
+            </div>
+          </div>
+          <div class="feat">
+            <span class="feat-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </span>
+            <div>
+              <h3>默前朦字速溫（1 分鐘記熟筆畫）</h3>
+              <p>正式落筆前先聽讀音，字詞會自動變朦，小朋友喺腦諗清楚寫法再按住睇清核對；唔熟嘅詞語一撳收入「跨週錯字本」。</p>
+            </div>
+          </div>
+          <div class="feat">
+            <span class="feat-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </span>
+            <div>
+              <h3>紙筆實戰 ＋ 跨週錯字本</h3>
+              <p>中文默書預設切換為「寫喺紙上」模式，避免輸入法聯想字幫手。默完對答案時，寫錯邊個詞就撳一下「記錯字」，大考前集中重默。</p>
+            </div>
+          </div>
+          <div class="feat">
+            <span class="feat-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <div>
+              <h3>WhatsApp 班群 1 秒接力分享</h3>
+              <p>一位家長入好今個星期中文詞表（或用影相入字），分享條連結去班群，同班家長撳入去已經載入晒中文詞表同廣東話模式，零重複打字。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3 步完成今晚中文默書溫習</h2>
+        <ol class="steps">
+          <li><strong>入詞表或即用年級範本</strong><span>貼上學校功課表中文詞語（每行一個），或直接揀「小一二／小三四／小五六」免費範本試用；亦可用「影相入字」自動轉文字。</span></li>
+          <li><strong>先做 1 分鐘「默前朦字速溫」</strong><span>聽讀音諗寫法，揀出唔熟嘅生字自動記落跨週錯字本，減少默書挫敗感。</span></li>
+          <li><strong>開始廣東話讀默書 ＋ 對答案記錯字</strong><span>小朋友喺紙上或田字格默書紙作答，默完即刻對答案同補錄錯字，準備下一次重默。</span></li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>同一般訂閱制默書 App 有咩分別？</h2>
+        <div class="cmp-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th>一般訂閱制默書 App</th>
+                <th>貼堂 TipTong 網頁版</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>安裝與登入</th>
+                <td>佔用 200–500MB 容量、須註冊登入</td>
+                <td class="win">零安裝、免註冊，Safari／Chrome 即開即用</td>
+              </tr>
+              <tr>
+                <th>收費模式</th>
+                <td>HK$188–$588／年（自動續費）</td>
+                <td class="win">核心功能免費；Plus 早鳥 HK$148 一次買斷用到小六</td>
+              </tr>
+              <tr>
+                <th>班群協作</th>
+                <td>各位家長要各自下載同重新輸入詞表</td>
+                <td class="win">一人入詞表，WhatsApp 1 秒分享全班即用</td>
+              </tr>
+              <tr>
+                <th>默書紙列印</th>
+                <td>多數只支援螢幕打字或手寫</td>
+                <td class="win">一鍵免費列印 A4 中文田字格／英文四線三格 PDF</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>常見問題（FAQ）</h2>
+        <details class="faq" open>
+          <summary><span>貼堂點樣幫香港小學生溫中文默書？</span><span>▾</span></summary>
+          <p>家長只需貼上或影相匯入學校中文詞表或課文段落，貼堂就會以廣東話或普通話逐詞／逐句慢讀（可選讀出逗號、句號、問號等標點），小朋友先用「默前朦字速溫」溫熟，再配合紙筆默寫，寫錯嘅詞語可一撳加入「跨週錯字本」喺測考前重默。</p>
+        </details>
+        <details class="faq">
+          <summary><span>iPad 或 Android 平板用唔用到？</span><span>▾</span></summary>
+          <p>完全支援。無論係 iPhone Safari、iPad、Android 手機平板定電腦瀏覽器都用到，亦可免費加入主畫面當獨立 App 用。</p>
+        </details>
+        <details class="faq">
+          <summary><span>早鳥價 HK$148 貼堂 Plus 係咪包埋中英文？</span><span>▾</span></summary>
+          <p>係，一次過付費（HK$148 早鳥優惠，原價 HK$168）永久解鎖中英文雙科：包括英式／廣東話／普通話真人發聲、中英文影相入字、段落默書、無限詞表與跨週錯字本，無任何月費或年費。</p>
+        </details>
+        <div class="cta-row">
+          <a class="btn-primary" href="./index.html?src=seo_zh#lang=zh">打開貼堂 · 免費試用中文默書 →</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>貼堂 TipTong 由香港中文大學教育學院及香港理工大學學生共同研發 · <a href="./index.html?src=seo_zh">返回主頁</a> · <a href="./print-worksheet.html">免費默書紙 PDF</a></p>
+    </footer>
+  </div>
+</body>
+</html>

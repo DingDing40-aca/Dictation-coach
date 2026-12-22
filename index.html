@@ -110,26 +110,26 @@
       "offers": [
         {
           "@type": "Offer",
-          "name": "貼堂免費版（單詞默書、AI 語音朗讀、即時批改、錯字重默、列印 A4 默書紙）",
+          "name": "貼堂免費版（每週單次中英文單詞默書、朦字速溫、AI 語音朗讀、即時批改、錯字重默、列印 A4 默書紙、2 張詞表與 6 字錯字本）",
           "price": "0",
           "priceCurrency": "HKD"
         },
         {
           "@type": "Offer",
-          "name": "貼堂 Plus 中英全科早鳥優惠（英式／廣東話／普通話真人發聲、影相入字、段落默書、無限儲存詞表）",
+          "name": "貼堂 Plus 全學期中英全科早鳥優惠（中英普真人發聲、無限影相入字、無限段落默書、無限詞表、無限錯字本分科篩選及列印 A4 錯字重默紙）",
           "price": "148",
           "priceCurrency": "HKD"
         }
       ],
       "featureList": [
         "純網頁版 Web App，免下載安裝、免註冊帳號，打開瀏覽器即用",
-        "專為香港小一至小六（P1–P6）英文默書及生字課程設計",
-        "AI 標準英式（en-GB）及美式（en-US）語音與真人發聲朗讀，支援慢速重讀",
+        "專為香港小一至小六（P1–P6）中英文默書及生字課程設計",
+        "中英普真人老師發聲（英式、廣東話、普通話）與慢速重讀",
         "學生可使用 iPad 或手機自主聽讀默書，無須家長全程伴讀",
         "即時自動串字批改，錯字自動排返隊尾循環重默直至全對",
-        "拍照 OCR 自動識別學校印刷詞表並匯入生字",
-        "英文段落默書模式，支援逐句分組慢讀及朗讀標點符號（comma、full stop）",
-        "一鍵生成並列印 A4 四線三格英文默書紙及家長答案頁"
+        "拍照 OCR 自動識別中英文學校印刷詞表並匯入生字",
+        "中英文段落默書模式，支援逐句分組慢讀及朗讀標點符號",
+        "一鍵生成並列印 A4 四線三格／中文田字格默書紙、專屬錯字重默紙及家長答案頁"
       ]
     },
     {
@@ -173,7 +173,7 @@
           "name": "貼堂是免費使用的嗎？與貼堂 Plus 有什麼分別？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "貼堂的核心單詞默書、AI 語音朗讀、即時批改、錯字自動重默、儲存最多 3 張詞表及列印 A4 默書紙均為永久免費使用。如需使用中英文真人發聲、影相入字、無限次段落默書及無限儲存詞表，可選擇早鳥優惠一次性付費 HK$148（原價 HK$168）永久解鎖貼堂 Plus，無須月費訂閱。"
+            "text": "貼堂的核心單詞默書、默前朦字速溫、基本語音朗讀、即時批改、錯字自動重默、儲存最多 2 張詞表、6 個錯字本記錄及列印 A4 默書紙均為永久免費使用。如需無限使用中英普真人發聲（免費試 2 日）、影相入字（免費試 2 次）、段落默書（免費試 3 次）、無限儲存詞表、無限錯字本分科篩選及列印 A4 錯字重默紙，可選擇早鳥優惠一次性付費 HK$148（原價 HK$168）永久解鎖貼堂 Plus，用到小六，無須月費訂閱。"
           }
         }
       ]
@@ -1019,6 +1019,59 @@
   .sharein-subrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
   .sharein-subrow button{min-height:44px;padding:8px 10px;font-size:.84rem;background:#fff;border:1px solid #C6D9CE;color:var(--accent);border-radius:9px;font-weight:600}
   .pcompare{background:var(--surface-tint);border:1px solid #C6D9CE;border-radius:10px;padding:9px 12px;font-size:.81rem;color:var(--accent);line-height:1.5;margin-bottom:14px;font-weight:500}
+  .psub{font-size:.83rem;color:var(--ink-muted);line-height:1.55;margin:4px 0 14px}
+
+  /* 情境化 Plus 橫幅 + 免費 vs Plus 精簡對比表 */
+  .plus-ctx{background:var(--badge-bg);color:var(--badge-ink);border:1px solid #F3D999;border-radius:10px;padding:10px 12px;font-size:.83rem;line-height:1.55;margin-bottom:14px;font-weight:600;display:flex;align-items:flex-start;gap:8px;text-align:left}
+  .plus-ctx .ic{flex:none;margin-top:2px;color:var(--badge-ink)}
+  .pcmp-wrap{border:1px solid var(--line);border-radius:11px;overflow:hidden;margin:10px 0 14px;background:var(--surface)}
+  .pcmp-tbl{width:100%;border-collapse:collapse;font-size:.79rem;text-align:left}
+  .pcmp-tbl th,.pcmp-tbl td{padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+  .pcmp-tbl tr:last-child td{border-bottom:0}
+  .pcmp-tbl thead th{background:var(--bg);font-weight:700;color:var(--ink-muted);font-size:.75rem}
+  .pcmp-tbl th.col-p,.pcmp-tbl td.col-p{background:var(--surface-tint);color:var(--accent);font-weight:600}
+  .pcmp-tbl thead th.col-p{background:#E3EFE8;color:var(--accent)}
+  .pcmp-tbl td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+
+  /* 列印默書紙卡內：輕量 Plus 提示（已買 Plus 自動隱藏） */
+  .pdf-hint{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.79rem;color:var(--ink-muted);line-height:1.45}
+  .pdf-hint-btn{flex:none;border:0;background:none;padding:4px 0;min-height:36px;color:var(--accent);font-weight:600;font-size:.8rem;font-family:inherit;cursor:pointer;white-space:nowrap;text-decoration:underline;text-underline-offset:2px}
+  body.plus-on .pdf-hint{display:none}
+
+  /* 真人發聲試用最後 1 日 / 剛到期溫柔提醒（已買 Plus 自動隱藏） */
+  .gv-nudge{margin-top:14px;padding:12px 13px;background:var(--surface-tint);border:1px solid #C6D9CE;border-radius:11px;text-align:left;font-size:.84rem;color:var(--ink);line-height:1.55}
+  .gv-nudge-h{font-weight:700;color:var(--accent);margin-bottom:4px;display:flex;align-items:center;gap:6px;font-size:.88rem}
+  .gv-nudge-p{color:var(--ink-muted);margin:0 0 8px;font-size:.82rem}
+  .gv-nudge-cta{border:0;background:var(--accent);color:#fff;font-family:inherit;font-size:.84rem;font-weight:600;padding:8px 13px;border-radius:8px;min-height:40px;cursor:pointer}
+  .gv-nudge-cta:hover{background:var(--accent-hover)}
+  body.plus-on .gv-nudge{display:none}
+
+  /* 跨週錯字本彈窗（分科篩選 ＋ 出錯次數 ＋ 一鍵印 A4 錯字重默紙） */
+  .mk-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding-right:28px}
+  .mk-head h3{margin:0;font-size:1.02rem;color:var(--ink);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .mk-quota{font-size:.73rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--badge-bg);color:var(--badge-ink);white-space:nowrap;font-variant-numeric:tabular-nums;flex:none}
+  .mk-quota.unlimited{background:var(--surface-tint);color:var(--accent);border:1px solid #C6D9CE}
+  .mk-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--bg);border:1px solid var(--line);padding:4px;border-radius:10px;margin-bottom:10px}
+  .mk-tab{border:0;background:transparent;color:var(--ink-muted);font-family:inherit;font-size:.82rem;font-weight:600;min-height:40px;border-radius:7px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;padding:4px 6px}
+  .mk-tab[aria-pressed="true"]{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px rgba(28,36,32,.08)}
+  .mk-lock{font-size:.66rem;font-weight:700;padding:1px 5px;border-radius:999px;background:var(--surface-tint);color:var(--accent);border:1px solid #C6D9CE}
+  .mk-list{max-height:240px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:10px}
+  .mk-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-bottom:1px solid var(--line);text-align:left}
+  .mk-item:last-child{border-bottom:0}
+  .mk-item-main{min-width:0;flex:1}
+  .mk-item-w{font-size:.94rem;font-weight:600;color:var(--ink);word-break:break-word}
+  .mk-item-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px;font-size:.73rem;color:var(--ink-muted)}
+  .mk-lang-tag{background:var(--bg);color:var(--ink-muted);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:.7rem;font-weight:600}
+  .mk-cnt{background:#FEF2F2;color:#B42318;border:1px solid #FECACA;border-radius:999px;padding:1px 7px;font-size:.71rem;font-weight:700;font-variant-numeric:tabular-nums}
+  .mk-cnt.once{background:var(--badge-bg);color:var(--badge-ink);border-color:#F3D999}
+  .mk-grad{color:var(--accent);font-weight:600}
+  .mk-del{flex:none;width:32px;height:32px;border:0;background:transparent;color:var(--ink-muted);border-radius:7px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem}
+  .mk-del:hover{background:#FEF2F2;color:#B42318}
+  .mk-empty{padding:22px 12px;text-align:center;font-size:.84rem;color:var(--ink-muted)}
+  .mk-note{font-size:.79rem;color:var(--ink-muted);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 11px;line-height:1.5;margin-bottom:12px;text-align:left}
+  .mk-note button{border:0;background:none;padding:0;color:var(--accent);font-weight:700;font-family:inherit;font-size:inherit;text-decoration:underline;cursor:pointer}
+  .mk-acts{display:flex;flex-direction:column;gap:8px}
+  .mk-acts .secondary{display:inline-flex;align-items:center;justify-content:center;gap:6px}
   .hidden{display:none !important}
 </style>
 </head>
@@ -1075,7 +1128,7 @@
     </div>
     <div class="plusok" id="plusOkBadge">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-      <span>貼堂 Plus 已解鎖 · 中英文真人發聲、段落默書、影相入字及無限錯字本已開通</span>
+      <span>貼堂 Plus 已解鎖 · 中英普真人發聲、影相入字、段落默書、無限詞表及錯字重默紙已開通</span>
     </div>
     <div class="card">
       <div class="lang-tabs" role="group" aria-label="默書科目">
@@ -1269,6 +1322,10 @@ I like fruit."></textarea>
         <div class="btnrow">
           <button class="secondary" id="btnPrint" type="button" style="flex:1">列印 / 儲存 PDF</button>
         </div>
+        <div class="pdf-hint" id="pdfPlusHint">
+          <span>唔想每次手打詞表？Plus 支援影相 3 秒入字同印專屬錯字重默紙</span>
+          <button class="pdf-hint-btn" id="btnPdfPlus" type="button">了解 Plus</button>
+        </div>
       </div>
     </details>
 
@@ -1276,14 +1333,14 @@ I like fruit."></textarea>
     <div class="card pricing" id="pricingCard">
       <div class="phead">
         <span class="phead-l">
-          <span class="pbrand">貼堂 Plus · 中英全科</span>
+          <span class="pbrand">貼堂 Plus · 全學期中英全科</span>
           <span class="eb-badge">早鳥優惠</span>
         </span>
         <span class="pprice"><del class="pprice-orig">HK$168</del><span>HK$<b>148</b></span></span>
       </div>
-      <div class="ptitle">中英文默書一次搞掂，平過請一堂補習</div>
-      <div class="psub">早鳥優惠一次付費，永久使用 · 小一用到小六，唔使月費</div>
-      <div class="pcompare">同類訂閱制默書 App 收 HK$188–$588／年；貼堂早鳥 HK$148 一次買斷用到小六，唔綁信用卡、唔會自動續費。</div>
+      <div class="ptitle">全學期解放家長，平過請一堂補習</div>
+      <div class="psub">免費版夠應付每週單次默書；Plus 一次買斷用到小六，幫家長慳時間兼測考衝刺：</div>
+      <div class="pcompare">同類訂閱制默書 App 收 HK$188–$588／年；貼堂早鳥 HK$148 一次買斷用到小六，涵蓋中文、英文、普通話，唔綁信用卡亦唔會自動續費。</div>
 
       <div class="pfeat">
         <span class="pfeat-i" aria-hidden="true">
@@ -1294,8 +1351,8 @@ I like fruit."></textarea>
           </svg>
         </span>
         <div>
-          <div class="pfeat-t">中英文真人發聲（英式＋廣東話＋普通話）</div>
-          <div class="pfeat-s">更準確、更清晰、更貼近老師讀默書把聲</div>
+          <div class="pfeat-t">唔使晚晚開口讀 · 中英普真人發聲</div>
+          <div class="pfeat-s">英式、廣東話、普通話老師級讀音，放手俾小朋友自己默（免費試 2 日）</div>
         </div>
       </div>
 
@@ -1308,8 +1365,8 @@ I like fruit."></textarea>
           </svg>
         </span>
         <div>
-          <div class="pfeat-t">影相入字（中英文通用）</div>
-          <div class="pfeat-s">影低學校印刷詞表，自動轉成可以默嘅內容</div>
+          <div class="pfeat-t">唔使逐字手打 · 影相 3 秒入詞表</div>
+          <div class="pfeat-s">影低學校中英文印刷詞表即轉文字，免再對住手冊打字（免費試 2 次）</div>
         </div>
       </div>
 
@@ -1323,8 +1380,8 @@ I like fruit."></textarea>
           </svg>
         </span>
         <div>
-          <div class="pfeat-t">段落默書</div>
-          <div class="pfeat-s">短文逐句慢讀，讀埋逗號句號</div>
+          <div class="pfeat-t">連課文背默都搞掂 · 無限段落默書</div>
+          <div class="pfeat-s">中英文短文逐句慢讀、分組停頓，自動讀埋逗號句號（免費試 3 次）</div>
         </div>
       </div>
 
@@ -1337,14 +1394,14 @@ I like fruit."></textarea>
           </svg>
         </span>
         <div>
-          <div class="pfeat-t">無限儲存詞表 ＋ 全學期跨週錯字本</div>
-          <div class="pfeat-s">無限存低中英文詞表同全學期錯字，測考前一撳總重默（免費版 3 張詞表 / 10 個錯字）</div>
+          <div class="pfeat-t">考前全學期總清算 · 無限詞表＋錯字本＋錯字重默紙</div>
+          <div class="pfeat-s">無限存詞表同錯字，支援中英分科篩選、出錯次數排序、一鍵列印 A4 錯字重默紙（免費 2 張詞表 / 6 字）</div>
         </div>
       </div>
 
       <div class="pfoot">早鳥優惠 HK$148（原價 HK$168）一次付清，永久用 · PayMe 或 AlipayHK</div>
       <div class="btnrow">
-        <button class="primary" id="btnPricingBuy" type="button" style="flex:1">早鳥優惠解鎖貼堂 Plus · HK$148</button>
+        <button class="primary" id="btnPricingBuy" type="button" style="flex:1">睇免費 vs Plus 對比 · 早鳥 HK$148</button>
       </div>
     </div>
 
@@ -1634,6 +1691,11 @@ I like fruit."></textarea>
         <div class="optin-msg" id="optinMsg2"></div>
         <button class="ghost" id="btnOptinSkip2">下次先</button>
       </div>
+      <div class="gv-nudge hidden" id="gvNudgeP">
+        <div class="gv-nudge-h"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg><span id="gvNudgeHP"></span></div>
+        <p class="gv-nudge-p" id="gvNudgePP"></p>
+        <button class="gv-nudge-cta" id="gvNudgeGoP" type="button">早鳥 HK$148 永久保留</button>
+      </div>
     </div>
   </section>
 
@@ -1780,6 +1842,33 @@ I like fruit."></textarea>
     </div>
   </div>
 
+  <!-- ============ 跨週錯字本 ============ -->
+  <div class="modal hidden" id="mistakesModal">
+    <div class="modal-box">
+      <button class="modal-x" id="btnMistakesX" aria-label="關閉">×</button>
+      <div class="mk-head">
+        <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> 跨週錯字本</h3>
+        <span class="mk-quota" id="mkQuotaBadge">免費 0/6</span>
+      </div>
+      <div class="mk-tabs" role="group" aria-label="錯字分科篩選">
+        <button class="mk-tab" id="mkTabAll" type="button" aria-pressed="true">全部 (<span id="mkCntAll">0</span>)</button>
+        <button class="mk-tab" id="mkTabEn" type="button" aria-pressed="false">英文 (<span id="mkCntEn">0</span>)<span class="mk-lock" id="mkLockEn">Plus</span></button>
+        <button class="mk-tab" id="mkTabZh" type="button" aria-pressed="false">中文 (<span id="mkCntZh">0</span>)<span class="mk-lock" id="mkLockZh">Plus</span></button>
+      </div>
+      <div class="mk-list" id="mkList"></div>
+      <div class="mk-note" id="mkNote"></div>
+      <div class="mk-acts">
+        <button class="primary" id="btnMkStart" type="button">立即重默錯字</button>
+        <button class="secondary" id="btnMkPrint" type="button">
+          <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>一鍵列印 A4 錯字重默紙</span>
+          <span class="mk-lock" id="mkPrintLock">Plus</span>
+        </button>
+        <button class="ghost" id="btnMkClose" type="button">關閉</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 兩步式。之前一次過顯示「介紹 + 付款 + 輸入碼」，個框太長，
        關閉掣被推出畫面之外，家長關唔到窗（實測）。
        而且未決定買就見到一大堆付款細節，反而嚇走人。
@@ -1792,7 +1881,7 @@ I like fruit."></textarea>
       <button class="modal-x" id="gvWallX" aria-label="關閉">×</button>
       <div class="gvw-h"><span id="gvwName1">Cathy</span> 嘅試用期完咗</div>
       <p class="gvw-p">
-        多謝你呢排用貼堂，你頭三日默書用緊嘅係 <b id="gvwName2">Cathy</b> 真人發聲，
+        多謝你呢排用貼堂，你頭兩日默書用緊嘅係 <b id="gvwName2">Cathy</b> 真人發聲，
         試用期已經用完，之後會轉返基本發聲。
       </p>
       <div class="ab">
@@ -1804,7 +1893,7 @@ I like fruit."></textarea>
           <button data-ab2="plus">再聽 <b>Cathy</b></button>
         </div>
       </div>
-      <p class="gvw-s">解鎖貼堂 Plus 就可以一直用 Cathy、Ava 同 Deacons，一次付費，永久使用。</p>
+      <p class="gvw-s">解鎖貼堂 Plus 就可以永久無限用英式、廣東話及普通話真人發聲，一次付費，用到小六。</p>
       <div class="btnrow">
         <button class="primary" id="gvWallGo" style="flex:1">睇下貼堂 Plus</button>
       </div>
@@ -1819,24 +1908,53 @@ I like fruit."></textarea>
       <div id="plusStep1">
         <div class="phead">
           <span class="phead-l">
-            <span class="pbrand">貼堂 Plus · 中英全科</span>
+            <span class="pbrand">貼堂 Plus · 全學期中英全科</span>
             <span class="eb-badge">早鳥優惠</span>
           </span>
           <span class="pprice"><del class="pprice-orig">HK$168</del><span>HK$<b>148</b></span></span>
         </div>
-        <div class="ptitle">中英文默書一次搞掂，平過請一堂補習</div>
-        <div class="pfeat">
-          <span class="pfeat-i" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-                 stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 4.5a3 3 0 0 1 3 3v4a3 3 0 0 1-6 0v-4a3 3 0 0 1 3-3z"/>
-              <path d="M6 11a6 6 0 0 0 12 0M12 17v2.5"/>
-            </svg>
-          </span>
-          <div>
-            <div class="pfeat-t">中英文真人發聲（英式＋廣東話＋普通話）</div>
-            <div class="pfeat-s">更準確、更清晰、更貼近老師把聲</div>
-          </div>
+        <div class="plus-ctx hidden" id="plusCtx">
+          <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span id="plusCtxTxt"></span>
+        </div>
+        <div class="ptitle">全學期解放家長 ＋ 測考衝刺，用到小六零月費</div>
+        <div class="pcmp-wrap">
+          <table class="pcmp-tbl" aria-label="免費版與貼堂 Plus 功能對比">
+            <thead>
+              <tr>
+                <th>項目</th>
+                <th>免費版</th>
+                <th class="col-p">貼堂 Plus</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>定位</td>
+                <td>每週單次默書</td>
+                <td class="col-p">全學期慳時間＋測考衝刺</td>
+              </tr>
+              <tr>
+                <td>真人發聲</td>
+                <td>試用 2 日</td>
+                <td class="col-p">英式／廣東話／普通話永久無限</td>
+              </tr>
+              <tr>
+                <td>影相入字</td>
+                <td>免費試 2 次</td>
+                <td class="col-p">無限次影印刷詞表 3 秒入字</td>
+              </tr>
+              <tr>
+                <td>段落默書</td>
+                <td>免費試 3 次</td>
+                <td class="col-p">無限次逐句慢讀＋讀標點</td>
+              </tr>
+              <tr>
+                <td>詞表／錯字</td>
+                <td>2 張詞表 / 6 字</td>
+                <td class="col-p">無限儲存＋分科篩選＋出錯次數＋印 A4 錯字重默紙</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
         <!-- 一撳播兩把：強制產生對比。兩個獨立掣嘅話家長可能只撳一個，
              聽完冇對照等於冇對比。基本發聲鎖死 en-GB，否則個分別會變成
@@ -1848,33 +1966,6 @@ I like fruit."></textarea>
           <div class="ab-again" id="abAgain">
             <button data-ab="basic">再聽 基本發聲</button>
             <button data-ab="plus">再聽 <b>Cathy</b></button>
-          </div>
-        </div>
-        <div class="pfeat">
-          <span class="pfeat-i" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-                 stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.2l1.1-2h8.4l1.1 2h2.2A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/>
-              <circle cx="12" cy="13" r="3.5"/>
-            </svg>
-          </span>
-          <div>
-            <div class="pfeat-t">影相入字（中英文通用）</div>
-            <div class="pfeat-s">影低學校張印刷詞表，自動轉成可以默嘅內容</div>
-          </div>
-        </div>
-        <div class="pfeat">
-          <span class="pfeat-i" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-                 stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 9.5h3.2L12 5.5v13L7.2 14.5H4z"/>
-              <path d="M16 9.5a4 4 0 0 1 0 5"/>
-              <path d="M18.6 7a7.5 7.5 0 0 1 0 10"/>
-            </svg>
-          </span>
-          <div>
-            <div class="pfeat-t">段落默書 ＋ 無限詞表及跨週錯字本</div>
-            <div class="pfeat-s">短文逐句慢讀讀埋標點，全學期錯字測考前一撳重默</div>
           </div>
         </div>
         <div class="pcompare">同類訂閱制默書 App 收 HK$188–$588／年；貼堂早鳥 HK$148 一次買斷用到小六，唔會自動續費。</div>
@@ -2065,6 +2156,11 @@ I like fruit."></textarea>
         <div class="optin-msg" id="optinMsg"></div>
         <button class="ghost" id="btnOptinSkip">下次先</button>
       </div>
+      <div class="gv-nudge hidden" id="gvNudgeR">
+        <div class="gv-nudge-h"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg><span id="gvNudgeHR"></span></div>
+        <p class="gv-nudge-p" id="gvNudgePR"></p>
+        <button class="gv-nudge-cta" id="gvNudgeGoR" type="button">早鳥 HK$148 永久保留</button>
+      </div>
       <div class="plusbox hidden" id="plusBox">
         <div class="plusbox-h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> 下次可以更快開始</div>
         <p class="plusbox-p" id="plusBoxP"></p>
@@ -2208,7 +2304,7 @@ function tryNextImg(img){
   var $=function(id){return document.getElementById(id)};
   var currentMode='word';
   var inMistakePractice=false;
-  var FREE_MISTAKE_MAX=10;
+  var FREE_MISTAKE_MAX=6;
   var MISTAKE_KEY='dc_mistakes';
   var views={setup:$('viewSetup'),practice:$('viewPractice'),blur:$('viewBlur'),result:$('viewResult'),
              para:$('viewPara'),pararesult:$('viewParaResult')};
@@ -2277,7 +2373,7 @@ function tryNextImg(img){
     'gtts:hkb': { label:'李老師', alias:'hkb', lang:'zh', tag:'廣東話男聲' },
     'gtts:tw':  { label:'林老師', alias:'tw',  lang:'zh', tag:'普通話女聲' }
   };
-  var GV_TRIAL_DAYS = 3;
+  var GV_TRIAL_DAYS = 2;
   var LS_GVDAYS = 'dc_gvdays';
 
   function todayKey(){
@@ -2941,21 +3037,48 @@ function tryNextImg(img){
        同一版面唔會同時出兩個 CTA —— 兩個一齊出會互相搶，兩邊轉化率一齊跌。 */
     /* 只喺完成之後先扣試用日 —— 開咗個頁面、試兩個字就走唔應該計。 */
     if(selectedGV() && gvAllowed()) gvMarkToday();
+    refreshVoiceHint();
     var runs=bumpRuns();
     track('dictation_done',runs);
     trackSrc('act');
     if(runs===1)a2hsPending=true;
+    var showGv=showGvNudge('R', false);
     $('plusBox').classList.toggle('hidden',
-      !(!showShare && !showOptin && !plusHintOff() && runs>=PLUS_HINT_AFTER));
+      !(!showGv && !showShare && !showOptin && !plusHintOff() && runs>=PLUS_HINT_AFTER));
     if(!$('plusBox').classList.contains('hidden')){
       /* 唔好一開口就講價錢同功能規格。家長啱啱默完，佢腦入面嘅問題係
          「下個星期又要再嚟一次」，所以由嗰度入手先。 */
-      $('plusBoxP').textContent='你已經用咗貼堂 '+runs+' 次。下次唔使逐個字打 —— '+
-        '影一影學校張詞表就入晒去，仲可以默成段短文、無限儲低每個 Unit 嘅詞表。'+
-        'HK$'+PLUS_PRICE+'，一次付費，永久使用。';
+      $('plusBoxP').textContent='你已經用咗貼堂 '+runs+' 次。升級貼堂 Plus，下次唔使逐個字手打 —— '+
+        '影一影詞表 3 秒入完，仲有中英普真人發聲、無限段落默書、無限錯字本同專屬錯字重默紙。'+
+        '早鳥 HK$'+PLUS_PRICE+' 一次買斷用到小六。';
     }
 
     show('result');
+  }
+  function showGvNudge(suffix, suppress){
+    var box=$('gvNudge'+suffix);
+    if(!box)return false;
+    var gv=selectedGV();
+    if(suppress || plusUnlocked() || !gv){
+      box.classList.add('hidden');
+      return false;
+    }
+    var left=gvLeft();
+    if(left>1){
+      box.classList.add('hidden');
+      return false;
+    }
+    var nm=gv.label||'真人發聲';
+    var h=$('gvNudgeH'+suffix), p=$('gvNudgeP'+suffix);
+    if(left===1){
+      if(h)h.textContent=nm+' 真人發聲試用仲剩最後 1 日';
+      if(p)p.textContent='用完最後 1 日試用之後，系統會轉返機械基本發聲。趁早鳥 HK$'+PLUS_PRICE+' 一次買斷用到小六，永久留住英式 Cathy、廣東話陳老師同普通話真人讀音。';
+    }else{
+      if(h)h.textContent=nm+' 免費 2 日試用啱啱用完';
+      if(p)p.textContent='聽日起默書會轉返機械基本發聲。早鳥 HK$'+PLUS_PRICE+' 一次買斷，永久保留中英普真人老師發聲，再送無限影相入字、段落默書同錯字重默紙。';
+    }
+    box.classList.remove('hidden');
+    return true;
   }
   function escapeHtml(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
 
@@ -3176,16 +3299,30 @@ function tryNextImg(img){
      一模一樣嘅三個功能格，再彈多次同樣內容係空轉一步，
      所以嗰個入口直接傳 2，跳去付款。
      想返去睇功能仍然得 —— 第二步底部有「← 返返去」。 */
-  function openPlusModal(startStep){
+  var PLUS_CTX={
+    ocr:'免費 2 次影相入字已經用完。解鎖貼堂 Plus，之後中英文學校詞表影一影 3 秒入完，唔使再對住手冊逐字打。',
+    list:'免費版最多儲 2 張詞表（原有詞表唔會有事，仍然可以載入同覆蓋更新）。解鎖 Plus 可無限儲起成個學期每個 Unit。',
+    mistake_limit:'免費版跨週錯字本已滿（上限 6 個字）。解鎖 Plus 無限記錄全學期中英文常錯字，大考前一撳總重默。',
+    mistake_filter:'按中／英文分科篩選錯字同顯示出錯次數係貼堂 Plus 功能，方便大考前逐科精準清走高頻錯字。',
+    mistake_print:'一鍵列印錯字本專屬 A4 錯字重默紙（四線三格／田字格＋答案頁）係貼堂 Plus 測考功能；普通默書紙照舊免費。',
+    para:'你已經試晒 3 次免費段落默書。解鎖 Plus 之後，中英文課文背默全部逐句慢讀、讀埋標點，唔限次數。',
+    voice:'你嘅真人發聲免費試用期將完或已完。解鎖 Plus 永久保留英式 Cathy、廣東話陳老師同普通話老師級讀音。',
+    pdf:'每次印默書紙前都要手打詞表？解鎖 Plus 影一影學校張紙 3 秒入字，印紙＋真人發聲默書＋錯字重默紙一次搞掂。'
+  };
+  function openPlusModal(startStep, reason){
     plusShowStep(startStep===2?2:1);
-    /* 底部細字唔再重複價錢（上面已經有大字 88），
-       改成講付款方式 —— 家長喺呢一步真正想知嘅係「點俾錢」。 */
+    var ctx=$('plusCtx'), ctxTxt=$('plusCtxTxt');
+    var msg=(reason&&PLUS_CTX[reason])||'';
+    if(ctx&&ctxTxt){
+      ctx.classList.toggle('hidden',!msg);
+      ctxTxt.textContent=msg;
+    }
     var intro=$('plusIntro');
     if(intro)intro.textContent='早鳥優惠 HK$148（原價 HK$168）一次付清，永久用 · PayMe 或 AlipayHK';
     $('plusMsg').textContent='';$('plusMsg').className='modal-msg';
     $('plusInput').value='';
     $('plusModal').classList.remove('hidden');
-    track('plus_view');
+    track('plus_view',reason||'');
     /* 唔自動 focus 個輸入框：一開就彈鍵盤會遮住成個付款區，
        而大部分人開呢個 modal 係為咗付款，唔係為咗入碼。 */
   }
@@ -3325,8 +3462,10 @@ function tryNextImg(img){
   $('gvWallGo').onclick=function(){
     $('gvWall').classList.add('hidden');
     track('plus_click','voicewall');
-    openPlusModal();
+    openPlusModal(1,'voice');
   };
+  if($('gvNudgeGoR'))$('gvNudgeGoR').onclick=function(){track('plus_click','voice_nudge_r');openPlusModal(1,'voice')};
+  if($('gvNudgeGoP'))$('gvNudgeGoP').onclick=function(){track('plus_click','voice_nudge_p');openPlusModal(1,'voice')};
   function splitSentences(t){
     var s=(t||'').replace(/\s+/g,' ').trim();
     if(!s)return [];
@@ -3834,6 +3973,8 @@ function tryNextImg(img){
       box.appendChild(d);
     });
 
+    if(selectedGV() && gvAllowed()) gvMarkToday();
+    refreshVoiceHint();
     track('para_done',sc.score);
     trackSrc('act');trackSrc('para');
     var plusPrompt=(!plusUnlocked()&&paraLeft()===0);
@@ -3848,6 +3989,7 @@ function tryNextImg(img){
       else showOptinCard('2');
       showShareTip('P');
     }
+    showGvNudge('P', plusPrompt);
     if(plusPrompt){
       box.insertAdjacentHTML('afterbegin',
         '<div class="paratrial" style="margin-bottom:14px">'+
@@ -3856,7 +3998,7 @@ function tryNextImg(img){
         'color:var(--board-green);font-weight:700;text-decoration:underline;cursor:pointer">'+
         '一次過 HK$'+PLUS_PRICE+'永久解鎖</button>。</div>');
       var ptg=$('paraTrialGo');
-      if(ptg)ptg.onclick=function(){track('plus_click','para_result');openPlusModal()};
+      if(ptg)ptg.onclick=function(){track('plus_click','para_result');openPlusModal(1,'para')};
     }
     $('paraScoreLabel').textContent=sc.score+' 分';
     show('pararesult');
@@ -3893,7 +4035,7 @@ function tryNextImg(img){
       return;
     }
     track('para_wall');        // 試用額用完先算真正撞牆
-    openPlusModal();
+    openPlusModal(1,'para');
   };
   $('btnPlusClose').onclick=closePlusModal;
   $('plusModal').addEventListener('click',function(e){
@@ -4028,9 +4170,10 @@ function tryNextImg(img){
 
   /* ---------- print ---------- */
   var ROWS_PER_PAGE=16;   // 實測 A4 啱啱好填滿一版
-  function buildPrint(){
-    var words=getWords();
-    if(!words.length){alert('請先貼上詞表');return false}
+  function buildPrint(customWords, customOpts){
+    var opts=customOpts||{};
+    var words=Array.isArray(customWords)?customWords.slice():getWords();
+    if(!words.length){alert(opts.mistakeSheet?'目前未有錯字可以列印':'請先貼上詞表');return false}
     var t=new Date();
     var dateStr=t.getFullYear()+'年'+(t.getMonth()+1)+'月'+t.getDate()+'日';
 
@@ -4044,7 +4187,8 @@ function tryNextImg(img){
       return '<div class="sheet-foot"><span>貼堂 TipTong · '+dateStr+'</span>'+
              '<span>第 '+page+' / '+total+' 頁</span></div>';
     }
-    var isZhPrint=(currentLang==='zh'||words.some(function(w){return /[\u3400-\u9FFF]/.test(w)}));
+    var isZhPrint=opts.lang?(opts.lang==='zh'):(currentLang==='zh'||words.some(function(w){return /[\u3400-\u9FFF]/.test(w)}));
+    var includeKey=(typeof opts.includeKey==='boolean')?opts.includeKey:!!($('optKey')&&$('optKey').checked);
     function ruleRow(n,word){
       if(isZhPrint){
         var len=Math.max(6,Math.min(10,(word||'').replace(/\s+/g,'').length+1));
@@ -4059,7 +4203,9 @@ function tryNextImg(img){
 
     // 超過一版就分頁，唔好夾硬迫細
     var sheets=Math.ceil(words.length/ROWS_PER_PAGE);
-    var total=sheets+($('optKey').checked?1:0);
+    var total=sheets+(includeKey?1:0);
+    var sheetZh=opts.mistakeSheet?(isZhPrint?'中文錯字重默紙':'英文錯字重默紙'):(isZhPrint?'中文默書':'英文默書');
+    var sheetEn=opts.mistakeSheet?(isZhPrint?'CHINESE MISTAKES REVIEW':'ENGLISH MISTAKES REVIEW'):(isZhPrint?'CHINESE DICTATION':'ENGLISH DICTATION');
     var html='',p=0;
     for(var sIdx=0;sIdx<sheets;sIdx++){
       var from=sIdx*ROWS_PER_PAGE, to=Math.min(from+ROWS_PER_PAGE,words.length);
@@ -4067,7 +4213,7 @@ function tryNextImg(img){
       for(var i=from;i<to;i++) rows+=ruleRow(i+1,words[i]);
       p++;
       html+='<div class="sheet">'+
-        head(isZhPrint?'中文默書':'英文默書',isZhPrint?'CHINESE DICTATION':'ENGLISH DICTATION')+
+        head(sheetZh,sheetEn)+
         '<div class="meta">'+
           '<div class="f"><span>姓名</span><div class="u u-name"></div></div>'+
           '<div class="f"><span>日期</span><div class="u u-date"></div></div>'+
@@ -4079,10 +4225,10 @@ function tryNextImg(img){
       '</div>';
     }
 
-    if($('optKey').checked){
+    if(includeKey){
       p++;
       html+='<div class="sheet">'+
-        head('答案頁','ANSWER KEY')+
+        head(opts.mistakeSheet?'錯字重默答案頁':'答案頁','ANSWER KEY')+
         '<div class="ans-note">畀家長對答案用。建議小朋友寫完先攞出嚟，唔好放喺佢面前。</div>'+
         '<div class="ans">'+
           words.map(function(w,i){
@@ -4099,7 +4245,7 @@ function tryNextImg(img){
 
   /* ---------- 詞表儲存（學生要求）---------- */
   var LS_LISTS='dc_lists';
-  var FREE_LIST_MAX=3;      /* 免費版最多儲 3 張，Plus 無限 */
+  var FREE_LIST_MAX=2;      /* 免費版最多儲 2 張，Plus 無限 */
 
   function readLists(){
     try{var o=JSON.parse(localStorage.getItem(LS_LISTS)||'{}');return (o&&typeof o==='object')?o:{}}
@@ -4482,15 +4628,10 @@ function tryNextImg(img){
     if(!name){alert('請先改個名，方便下次搵返');$('listName').focus();return}
     var o=readLists();
     if(!canSaveNew(name)){
-      /* 撞牆嗰下係最強嘅購買時機 —— 佢啱啱有一張想儲嘅詞表喺手。
-         但要講清楚兩件事：舊嘅冇事、更新現有嗰張仍然得。 */
+      /* 撞牆嗰下直接開情境化 Plus 彈窗，取代原生 confirm()；
+         彈窗頂部會清楚寫明原有詞表唔會有事、仍然可以覆蓋更新。 */
       track('list_wall',String(Object.keys(o).length));
-      if(confirm('免費版最多儲 '+FREE_LIST_MAX+' 張詞表，你已經儲滿。\n\n'+
-                 '你原有嘅 '+FREE_LIST_MAX+' 張唔會有事，仍然可以載入同更新。\n'+
-                 '想儲更多，可以解鎖貼堂 Plus（無限儲存）。\n\n'+
-                 '睇吓 Plus？')){
-        openPlusModal();
-      }
+      openPlusModal(1,'list');
       return;
     }
     if(o[name]&&!confirm('已經有個詞表叫「'+name+'」，覆蓋佢？'))return;
@@ -4701,9 +4842,8 @@ function tryNextImg(img){
       }else{
         var res=addMistake(w,currentLang);
         if(res==='limit'){
-          if(confirm('免費版錯字本最多記 '+FREE_MISTAKE_MAX+' 個字，已經記滿。\n\n解鎖貼堂 Plus 可以無限記錄全學期錯字，測考前一撳重默。\n\n睇吓 Plus？')){
-            openPlusModal();
-          }
+          track('mistake_wall',String(readMistakes().length));
+          openPlusModal(1,'mistake_limit');
           return;
         }
         b.classList.add('on');
@@ -4789,10 +4929,14 @@ function tryNextImg(img){
   $('btnOcr').onclick=function(){
     if(plusUnlocked()||ocrLeft()>0){openOcrModal();return}
     /* 用完試用先撞牆。呢個 feature 本身就係買嘅理由，
-       所以撞牆嗰下要直接見到付款區。 */
+       所以撞牆嗰下要直接見到情境化說明同付款入口。 */
     track('ocr_wall');
     track('plus_click','ocr');
-    openPlusModal();
+    openPlusModal(1,'ocr');
+  };
+  if($('btnPdfPlus'))$('btnPdfPlus').onclick=function(){
+    track('plus_click','pdf');
+    openPlusModal(1,'pdf');
   };
   /* 買咗就唔應該再見到定價表 —— 已經俾咗錢仲日日見住個價錢，
      只會令人覺得個 app 淨係想再賣嘢俾佢。 */
@@ -4803,6 +4947,7 @@ function tryNextImg(img){
        消失係減嘢，家長讀唔到「我成功咗」。 */
     try{document.body.classList.toggle('plus-on',plusUnlocked())}catch(e){}
     try{refreshMistakeUI()}catch(e){}
+    try{if($('mistakesModal')&&!$('mistakesModal').classList.contains('hidden'))renderMistakesModal()}catch(e){}
   }
   refreshPricing();
   $('btnAdv').onclick=function(){
@@ -5915,7 +6060,7 @@ function tryNextImg(img){
   usedRefresh();
   startBarRefresh();
 
-  /* ============ A1：跨週錯字本（免費上限 10 字，Plus 無限） ============ */
+  /* ============ A1：跨週錯字本（免費上限 6 字，Plus 無限＋分科＋次數＋印錯字紙） ============ */
   function readMistakes(){
     try{
       var a=JSON.parse(localStorage.getItem(MISTAKE_KEY)||'[]');
@@ -5977,21 +6122,109 @@ function tryNextImg(img){
     if(changed){writeMistakes(arr);refreshMistakeUI()}
   }
   function refreshMistakeUI(){
+    var all=readMistakes();
+    var totalAll=all.length;
     var list=mistakesForLang(currentLang);
     var n=list.length;
     var pill=$('btnMistakePill'), pillTxt=$('mistakePillTxt');
-    if(pill)pill.classList.toggle('hidden',n===0);
-    if(pillTxt)pillTxt.textContent='錯字本 ('+n+')';
+    if(pill)pill.classList.toggle('hidden',totalAll===0);
+    if(pillTxt)pillTxt.textContent='錯字本 ('+totalAll+')';
     var row=$('mistakeDrawerRow'), txt=$('mistakeDrawerTxt');
-    if(row)row.classList.toggle('hidden',n===0);
+    if(row)row.classList.toggle('hidden',totalAll===0);
     if(txt){
-      var totalAll=readMistakes().length;
-      txt.textContent='跨週錯字本（'+(currentLang==='zh'?'中文':'英文')+'）：'+n+' 個常錯字'+
-        (plusUnlocked()?'（Plus 無限）':'（免費共上限 '+totalAll+'/'+FREE_MISTAKE_MAX+'）');
+      txt.textContent='跨週錯字本：共 '+totalAll+' 個字（本頁'+(currentLang==='zh'?'中文':'英文')+' '+n+' 個）'+
+        (plusUnlocked()?' · Plus 無限':' · 免費上限 '+totalAll+'/'+FREE_MISTAKE_MAX);
     }
   }
-  function launchMistakesPractice(){
-    var list=mistakesForLang(currentLang).map(function(x){return x.w});
+  var mkFilter='all';
+  var mkRendered=[];
+  function sortMistakes(arr){
+    return arr.slice().sort(function(a,b){
+      if(plusUnlocked()){
+        var dc=(b.c||1)-(a.c||1);
+        if(dc!==0)return dc;
+      }
+      return (b.ts||0)-(a.ts||0);
+    });
+  }
+  function renderMistakesModal(){
+    var all=readMistakes();
+    var enArr=mistakesForLang('en');
+    var zhArr=mistakesForLang('zh');
+    var isPlus=plusUnlocked();
+    if(!isPlus) mkFilter='all';
+    if($('mkCntAll'))$('mkCntAll').textContent=String(all.length);
+    if($('mkCntEn'))$('mkCntEn').textContent=String(enArr.length);
+    if($('mkCntZh'))$('mkCntZh').textContent=String(zhArr.length);
+    var qb=$('mkQuotaBadge');
+    if(qb){
+      qb.textContent=isPlus?'Plus 無限':('免費 '+all.length+'/'+FREE_MISTAKE_MAX);
+      qb.className=isPlus?'mk-quota unlimited':'mk-quota';
+    }
+    if($('mkLockEn'))$('mkLockEn').classList.toggle('hidden',isPlus);
+    if($('mkLockZh'))$('mkLockZh').classList.toggle('hidden',isPlus);
+    if($('mkPrintLock'))$('mkPrintLock').classList.toggle('hidden',isPlus);
+    if($('mkTabAll'))$('mkTabAll').setAttribute('aria-pressed',mkFilter==='all'?'true':'false');
+    if($('mkTabEn'))$('mkTabEn').setAttribute('aria-pressed',mkFilter==='en'?'true':'false');
+    if($('mkTabZh'))$('mkTabZh').setAttribute('aria-pressed',mkFilter==='zh'?'true':'false');
+
+    var src=mkFilter==='en'?enArr:(mkFilter==='zh'?zhArr:all);
+    mkRendered=sortMistakes(src);
+    var box=$('mkList');
+    if(box){
+      if(!mkRendered.length){
+        box.innerHTML='<div class="mk-empty">呢個分類暫時未有錯字。默書串錯或者紙筆模式撳「記錯字」就會自動收錄。</div>';
+      }else{
+        box.innerHTML=mkRendered.map(function(x,i){
+          var cnt=x.c||1;
+          var langLbl=(x.lang==='zh')?'中文':'英文';
+          var meta='<span class="mk-lang-tag">'+langLbl+'</span>';
+          if(isPlus){
+            meta+='<span class="mk-cnt'+(cnt<=1?' once':'')+'">錯 '+cnt+' 次</span>';
+          }
+          meta+=(x.ok===1)?'<span class="mk-grad">再默啱 1 次畢業</span>':'<span>連續默啱 2 次畢業</span>';
+          return '<div class="mk-item">'+
+            '<div class="mk-item-main">'+
+              '<div class="mk-item-w">'+escapeHtml(x.w)+'</div>'+
+              '<div class="mk-item-meta">'+meta+'</div>'+
+            '</div>'+
+            '<button class="mk-del" type="button" data-mkdel="'+i+'" aria-label="移除錯字">×</button>'+
+          '</div>';
+        }).join('');
+      }
+    }
+    var note=$('mkNote');
+    if(note){
+      if(!isPlus){
+        note.innerHTML='免費版最多記 <b>'+FREE_MISTAKE_MAX+'</b> 個錯字（已用 '+all.length+'/'+FREE_MISTAKE_MAX+'）。'+
+          '<button type="button" id="mkNoteUp">升級貼堂 Plus</button> 可無限記錄、中英分科篩選、按出錯次數排序及一鍵列印 A4 錯字重默紙。';
+        var up=$('mkNoteUp');
+        if(up)up.onclick=function(){closeMistakesModal();track('plus_click','mistake_note');openPlusModal(1,'mistake_limit')};
+      }else if(mkFilter==='all' && enArr.length>0 && zhArr.length>0){
+        note.textContent='目前已混合顯示中英文錯字；點選上面「英文」或「中文」分科，即可單科重默或一鍵列印專屬四線三格／田字格紙。';
+      }else{
+        note.textContent='已按出錯次數由高到低排列，最常錯嘅字放最頂；連續默啱 2 次會自動從錯字本畢業。';
+      }
+    }
+    if($('btnMkStart'))$('btnMkStart').disabled=(mkRendered.length===0);
+  }
+  function openMistakesModal(){
+    if(plusUnlocked()){
+      mkFilter=mistakesForLang(currentLang).length?currentLang:'all';
+    }else{
+      mkFilter='all';
+    }
+    renderMistakesModal();
+    if($('mistakesModal'))$('mistakesModal').classList.remove('hidden');
+    track('mistake_open',plusUnlocked()?'plus':'free');
+  }
+  function closeMistakesModal(){
+    if($('mistakesModal'))$('mistakesModal').classList.add('hidden');
+  }
+  function launchMistakesPractice(targetLang){
+    var lang=(targetLang==='zh'||targetLang==='en')?targetLang:currentLang;
+    if(lang!==currentLang) applyLangUI(lang);
+    var list=sortMistakes(mistakesForLang(lang)).map(function(x){return x.w});
     if(!list.length)return;
     applyModeUI('word');
     $('wordInput').value=list.join('\n');
@@ -6001,11 +6234,69 @@ function tryNextImg(img){
     if(selectedGV() && !gvAllowed()){ gvWallShow(); return }
     inMistakePractice=true;
     gvPrefetch(list,false);
-    track('mistake_start',currentLang+':'+list.length);
+    track('mistake_start',lang+':'+list.length);
     startPractice(list);
   }
-  if($('btnMistakePill'))$('btnMistakePill').onclick=launchMistakesPractice;
-  if($('btnMistakeLoad'))$('btnMistakeLoad').onclick=launchMistakesPractice;
+  if($('btnMistakePill'))$('btnMistakePill').onclick=openMistakesModal;
+  if($('btnMistakeLoad'))$('btnMistakeLoad').onclick=openMistakesModal;
+  if($('btnMistakesX'))$('btnMistakesX').onclick=closeMistakesModal;
+  if($('btnMkClose'))$('btnMkClose').onclick=closeMistakesModal;
+  if($('mistakesModal'))$('mistakesModal').addEventListener('click',function(e){if(e.target===this)closeMistakesModal()});
+  if($('mkTabAll'))$('mkTabAll').onclick=function(){mkFilter='all';renderMistakesModal()};
+  if($('mkTabEn'))$('mkTabEn').onclick=function(){
+    if(!plusUnlocked()){closeMistakesModal();track('mistake_filter_wall','en');openPlusModal(1,'mistake_filter');return}
+    mkFilter='en';renderMistakesModal();
+  };
+  if($('mkTabZh'))$('mkTabZh').onclick=function(){
+    if(!plusUnlocked()){closeMistakesModal();track('mistake_filter_wall','zh');openPlusModal(1,'mistake_filter');return}
+    mkFilter='zh';renderMistakesModal();
+  };
+  if($('mkList'))$('mkList').addEventListener('click',function(e){
+    var b=e.target.closest('[data-mkdel]');
+    if(!b)return;
+    var item=mkRendered[+b.dataset.mkdel];
+    if(!item)return;
+    removeMistake(item.w,item.lang||'en');
+    renderMistakesModal();
+  });
+  if($('btnMkStart'))$('btnMkStart').onclick=function(){
+    var targetLang;
+    if(mkFilter==='en'||mkFilter==='zh'){
+      targetLang=mkFilter;
+    }else{
+      var cur=mistakesForLang(currentLang);
+      if(cur.length) targetLang=currentLang;
+      else targetLang=mistakesForLang('en').length?'en':'zh';
+    }
+    closeMistakesModal();
+    launchMistakesPractice(targetLang);
+  };
+  if($('btnMkPrint'))$('btnMkPrint').onclick=function(){
+    if(!plusUnlocked()){
+      closeMistakesModal();
+      track('mistake_print_wall');
+      openPlusModal(1,'mistake_print');
+      return;
+    }
+    var enArr=mistakesForLang('en'), zhArr=mistakesForLang('zh');
+    var targetLang=mkFilter;
+    if(targetLang==='all'){
+      if(enArr.length>0 && zhArr.length>0){
+        mkFilter=mistakesForLang(currentLang).length?currentLang:'en';
+        renderMistakesModal();
+        alert('中英文錯字紙格線唔同（英文四線三格／中文田字格），已先幫你切去「'+(mkFilter==='zh'?'中文':'英文')+'」分科，再撳一次即可列印。');
+        return;
+      }
+      targetLang=enArr.length?'en':'zh';
+    }
+    var words=sortMistakes(mistakesForLang(targetLang)).map(function(x){return x.w});
+    if(!words.length){alert('呢個分科未有錯字可以列印');return}
+    if(buildPrint(words,{lang:targetLang,mistakeSheet:true,includeKey:true})){
+      track('mistake_print',targetLang+':'+words.length);
+      closeMistakesModal();
+      window.print();
+    }
+  };
   if($('btnMistakeClear'))$('btnMistakeClear').onclick=function(){
     var target=(currentLang==='zh')?'zh':'en';
     if(!confirm('確定清空所有'+(target==='zh'?'中文':'英文')+'跨週錯字本記錄？'))return;

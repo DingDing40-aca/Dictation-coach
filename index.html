@@ -1072,6 +1072,12 @@
   .mk-note button{border:0;background:none;padding:0;color:var(--accent);font-weight:700;font-family:inherit;font-size:inherit;text-decoration:underline;cursor:pointer}
   .mk-acts{display:flex;flex-direction:column;gap:8px}
   .mk-acts .secondary{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  /* 獨立「解鎖碼」按鈕：頂部右方＋定價卡下方，未解鎖時顯示、解鎖後自動收起 */
+  .hdr-acts{margin-left:auto;display:inline-flex;align-items:center;gap:8px;flex:none}
+  .hdr-acts .demo-watch{margin-left:0;padding:6px 0 6px 2px;font-size:.86rem;white-space:nowrap}
+  .unlock-top{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:6px 11px;border-radius:999px;border:1px solid #C6D9CE;background:var(--surface-tint);color:var(--accent);font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;white-space:nowrap}
+  .unlock-top:hover{background:#E3EFE8}
+  body.plus-on .unlock-top{display:none}
   .hidden{display:none !important}
 </style>
 </head>
@@ -1087,7 +1093,10 @@
             fill="none" stroke-linecap="round"/>
     </svg>
     <div class="brand"><h1>貼堂</h1><span class="en">TipTong</span></div>
-    <button class="demo-watch" id="btnDemoWatch" type="button"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>10 秒示範</button>
+    <div class="hdr-acts">
+      <button class="unlock-top" id="btnTopUnlock" type="button"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M21 2l-9.6 9.6"/><path d="M15.5 7.5l3 3L22 7l-3-3"/></svg>解鎖碼</button>
+      <button class="demo-watch" id="btnDemoWatch" type="button"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>10 秒示範</button>
+    </div>
   </header>
   <!-- 只喺設定頁出（見 show()）：默緊書時佢只會推低個喇叭同輸入框。 -->
   <div id="lede">
@@ -1386,6 +1395,7 @@ I like fruit."></textarea>
       <div class="btnrow">
         <button class="primary" id="btnPricingBuy" type="button" style="flex:1">一次買斷用到小六 · HK$148</button>
       </div>
+      <button class="secondary" id="btnCardUnlock" type="button" style="width:100%;margin-top:8px">已有解鎖碼？按此直接解鎖</button>
       <div class="pfoot" style="margin:10px 0 0">中大教育學院 × 理大學生研發 · PayMe / AlipayHK · 唔綁卡唔續費</div>
     </div>
 
@@ -4030,11 +4040,27 @@ function tryNextImg(img){
     plusShowStep(2);
     track('pay_view');          /* 真正睇到付款方式先計，唔好虛報 */
   };
+  function openDirectUnlock(src){
+    openPlusModal(2);
+    track('plus_hascode',src||'direct');
+    setTimeout(function(){
+      var inp=$('plusInput');
+      if(inp){
+        try{inp.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
+        inp.focus();
+      }
+    },60);
+  }
   $('btnPlusHasCode').onclick=function(){
     plusShowStep(2);
     track('plus_hascode');
-    $('plusInput').focus();
+    setTimeout(function(){
+      var inp=$('plusInput');
+      if(inp){try{inp.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){} inp.focus()}
+    },60);
   };
+  if($('btnTopUnlock'))$('btnTopUnlock').onclick=function(){openDirectUnlock('top')};
+  if($('btnCardUnlock'))$('btnCardUnlock').onclick=function(){openDirectUnlock('card')};
   $('btnPlusBack').onclick=function(){plusShowStep(1)};
 
   /* 家長成段 WhatsApp 訊息貼入嚟都得（例如「你嘅解鎖碼：TT-ABCD-EFGH，

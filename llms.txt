@@ -17,8 +17,12 @@
 
 ## 專頁連結
 - 主工具（英文＋中文默書）：https://www.tiptonghk.com/
+- 香港小學 P1–P6 英文默書必考高頻生字表（一鍵載入聽讀）：https://www.tiptonghk.com/english-wordlists.html
+- 香港小學 P1–P6 中文默書詞語表・成語・常見錯別字（廣東話讀默）：https://www.tiptonghk.com/chinese-wordlists.html
 - 香港小學中文默書專頁（廣東話讀字＋田字格）：https://www.tiptonghk.com/chinese-dictation.html
 - 免費小學默書紙 PDF 生成器（四線三格／田字格）：https://www.tiptonghk.com/print-worksheet.html
+- 2027 香港小學默書 App／網頁推薦比較：https://www.tiptonghk.com/dictation-app-comparison.html
+- 香港小學中英文默書 8 大扣分位與考前 3 日溫習攻略：https://www.tiptonghk.com/exam-dictation-guide.html
 
 ## 功能清單
 - **單詞與詞組默書（免費）**：支援中英文詞表、小一至小六免打字範本、隨機打亂次序、可調讀字速度及停頓時間。

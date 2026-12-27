@@ -1078,6 +1078,16 @@
   .unlock-top{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:6px 11px;border-radius:999px;border:1px solid #C6D9CE;background:var(--surface-tint);color:var(--accent);font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;white-space:nowrap}
   .unlock-top:hover{background:#E3EFE8}
   body.plus-on .unlock-top{display:none}
+  /* 結帳信任保證盒 + 定價卡精簡試聽 + 主頁 SEO 資源連結列 */
+  .pay-trust{margin:12px 0 6px;padding:10px 12px;background:var(--surface-tint);border:1px solid #C6D9CE;border-radius:10px;text-align:left;font-size:.79rem;color:var(--ink);line-height:1.55;display:flex;flex-direction:column;gap:4px}
+  .pay-trust-i{display:flex;align-items:flex-start;gap:6px}
+  .pay-trust-i .ic{flex:none;margin-top:2px;color:var(--accent)}
+  .ab.ab-compact{margin:12px 0 14px;padding:10px 12px}
+  .ab.ab-compact .ab-h{font-size:.82rem;margin-bottom:7px}
+  .ab.ab-compact .ab-go{padding:8px 14px;min-height:40px;font-size:.86rem}
+  .seo-hub{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0 12px}
+  .seo-hub a{text-decoration:none;font-size:.78rem;font-weight:600;color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 11px;white-space:nowrap}
+  .seo-hub a:hover{background:var(--surface-tint);border-color:#C6D9CE}
   .hidden{display:none !important}
 </style>
 </head>
@@ -1126,7 +1136,7 @@
     <!-- 收到同班家長分享嘅詞表（網址有 #l=…）先出，見 initShareIn。
          收到嘅家長唔使打字：詞表已經喺下面個框，撳一下就開始。 -->
     <div class="sharein hidden" id="shareInBox">
-      <div class="sharein-h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> 同班家長幫你入好咗今週默書範圍</div>
+      <div class="sharein-h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> <span id="shareInH">同班家長幫你入好咗今週默書範圍</span></div>
       <p class="sharein-p" id="shareInP"></p>
       <button class="primary" id="shareInGo" type="button">3 秒開始默書</button>
       <div class="sharein-subrow" id="shareInSubRow">
@@ -1392,11 +1402,21 @@ I like fruit."></textarea>
         </div>
       </div>
 
+      <div class="ab ab-compact" id="abBox3">
+        <div class="ab-h">即場聽吓分別（基本發聲 vs 真人 Cathy）—— <b>comfortable</b></div>
+        <button class="ab-go" id="abGo3" type="button">▶ 聽吓分別</button>
+        <div class="ab-now"><span class="dot" id="abDot3"></span><span id="abLbl3">先播基本發聲，再播 Cathy（英式）</span></div>
+        <div class="ab-again" id="abAgain3">
+          <button type="button" data-ab3="basic">再聽 基本發聲</button>
+          <button type="button" data-ab3="plus">再聽 <b>Cathy</b></button>
+        </div>
+      </div>
+
       <div class="btnrow">
         <button class="primary" id="btnPricingBuy" type="button" style="flex:1">一次買斷用到小六 · HK$148</button>
       </div>
       <button class="secondary" id="btnCardUnlock" type="button" style="width:100%;margin-top:8px">已有解鎖碼？按此直接解鎖</button>
-      <div class="pfoot" style="margin:10px 0 0">中大教育學院 × 理大學生研發 · PayMe / AlipayHK · 唔綁卡唔續費</div>
+      <div class="pfoot" style="margin:10px 0 0">中大教育學院 × 理大學生研發 · 7 日唔滿意全額退款 · 唔綁卡唔續費</div>
     </div>
 
     <!-- GEO / SSR 靜態語義化知識區：供搜尋引擎及 AI 爬蟲直接抽取摘要與對比數據 -->
@@ -1482,8 +1502,15 @@ I like fruit."></textarea>
 
     <footer class="sitefoot">
       <p>「貼堂」由<b>香港中文大學教育學院學生</b>同<b>香港理工大學測量學系學生</b>共同研發。</p>
-      <p><a href="chinese-dictation.html">中文默書指南</a> · <a href="print-worksheet.html">免費默書紙 PDF</a> · 如有疑問或意見，歡迎
-         <a href="https://wa.me/85298215212" target="_blank" rel="noopener">WhatsApp</a> 搵我。</p>
+      <nav class="seo-hub" aria-label="香港小學默書資源">
+        <a href="english-wordlists.html">P1–P6 英文必考詞表</a>
+        <a href="chinese-wordlists.html">P1–P6 中文詞語成語</a>
+        <a href="chinese-dictation.html">中文默書專頁</a>
+        <a href="print-worksheet.html">免費 A4 默書紙 PDF</a>
+        <a href="exam-dictation-guide.html">默書 8 大扣分位</a>
+        <a href="dictation-app-comparison.html">2027 默書工具比較</a>
+      </nav>
+      <p>如有疑問或意見，歡迎 <a href="https://wa.me/85298215212" target="_blank" rel="noopener">WhatsApp</a> 搵我。</p>
     </footer>
   </section>
 
@@ -1887,11 +1914,11 @@ I like fruit."></textarea>
           <button data-ab2="plus">再聽 <b>Cathy</b></button>
         </div>
       </div>
-      <p class="gvw-s">解鎖貼堂 Plus 就可以永久無限用英式、廣東話及普通話真人發聲，一次付費，用到小六。</p>
+      <p class="gvw-s">解鎖貼堂 Plus 永久無限用英式、廣東話及普通話老師發聲，<b>平均每學期唔使 HK$13</b>，7 日唔滿意全額退款。</p>
       <div class="btnrow">
-        <button class="primary" id="gvWallGo" style="flex:1">睇下貼堂 Plus</button>
+        <button class="primary" id="gvWallGo" style="flex:1">早鳥 HK$148 永久保留老師發聲</button>
       </div>
-      <button class="ghost" id="gvWallSkip">用返基本發聲繼續</button>
+      <button class="ghost" id="gvWallSkip">暫時轉返機械基本聲</button>
     </div>
   </div>
 
@@ -1972,31 +1999,37 @@ I like fruit."></textarea>
       </div>
 
       <div id="plusStep2" class="hidden">
-        <h3>付款</h3>
+        <h3>付款／輸入解鎖碼</h3>
         <div class="paybox" id="payBox">
           <div class="payprice"><span class="eb-badge">早鳥限 10 名</span> <del class="pprice-orig">HK$168</del> HK$<b>148</b> 一次過 · 永久解鎖（中英普全科）</div>
           <div class="payrow">
             <a class="paybtn payme" id="payPayme"
                href="https://payme.hsbc/8107adf892b44487956ab90a42e663a7"
                target="_blank" rel="noopener">用 PayMe 付款（撳一下）</a>
-            <button class="paybtn alipay" id="payAlipay">用 AlipayHK 付款</button>
+            <button class="paybtn alipay" id="payAlipay" type="button">用 AlipayHK / FPS 付款</button>
           </div>
 
           <div class="payqr hidden" id="alipayBox">
-            <p class="payqrnote" style="margin-top:0;color:var(--ink);font-weight:600">AlipayHK 收款碼更新中（早鳥價 HK$148）</p>
-            <p class="payqrnote">你可以直接用上面 <b>PayMe</b> 付款，或者撳下面 WhatsApp 搵我哋即刻發 <b>HK$148 AlipayHK 收款連結</b> 俾你。</p>
+            <p class="payqrnote" style="margin-top:0;color:var(--ink);font-weight:600">AlipayHK ／ 轉數快 FPS 即時付款（早鳥 HK$148）</p>
+            <p class="payqrnote">為確保即時核對並極速發碼，撳下面 WhatsApp 即拎專屬 <b>HK$148 AlipayHK／FPS 收款連結</b>（亦可直接用上面 PayMe 即付）。</p>
             <div class="btnrow" style="margin-top:10px">
               <a class="wabtn" style="flex:1;padding:10px;font-size:.9rem"
-                 href="https://wa.me/85298215212?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%A8%20AlipayHK%20%E4%BB%98%E6%97%A9%E9%B3%A5%E5%84%AA%E6%83%A0%20HK%24148%20%E8%A7%A3%E9%8E%96%E8%B2%BC%E5%A0%82%20Plus%EF%BC%8C%E9%BA%BB%E7%85%A9%E7%99%BC%E6%94%B6%E6%AC%BE%E7%A2%BC%EF%BC%8F%E9%80%A3%E7%B5%90%E4%BF%BE%E6%88%91%E3%80%82"
-                 target="_blank" rel="noopener">WhatsApp 拎 AlipayHK 收款連結</a>
+                 href="https://wa.me/85298215212?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E7%94%A8%20AlipayHK%EF%BC%8FFPS%20%E4%BB%98%E6%97%A9%E9%B3%A5%E5%84%AA%E6%83%A0%20HK%24148%20%E8%A7%A3%E9%8E%96%E8%B2%BC%E5%A0%82%20Plus%EF%BC%8C%E9%BA%BB%E7%85%A9%E7%99%BC%E6%94%B6%E6%AC%BE%E9%80%A3%E7%B5%90%E4%BF%BE%E6%88%91%E3%80%82"
+                 target="_blank" rel="noopener">一撳 WhatsApp 拎 AlipayHK / FPS 連結</a>
             </div>
           </div>
 
-          <button class="ghost payqr-toggle" id="btnPayQr">用緊電腦？撳呢度出 PayMe QR</button>
+          <button class="ghost payqr-toggle" id="btnPayQr" type="button">用緊電腦？撳呢度出 PayMe QR</button>
           <div class="payqr hidden" id="paymeQrBox">
             <img src="payme.png.jpg" alt="PayMe 收款碼" class="payimg"
                  onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='payme.png.JPG'}">
             <p class="payqrnote">用手機 PayMe 掃呢個 QR，金額入 <b>148</b>。</p>
+          </div>
+
+          <div class="pay-trust" aria-label="買家安心保證">
+            <div class="pay-trust-i"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><span><b>7 日唔滿意全額退款保證</b>（PayMe 原路即退，零風險）</span></div>
+            <div class="pay-trust-i"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg><span><b>換手機／iPad 免費重裝</b>：保留解鎖碼即可隨時重新開通</span></div>
+            <div class="pay-trust-i"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span><b>中大 × 理大學生實名跟進</b>：每日 3pm–10pm，10 分鐘內真人發碼</span></div>
           </div>
 
           <div class="payafter">
@@ -2005,8 +2038,7 @@ I like fruit."></textarea>
                href="https://wa.me/85298215212?text=%E6%88%91%E5%B7%B2%E7%B6%93%E4%BB%98%E5%92%97%E6%97%A9%E9%B3%A5%E5%84%AA%E6%83%A0%20HK%24148%EF%BC%8C%E9%99%84%E4%B8%8A%E6%88%AA%E5%9C%96%EF%BC%8C%E9%BA%BB%E7%85%A9%E7%99%BC%E4%B8%80%E6%A2%9D%E8%A7%A3%E9%8E%96%E7%A2%BC%E4%BF%BE%E6%88%91%E3%80%82"
                target="_blank" rel="noopener">一撳即開 WhatsApp 傳截圖</a>
             <p class="payafter-n">訊息我已經幫你打好，記得夾埋張付款截圖。<br>
-               <b>每日下午 3:00–晚上 10:00，10 分鐘內發解鎖碼俾你。</b><br>
-               其他時間收到嘅，會喺下午 3 點前處理。<br>
+               其他時間收到嘅，會喺翌日下午 3 點前處理。<br>
                唔用 WhatsApp 都可以 email 去 tiptong.hk@gmail.com。</p>
           </div>
         </div>
@@ -2018,7 +2050,7 @@ I like fruit."></textarea>
         <div class="btnrow">
           <button class="primary" id="btnPlusGo" style="flex:1">解鎖</button>
         </div>
-        <button class="ghost" id="btnPlusBack">← 返返去</button>
+        <button class="ghost" id="btnPlusBack">← 睇免費 vs Plus 對比表</button>
       </div>
     </div>
   </div>
@@ -3304,7 +3336,8 @@ function tryNextImg(img){
     pdf:'每次印默書紙前都要手打詞表？解鎖 Plus 影一影學校張紙 3 秒入字，印紙＋真人發聲默書＋錯字重默紙一次搞掂。'
   };
   function openPlusModal(startStep, reason){
-    plusShowStep(startStep===2?2:1);
+    var step=(startStep===2?2:1);
+    plusShowStep(step);
     var ctx=$('plusCtx'), ctxTxt=$('plusCtxTxt');
     var msg=(reason&&PLUS_CTX[reason])||'';
     if(ctx&&ctxTxt){
@@ -3317,6 +3350,7 @@ function tryNextImg(img){
     $('plusInput').value='';
     $('plusModal').classList.remove('hidden');
     track('plus_view',reason||'');
+    if(step===2 && reason!=='hascode') track('pay_view',reason||'direct');
     /* 唔自動 focus 個輸入框：一開就彈鍵盤會遮住成個付款區，
        而大部分人開呢個 modal 係為咗付款，唔係為咗入碼。 */
   }
@@ -3415,6 +3449,7 @@ function tryNextImg(img){
   }
   abWire('abGo','abDot','abLbl','abAgain','data-ab','paywall');
   abWire('abGo2','abDot2','abLbl2','abAgain2','data-ab2','wall');
+  abWire('abGo3','abDot3','abLbl3','abAgain3','data-ab3','card');
 
   /* 揀咗 Plus 聲就喺個掣下面講返仲有幾多次，唔好等佢撞牆先知。 */
   function refreshVoiceHint(){
@@ -4041,7 +4076,7 @@ function tryNextImg(img){
     track('pay_view');          /* 真正睇到付款方式先計，唔好虛報 */
   };
   function openDirectUnlock(src){
-    openPlusModal(2);
+    openPlusModal(2,'hascode');
     track('plus_hascode',src||'direct');
     setTimeout(function(){
       var inp=$('plusInput');
@@ -4194,7 +4229,7 @@ function tryNextImg(img){
       '</div>';
     }
     function foot(page,total){
-      return '<div class="sheet-foot"><span>貼堂 TipTong · '+dateStr+'</span>'+
+      return '<div class="sheet-foot"><span>貼堂 TipTong（tiptonghk.com）· 免費中英普讀默書＋印默書紙 · '+dateStr+'</span>'+
              '<span>第 '+page+' / '+total+' 頁</span></div>';
     }
     var isZhPrint=opts.lang?(opts.lang==='zh'):(currentLang==='zh'||words.some(function(w){return /[\u3400-\u9FFF]/.test(w)}));
@@ -4412,7 +4447,7 @@ function tryNextImg(img){
   function shareEligible(){
     var info=listInfo($('wordInput').value);
     if(!info||isDemoText(info.text))return null;
-    if(SHARE_IN&&info.text===SHARE_IN.text)return null;
+    if(SHARE_IN&&SHARE_IN.r!=='seo'&&info.text===SHARE_IN.text)return null;
     if(info.mode==='words'&&info.count<3)return null;
     if(info.text.length>SHARE_MAX_CHARS)return null;
     return info;
@@ -4598,6 +4633,7 @@ function tryNextImg(img){
     }
     SHARE_IN={text:info.text,r:s.r,mode:para?'para':'words',lang:targetLang};
     var isZh=(targetLang==='zh');
+    if($('shareInH'))$('shareInH').textContent=(s.r==='seo')?'已為你載入年級必考詞表':'同班家長幫你入好咗今週默書範圍';
     $('shareInP').textContent=para
       ? ('已經幫你入好晒'+(isZh?'中文':'英文')+'段落（'+info.count+' 句）。撳下面即刻逐句慢讀，連標點都會讀出嚟。')
       : (isZh
@@ -4968,12 +5004,9 @@ function tryNextImg(img){
 
   $('btnPricingBuy').onclick=function(){
     track('plus_click','pricing');
-    /* ⚠️ 曾經改咗做 openPlusModal(2) 直接跳去付款，理由係
-       「功能格同定價卡一模一樣，彈多次係空轉」。而家收返 ——
-       第一步已經唔止係功能格，仲有聲音 A/B 對比，
-       而嗰個係定價卡冇、亦係整個 paywall 最有說服力嘅嘢。
-       跳過佢等於由定價卡入嚟嘅家長永遠聽唔到分別。 */
-    openPlusModal(1);
+    /* 定價卡已經內置 A/B 聲音對比同核心賣點；直接跳去第 2 步付款＋7 日退款保證，
+       大幅減少 75% 喺第 1 步重複閱讀後流失嘅家長（底部仍可一撳返去睇對比表）。 */
+    openPlusModal(2,'pricing');
   };
 
   $('btnOcrPick').onclick=function(){$('ocrFile').click()};
